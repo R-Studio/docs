@@ -23,6 +23,8 @@ exclude_docs = """
 extra_css = ["stylesheets/extra.css"]
 
 [project.theme]
+# Theme overrides outside the vault (overrides/stylesheets/extra.css: wider content).
+custom_dir = "overrides"
 language = "en"
 features = [
   "content.action.edit",
