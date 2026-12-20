@@ -1,0 +1,10 @@
+{
+  "style": "bullet",
+  "min_depth": 2,
+  "max_depth": 6,
+  "externalStyle": "AzureWiki",
+  "supportAllMatchers": false,
+  "allow_inconsistent_headings": false,
+  "title": "## Table of Contents",
+  "varied_style": false
+}

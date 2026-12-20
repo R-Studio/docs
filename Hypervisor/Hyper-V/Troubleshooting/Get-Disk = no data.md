@@ -1,0 +1,14 @@
+# Get-Disk = no data
+## Problem
+
+No response from the following PowerShell Commands:
+
+  - Get-Disk
+  - Get-Volume
+
+## Solution
+
+Restart the Service *smphost*:
+`Get-Service smphost | Restart-Service`
+
+
