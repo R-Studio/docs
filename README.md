@@ -1,6 +1,6 @@
 # Knowledge Base
 
-My personal knowledge base, written in Markdown with [Obsidian](https://obsidian.md/) and published with [Zensical](https://zensical.org/) on GitHub Pages: <https://docs.rhermann.ch/>
+My personal knowledge base, written in Markdown and published with [Zensical](https://zensical.org/) on GitHub Pages: <https://docs.rhermann.ch/>
 
 ## Layout
 
