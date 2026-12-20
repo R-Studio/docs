@@ -1,4 +1,9 @@
-![NUMA-01.png](NUMA-01.png "NUMA-01.png") ![NUMA-02.png](NUMA-02.png "NUMA-02.png") *Non-Uniform Memory Access (NUMA) is a computer system architecture that is used with multiprocessor designs in which some regions of memory have greater access latencies. This is due to how the system memory and processors are interconnected. Some memory regions are connected directly to one or more processors, with all processors connected to each other through various types of interconnection fabric. For large multiprocessor systems, this arrangement results in less contention for memory and increased system performance.*
+# NUMA Spanning (Remote Memory)
+
+![NUMA: local vs. remote memory access](attachments/numa-spanning-remote-memory-local-vs-remote-access.png)
+![NUMA: VM spanning two NUMA nodes](attachments/numa-spanning-remote-memory-vm-spanning-nodes.png)
+
+*Non-Uniform Memory Access (NUMA) is a computer system architecture that is used with multiprocessor designs in which some regions of memory have greater access latencies. This is due to how the system memory and processors are interconnected. Some memory regions are connected directly to one or more processors, with all processors connected to each other through various types of interconnection fabric. For large multiprocessor systems, this arrangement results in less contention for memory and increased system performance.*
 
 *A NUMA architecture divides memory and processors into groups, called NUMA nodes. From the perspective of any single processor in the system, memory that is in the same NUMA node as that processor is referred to as local, and memory that is contained in another NUMA node is referred to as remote. Processors can access local memory faster.*
 
@@ -21,6 +26,6 @@ Get-VM <VM-Name> | ft Name, NumaAligned, ProcessorCount, NumaNodesCount, NumaSoc
 
 More Information:
 
-  - <https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/dn282282(v=ws.11>)
+  - <https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/dn282282(v=ws.11)>
 
 

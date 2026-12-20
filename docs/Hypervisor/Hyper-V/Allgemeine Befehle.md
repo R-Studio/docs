@@ -88,4 +88,4 @@ debug-vm <"VM to Debug"> -InjectNonMaskableInterrupt -Force
 
 ```powershell
 hyper-v\get-vm -computername (Get-ClusterNode -Cluster <CLUSTER_NAME>).name | ? State -ne "Off" | Get-VMIntegrationService -Name heartbeat* | ? PrimaryStatusDescription -ne "OK"
-
+```

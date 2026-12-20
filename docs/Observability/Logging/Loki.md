@@ -194,7 +194,7 @@ Grafana and the Loki data source has some line count limits that is not useful f
 ## Troubleshooting
 ### Test Loki Push API with curl
 ```
-curl -v -H "Content-Type: application/json" -XPOST -s "https://<YOUR_LOKI>/loki/api/v1/push" --data-raw '{"streams": [{"stream": {"label_key":"label_value"}, "values": ["1656418266000000000", "Here is my fancy message!"]("1656418266000000000",%20"Here%20is%20my%20fancy%20message!")}]}'
+curl -v -H "Content-Type: application/json" -XPOST -s "https://<YOUR_LOKI>/loki/api/v1/push" --data-raw '{"streams": [{"stream": {"label_key":"label_value"}, "values": [["1656418266000000000", "Here is my fancy message!"]]}]}'
 ```
 
 ### Test Loki by generating logs with a flog deployment

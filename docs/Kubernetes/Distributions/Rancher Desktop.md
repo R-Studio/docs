@@ -416,35 +416,9 @@ configMap:
           algorithm: RS256
           use: sig
           key:
+            # Generate a key with: openssl genrsa 2048
             value: |
-              -----BEGIN PRIVATE KEY-----  
-              MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCiU/jVBKA7BGyU  
-              RnZH43mWNbdVvntsE8wzHUXe3MI5GtOP9EmcpQGj2/c7/aMgITPQ1f7tzmvafhYh  
-              vjtBaU+7+5aHnb8DHBy/jRI942x/CKObSwYc9I7hrzkhn8uMtYnUuR2SiILxhixk  
-              e6tl5g/WQ0nhsmeiNwYHnKegLmqSy1OoEdc5mCgRC6y7Nx1MvuIoF2NfGuxNdJDX  
-              fi/LZRfCRPjI+DnSAKq3N6oU3hI0KKPntK8lZXl+DDdNyIgcD3Wa4FGX94b+nzBd  
-              uOhQnOpPwx/5futRHCufuNZkoBTe9+bjc/Jbt7rSsZyUiollty1vbeKx7mFvLgVi  
-              rJwimtejAgMBAAECggEAHbbKU0/79qGqMIAvcZxZqt3dV/Q8yn1bQTYIDrIRWXuo  
-              I28/tE1eHf0LZi9ZF24MeptZhXVmN8Ih0f5tAV3CKzJ0DRIan3qbZpLvtmV1fFF8  
-              BVa34UABEZ3OEvIZxAGNH+Pc3nBfq894O9KJfuccmgeKNCbAoqh40Zbi9kbY2lLU  
-              CqBygoxgYt5a3q/6YJvl6N7UaO1Mi0Sk9t8Dds8BbBwFa07Q0wibl+rqzlFL1Vl0  
-              x6aG4Fzpoy7OmT3a3Qw0wWKaMuQnjBmTiCwjaKeahnCGVkMVHI0Zol7Uy1oyPuTu  
-              YYUsq5E7+10a9BctysV2FSFl+2J+RuH/diXqSHDNQQKBgQDZ8MGtYRSSjmjWrPK4  
-              vnvTzCGxOs9XK2CrWA17AL3s1S7IefHxTwNeJKdiY0hD4F879+v1NCcs35+PKstL  
-              vPL2hgUCWmFKTsLKA0SutFXPb+85HzyO0ouublARCmUC4etvYUtfeFd/5bJ9Z8he  
-              7dIBH5qtG+AGQeitvcJ5fdBd4wKBgQC+rQGhh1yxrxeGxIgUmu6HmteiFApsPr5P  
-              KQlv26PSt3NuaRM7yS08V95xLDtrRtEYnYC8nLYRSvd0NLD8wqirZCAguHEbh9CK  
-              +jV+5MzLIKKJl7Pu4YLsfXbUhV5thcc0E5NihxAhj8XZrar7o8ZMQVNBQ3Y70i1W  
-              s7+LBMDLQQKBgGf71BzKNgubAPB0gjadQ+2Q9v5dpfHcU3pNP9lRSE0IhhLHBCXz  
-              YhL4ABkUb7VbB3VQW/eZU5u4cqPXcjoHxBDVbuxpfQP8QjoqhwmoJ00bBhPGEJnA  
-              YT7viSooQHu4mSGCVXkOrQjr6lalPtf0Nn+suZsgsqmppr/Gy1Q2MEWrAoGBALyJ  
-              kQ1JLUy8VsT5W50UPTt0zjcDHfM+bysS5rPmOCzJHKhV2aDKIaKDN/4rwG0ozuRK  
-              CNt3EUg0Gk6bM04apHEkRehUt/KC7qAdG/xm/GD12gG3MUHJVo3E2VT2sxIUr448  
-              tQU9i6PD59x/rou3uwH3rfzgWe54uj/66DDr+D6BAoGAG3uZaC2Mzz07uthH1tKt  
-              U70XAClY3DTMMCGowBx5Nf4lM4PCydd6tkLzp8whkDMkRqKJ1IX6uQzuCX7OWS98  
-              oK6YmYqE7C6DMpHoQV9VzgoLPmW/xHqKNrArSuyJumwyDKPG//i3cISsQD9fvOMg  
-              NulNocIWpy4v8qvpIm2SDbI=  
-              -----END PRIVATE KEY-----
+              <PRIVATE_KEY>
       cors:
         endpoints: [ userinfo, authorization, token, revocation, introspection ]
         allowed_origins_from_client_redirect_uris: true 

@@ -1,4 +1,4 @@
-# Hyper-V_WMI-Test
+# WMI Test
 ``` powershell
 
 #Hyper-V-Test:

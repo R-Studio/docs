@@ -82,7 +82,7 @@ If the decision not to set CPU limits leads to stability problems, we can consid
 
 
 
-# Stress Test
+## Stress Test
 
 ```yaml
 apiVersion: apps/v1
@@ -111,7 +111,7 @@ spec:
  #           memory: 200Mi
 ```
 
-## Arguments
+### Arguments
 
 - `stress-ng`: The command itself, indicating the use of the stress-ng tool.
 - `-cpu <number_of_cpus>`: Specifies the CPU stress test, where `<number_of_cpus>` the desired number of CPU workers to stress. (0 = using all available CPU)

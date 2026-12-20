@@ -1,4 +1,4 @@
-# Bug Connection loss during Live-Migrations (Windows_Firewall)
+# Bug Connection loss during Live-Migrations (Windows Firewall)
 ## Error
 
 ''We have a problem with Live Migration of VMs that have Windows Firewall (InGuest) enabled. ''

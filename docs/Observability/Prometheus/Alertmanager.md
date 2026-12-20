@@ -1,4 +1,6 @@
-# Testing
+# Alertmanager
+
+## Testing
 ## Render Alert against Alertmanager Template
 
 ```bash

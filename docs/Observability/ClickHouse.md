@@ -1,3 +1,5 @@
+# ClickHouse
+
 ## Queries
 
 ### Create a new Table and set 1-Day TTL/Retention
@@ -168,9 +170,9 @@ TO api_reader;
 
 ---
 
-# Troubleshooting
+## Troubleshooting
 
-## Error: MEMORY_LIMIT_EXCEEDED
+### Error: MEMORY_LIMIT_EXCEEDED
 
 Error in Grafana:
 ```
@@ -193,7 +195,7 @@ query:
 ```
 
 ---
-## Observability: ClickHouse vs. Grafana-Stack
+### Observability: ClickHouse vs. Grafana-Stack
 
 The following picture is a deep research AI generated infographic! Maybe the comparison is not accurate.
 

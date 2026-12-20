@@ -161,7 +161,7 @@ More information's / Source:
   - <https://docs.microsoft.com/en-us/virtualization/hyper-v-on-windows/reference/hyper-v-architecture>
   - <https://blogs.msdn.microsoft.com/tvoellm/2008/05/09/hyper-v-performance-counters-part-two-of-many-hyper-v-hypervisor-counter-set/>
   - <https://blogs.technet.microsoft.com/cedward/2011/07/18/hyper-v-networking-optimizations-part-6-of-6-monitoring-hyper-v-network-consumption/>
-  - <https://msdn.microsoft.com/en-us/library/cc768535(v=bts.10>).aspx
+  - <https://msdn.microsoft.com/en-us/library/cc768535(v=bts.10).aspx>
   - <https://blogs.msdn.microsoft.com/tvoellm/2008/03/20/hyper-v-clocks-lie-which-performance-counters-can-you-trust/>
   - <https://blogs.technet.microsoft.com/chrisavis/2013/03/25/performance-management-monitoring-cpu-resources/>
   - <https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.performancecounter.instancename?view=windowsdesktop-5.0&viewFallbackFrom=net-5.0>

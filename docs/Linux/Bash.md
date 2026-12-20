@@ -23,7 +23,7 @@ Check if file is empty: `[ -s <FILENAME> ] || echo "file is empty"`
 `A &` Run A in background
 
 
-### `[]` vs `[Bash](.md)`
+### `[ ]` vs `[[ ]]`
 
 `[[` is bash's improvement to the `[` command. It has several enhancements that make it a better choice if you write scripts that target bash. My favorites are:
 1. It is a syntactical feature of the shell, so it has some special behavior that `[` doesn't have. You no longer have to quote variables like mad because `[[` handles empty strings and strings with whitespace more intuitively. For example, with `[` you have to write
@@ -32,7 +32,7 @@ if [ -f "$file" ]
 ```
 to correctly handle empty strings or file names with spaces in them. With `[[` the quotes are unnecessary:
 ```bash
-if [ -f $file ](%20-f%20$file%20)
+if [[ -f $file ]]
 ``` 
 2. Because it is a syntactical feature, it lets you use `&&` and `||` operators for boolean tests and `<` and `>` for string comparisons. `[` cannot do this because it is a regular command and `&&`, `||`, `<`, and `>` are not passed to regular commands as command-line arguments.    
 3. It has a wonderful `=~` operator for doing regular expression matches. With `[` you might write
@@ -41,14 +41,14 @@ if [ "$answer" = y -o "$answer" = yes ]
 ``` 
 With `[[` you can write this as  
 ```bash
-if [ $answer =~ ^y(es)?$ ](%20$answer%20=~%20^y(es)?$%20)
+if [[ $answer =~ ^y(es)?$ ]]
 ``` 
 It even lets you access the captured groups which it stores in `BASH_REMATCH`. For instance, `${BASH_REMATCH[1]}` would be "es" if you typed a full "yes" above.
 4. You get pattern matching aka globbing for free. Maybe you're less strict about how to type yes. Maybe you're okay if the user types y-anything. Got you covered:
 ```bash
-if [ $ANSWER = y* ](%20$ANSWER%20=%20y*%20)
+if [[ $ANSWER = y* ]]
 ``` 
-Keep in mind that it is a bash extension, so **if you are writing sh-compatible scripts then you need to stick with `[`**. Make sure you have the `#!/bin/bash` shebang line for your script if you use double brackets. [Source]([What's the difference between [ and [[ in Bash? - Stack Overflow](https://stackoverflow.com/questions/3427872/whats-the-difference-between-and-in-bash))
+Keep in mind that it is a bash extension, so **if you are writing sh-compatible scripts then you need to stick with `[`**. Make sure you have the `#!/bin/bash` shebang line for your script if you use double brackets. [Source: What's the difference between `[` and `[[` in Bash? (Stack Overflow)](https://stackoverflow.com/questions/3427872/whats-the-difference-between-and-in-bash)
 
 
 
@@ -129,9 +129,9 @@ function test_arguments {
     done
 	
     # Check if variables are set
-    if [ "$USERNAME_ARGUMENT" != "" ](%20"$USERNAME_ARGUMENT"%20!=%20""%20); then echo -e "\033[32mSUCCESS\033[m: Parameter '-u' or '--username' has the argument: $USERNAME_ARGUMENT"; fi
-    if [ "$PASSWORD_ARGUMENT" != "" ](%20"$PASSWORD_ARGUMENT"%20!=%20""%20); then echo -e "\033[32mSUCCESS\033[m: Parameter '-p' or '--password' has the argument: $PASSWORD_ARGUMENT"; fi
-    if [ "$helper" != "true" ](%20"$helper"%20!=%20"true"%20) && [ "$USERNAME_ARGUMENT" == "" ](%20"$USERNAME_ARGUMENT"%20==%20""%20) && [ "$PASSWORD_ARGUMENT" == "" ](%20"$PASSWORD_ARGUMENT"%20==%20""%20); then echo "ERROR: Not all required parameters are defined! (run '--help' for more information's)"; fi
+    if [[ "$USERNAME_ARGUMENT" != "" ]]; then echo -e "\033[32mSUCCESS\033[m: Parameter '-u' or '--username' has the argument: $USERNAME_ARGUMENT"; fi
+    if [[ "$PASSWORD_ARGUMENT" != "" ]]; then echo -e "\033[32mSUCCESS\033[m: Parameter '-p' or '--password' has the argument: $PASSWORD_ARGUMENT"; fi
+    if [[ "$helper" != "true" ]] && [[ "$USERNAME_ARGUMENT" == "" ]] && [[ "$PASSWORD_ARGUMENT" == "" ]]; then echo "ERROR: Not all required parameters are defined! (run '--help' for more information's)"; fi
 }	
 ```
 

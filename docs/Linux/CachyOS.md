@@ -1,3 +1,5 @@
+# CachyOS
+
 *[CachyOS](https://cachyos.org/) is a performance-optimized Arch Linux distribution with CPU-specific package builds, advanced kernel scheduling, and an effortless installation.*
 
 

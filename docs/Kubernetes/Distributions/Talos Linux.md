@@ -99,7 +99,7 @@ talosctl -n "$NODE" ps | tail -n +2 | while read -r line; do
   PID=$(echo "$line" | awk '{print $2}')
 
   # Ensure there's enough data for further processing (at least 8 fields)
-  if [| $(echo "$line" | awk '{print NF}') -lt 8 ](%20-z%20"$PID"%20); then
+  if [[ -z "$PID" ]] || [[ $(echo "$line" | awk '{print NF}') -lt 8 ]]; then
     continue  # Skip lines with insufficient data
   fi
 
@@ -118,7 +118,7 @@ talosctl -n "$NODE" ps | tail -n +2 | while read -r line; do
   OOM_SCORE_ADJ=$(talosctl -n "$NODE" read "/proc/$PID/oom_score_adj" 2>/dev/null | tr -d '\n')
 
   # Only print results if both OOM score and adjustment are present
-  if [ -n "$OOM_SCORE" && -n "$OOM_SCORE_ADJ" ](%20-n%20"$OOM_SCORE"%20&&%20-n%20"$OOM_SCORE_ADJ"%20); then
+  if [[ -n "$OOM_SCORE" && -n "$OOM_SCORE_ADJ" ]]; then
     # Store results in TEMP_FILE
     echo "$OOM_SCORE $PID $COMMAND_DISPLAY $OOM_SCORE_ADJ" >> "$TEMP_FILE"
   fi

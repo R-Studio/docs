@@ -85,7 +85,7 @@ metadata:
   name: ldap-config
 data:
   ldap.toml: |
-    [servers](servers)
+    [[servers]]
     host = "freeipa.<YOUR_DOMAIN>"
     port = 636
     use_ssl = true
@@ -102,7 +102,7 @@ data:
     username = "uid"
     member_of = "memberOf"
     email =  "mail"
-    [servers.group_mappings](servers.group_mappings)
+    [[servers.group_mappings]]
     group_dn = "cn=<FREEIPA_GROUP>,cn=groups,cn=accounts,dc=<YOUR_DOMAIN>,dc=<YOUR_TLD>"
     org_role = "Admin"
     grafana_admin = true # Available in Grafana v5.3 and above

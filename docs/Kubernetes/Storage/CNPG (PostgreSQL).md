@@ -1,3 +1,5 @@
+# CNPG (PostgreSQL)
+
 ## Example CNPG Cluster & External Secrets
 
 ```yaml

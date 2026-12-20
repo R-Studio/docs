@@ -1,4 +1,4 @@
-# Prometheus Metric Mapping Table
+# Metric Mapping Table
 You can use the following table to determine whether you have metrics for each component:
 
 | Component                                                 | Metric                                         | Identifier-Prefix          |

@@ -1,3 +1,5 @@
+# OpenTelemetry
+
 ## Collectors
 
 [OTel Explorer](https://explorer.opentelemetry.io/collector) to navigate the OpenTelemetry Collector ecosystem. Discover receivers, processors, exporters, and extensions across different distributions.

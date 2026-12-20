@@ -1,3 +1,5 @@
+# Login with Proton Account
+
 ## Pass CLI
 
 [Proton Pass CLI documentation](https://protonpass.github.io/pass-cli/commands/login/).

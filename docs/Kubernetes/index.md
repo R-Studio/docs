@@ -716,10 +716,10 @@ kaniko-build-image:
 
 
 ## Troubleshooting
-- [Kubectl: Get Containers Resource Configuration](Kubectl.md#Kubectl%20Get%20Containers%20Resource%20Configuration%20find%20Containers%20without%20configured%20Resources) / [Prometheus: Find Containers without configured Resources](../Observability/Prometheus/index.md#Find%20Containers%20without%20configured%20Resources%20limits)
+- [Kubectl: Get Containers Resource Configuration](Kubectl.md#kubectl-get-containers-resource-configuration-find-containers-without-configured-resources) / [Prometheus: Find Containers without configured Resources](../Observability/Prometheus/index.md#find-containers-without-configured-resources)
 
 
-### Prometheus: [Find Containers without configured Resources (limits)](../Observability/Prometheus/index.md#Find%20Containers%20without%20configured%20Resources%20limits)
+### Prometheus: [Find Containers without configured Resources (limits)](../Observability/Prometheus/index.md#find-containers-without-configured-resources)
 
 ### Error: unable to retrieve the complete list of server APIs: custom.metrics.k8s.io/v1beta1:
 **Error / Issue:**

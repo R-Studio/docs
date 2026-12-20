@@ -1,4 +1,4 @@
-# Virtual Hard Disk has detected a recoverable Error 
+# Virtual Hard Disk has detected a recoverable Error
 ## Error
 ```
 EventID 12636 (Microsoft-Windows-Hyper-V-Worker/Admin): 'VM_NAME': Virtual hard disk 'C:\\PATCH\\TO\\YOUR\\VHDX.vhdx' has detected a recoverable error. Current status: Disk Full. (Virtual machine ID <VM_ID>)**

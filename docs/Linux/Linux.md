@@ -1,3 +1,5 @@
+# Linux
+
 ## VI / VIM
 
 Copy line: `yy + p`
@@ -216,8 +218,8 @@ Type=Application
 
 
 ---
-# Troubleshooting
-### Error: Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)
+## Troubleshooting
+#### Error: Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)
 
 **Cause:** Missing the initramfs for that kernel (maybe this occurs because of a crash).
 
@@ -227,7 +229,7 @@ Type=Application
 - Update GRUB: `sudo update-grub`
 
 
-### Error: failed to create fsnotify watcher: too many open files
+#### Error: failed to create fsnotify watcher: too many open files
 
 **Cause:** This is quite possibly caused by one of the limits set too low. It is common when using Promtail (with Loki for example) to tail log files.
 To get current configured limit run `cat /proc/sys/fs/inotify/max_user_instances` and `cat /proc/sys/fs/inotify/max_user_watches`

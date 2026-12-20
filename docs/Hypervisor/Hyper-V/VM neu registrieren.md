@@ -1,4 +1,4 @@
-# Hyper-V_VM_im_Hyper-V_neu_registrieren
+# VM neu registrieren
 *Bei gewissen Problemen muss eine VM auf dem Hyper-V Host neu registriert werden.*
 
 Dazu müssten folgende Schritte gemacht werden:
@@ -13,6 +13,6 @@ Dazu müssten folgende Schritte gemacht werden:
 Falls die VM nicht importiert werden kann, da folgende Fehlermeldung erscheint:
 ![Hyper-v-not-enough-space.png](Troubleshooting/attachments/vm-import-failed-not-enough-space.png "Datei:Hyper-v-not-enough-space.png")
 
-\-\> Weitere Informationen und Lösung: [Hyper-V: Error: Import failed. Import task failed to copy file](Hyper-V:_Error:_Import_failed._Import_task_failed_to_copy_file "wikilink")
+\-\> Weitere Informationen und Lösung: [Hyper-V: Error: Import failed. Import task failed to copy file](Troubleshooting/VM%20Import%20failed.md)
 
 

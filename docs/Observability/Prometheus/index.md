@@ -426,7 +426,7 @@ kube-state-metrics:
 
 ---
 
-# Prometheus Operator
+## Prometheus Operator
 Following CRDs are available right now:
 - **`Prometheus`**, which defines a desired Prometheus deployment.
 - **`Alertmanager`**, which defines a desired Alertmanager deployment.

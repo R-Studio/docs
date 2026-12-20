@@ -1,4 +1,4 @@
-# Receive Side Scaling (RSS-Settings (VMQ))
+# Receive Side Scaling (RSS & VMQ)
 
 ![VMQ-Architecture.png](attachments/receive-side-scaling-vmq-architecture.png "VMQ-Architecture.png") 
 *Receive side scaling (RSS) is a network driver technology that enables the efficient distribution of network receive processing across multiple CPUs in multiprocessor systems.*
@@ -107,7 +107,7 @@ More Informations:
 - **RSS:** <https://docs.microsoft.com/en-us/windows-hardware/drivers/network/introduction-to-receive-side-scaling>
 - **VMQ Best Practise:** <https://blogs.technet.microsoft.com/networking/2016/01/04/virtual-machine-queue-vmq-cpu-assignment-tips-and-tricks/>
 - **Optimizing Network:** <http://www.darrylvanderpeijl.com/windows-server-2016-networking-optimizing-network-settings/>
-- **Other Offloading Features:** <https://msdn.microsoft.com/en-us/library/windows/hardware/dn567650(v=vs.85>).aspx
+- **Other Offloading Features:** <https://msdn.microsoft.com/en-us/library/windows/hardware/dn567650(v=vs.85).aspx>
 - **SAP:** <https://blogs.msdn.microsoft.com/saponsqlserver/2012/01/11/network-settings-network-teaming-receive-side-scaling-rss-unbalanced-cpu-load/>
 
 
