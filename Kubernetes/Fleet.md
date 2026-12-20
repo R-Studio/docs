@@ -2,7 +2,7 @@
 
 ## Troubleshooting
 ### GitRepo stuck in Modified state (kube-prometheus-stack)
-![](../../zz/images/rancher_fleet_modified.png)
+![](attachments/rancher_fleet_modified.png)
 
 **Issue:** This happens when Fleet catches the final object being different from what you originally requested.
 In the above screenshot we can see that two objects got modified at runtime - `MutatingWebhookConfiguration` and `ValidatingWebhookConfiguration`. If we download the YAML file of the affected bundle and navigate to the `summary:` section, we'll see that the `/webhooks` object has been patched during runtime. 

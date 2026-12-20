@@ -1,6 +1,6 @@
 # Receive Side Scaling (RSS-Settings (VMQ))
 
-![VMQ-Architecture.png](../../zz/images/VMQ-Architecture.png "VMQ-Architecture.png") 
+![VMQ-Architecture.png](attachments/VMQ-Architecture.png "VMQ-Architecture.png") 
 *Receive side scaling (RSS) is a network driver technology that enables the efficient distribution of network receive processing across multiple CPUs in multiprocessor systems.*
 *Note Because hyper-threaded CPUs on the same core processor share the same execution engine, the effect is not the same as having multiple core processors. For this reason, RSS does not use hyper-threaded processors.*
 
@@ -20,7 +20,7 @@ VMQ leverages the same hardware queues on the NIC as RSS, the ones that interrup
 Receive Side Scaling (RSS) is a very important aspect in networking on Windows. RSS makes sure that incoming network traffic is spread among the available processors in the server for processing. If we do not use RSS, network processing is bound to one processor which will limit approximately at 4GBps. Nowadays every NIC has RSS enabled by default, but the configuration is not optimized. Every NIC is configured with “Base Processor” 0, meaning it will start processing on processor 0 together with the others NICs but more importantly it’s the default processor for Windows processes as well.
 
 To optimally configure RSS we want to start at processor 1 so we don’t interfere with processes landing default on processor 0. On the other hand, we also want to keep the NUMA node assignment that RSS traffic is not using a processor in NUMA node 0 while the NIC is bound to NUMA node 1.
-![RSS.png](../../zz/images/RSS.png "RSS.png")
+![RSS.png](attachments/RSS.png "RSS.png")
 
 #### RSS Profiles
 
@@ -37,7 +37,7 @@ To optimally configure RSS we want to start at processor 1 so we don’t interfe
 The real benefit of VMQ is realized when it comes time for the vSwitch to do the routing of the packets. When incoming packets are indicated from a queue on the NIC that has a VMQ associated with it, the vSwitch is able the direct hardware link to forward the packet to the right VM very very quickly – by passing the switches routing code. This reduces the CPU cost of the routing functionality and causes a measurable decrease in latency.
 
 Unlike RSS where incoming traffic is spread among processors, VMQ will create a queue for each mac-address on the system and link that queue to a processor core. This means that a mac-address, which translates to a NIC of a VM or a host vNIC does not have more process power than 1 processor core. This limits the network traffic speed in the same way it does when we do not enable RSS to about 4GBps.
-![VMQ.png](../../zz/images/VMQ.png "VMQ.png")
+![VMQ.png](attachments/VMQ.png "VMQ.png")
 
 ## VMQ-Settings setzen
 
@@ -64,7 +64,7 @@ Wir haben einen Server mit folgender Hardware:
 Die Optimale Verteilung der Queues wäre folgende:
 *Blau markiert die physischen Cores.*
 <span style="color:red">Es dürfen keine Hyperthreadete Cores verwendet werden!</span>
-![Rss-numa16.png](../../zz/images/Rss-numa16.png "Rss-numa16.png")
+![Rss-numa16.png](attachments/Rss-numa16.png "Rss-numa16.png")
 **Die erste NIC verteilen wir auf den ersten NUMA-Node (NUMA-Node 0), aber wir lassen Core 0 aus, sprich der erste Core im NUMA-Node 0)**
 **Die zweite NIC verteilen wir auf den zweiten NUMA-Node (NUMA-Node 1), aber wir lassen Core 0 aus, sprich der erste Core im NUMA-Node 1)**
 
@@ -89,7 +89,7 @@ Wir haben einen Server mit folgender Hardware:
 Die Optimale Verteilung der Queues wäre folgende:
 *Blau markiert die physischen Cores.*
 <span style="color:red">Es dürfen keine Hyperthreadete Cores verwendet werden!</span>
-![Rss-numa28.png](../../zz/images/Rss-numa28.png "Rss-numa28.png")
+![Rss-numa28.png](attachments/Rss-numa28.png "Rss-numa28.png")
 **Die erste NIC verteilen wir auf den ersten NUMA-Node (NUMA-Node 0), aber wir lassen Core 0 aus, sprich der erste Core im NUMA-Node 0)**
 **Die zweite NIC verteilen wir auf den zweiten NUMA-Node (NUMA-Node 1), aber wir lassen Core 0 aus, sprich der erste Core im NUMA-Node 1)**
 

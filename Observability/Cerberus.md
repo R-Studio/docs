@@ -17,7 +17,7 @@ podman run -d \
 
 *[Cerberus](https://github.com/tsouza/cerberus) is a drop-in Prometheus / Loki / Tempo HTTP gateway for ClickHouse. Translate PromQL, LogQL, and TraceQL into optimized CH SQL — keep Grafana, swap the backend.*
 
-![](cerberus-architecture.drawio.png)
+![](attachments/cerberus-architecture.drawio.png)
 
 - ClickHouse Operator: https://github.com/ClickHouse/clickhouse-operator
 - VictoriaMetrics Operator: https://docs.victoriametrics.com/operator/quick-start/#alerting

@@ -1,23 +1,23 @@
 # Performance Counters
-![00-hyper-v_architecture-docs.png](../../zz/images/00-hyper-v_architecture-docs.png "00-hyper-v_architecture-docs.png")
-![00-hyper-v_architecture_glossary.png](../../zz/images/00-hyper-v_architecture_glossary.png "00-hyper-v_architecture_glossary.png")
+![00-hyper-v_architecture-docs.png](attachments/00-hyper-v_architecture-docs.png "00-hyper-v_architecture-docs.png")
+![00-hyper-v_architecture_glossary.png](attachments/00-hyper-v_architecture_glossary.png "00-hyper-v_architecture_glossary.png")
 
 ## Recommended Performance Counter
 
 ### Hyper-V Hypervisor Logical Processor
 
 *There is one instance of HVH Logical Processor counters available for each hardware logical processor that is present on the machine. The instances are identified as VP 0, VP 1, …, VP n-1, where n is the number of Logical Processors available at the hardware level. The counter set is similar to the Processor Information set available at the OS level (which also contains an instance for each Logical Processor). The main metrics of interest are % Total Run Time and % Guest Run Time. In addition, the % Hypervisor Run Time counter records the amount of CPU time, per Logical processor, consumed by the hypervisor.*
-![01-hyper-v_logical_cpu.png](../../zz/images/01-hyper-v_logical_cpu.png "01-hyper-v_logical_cpu.png")
+![01-hyper-v_logical_cpu.png](attachments/01-hyper-v_logical_cpu.png "01-hyper-v_logical_cpu.png")
 
 ### Hyper-V Hypervisor Virtual Processor
 
 *There is one instance of the HVH Virtual Processor counter set for each child partition Virtual Processor that is configured. The guest machine Virtual Processor is the abstraction used in Hyper-V dispatching. The Virtual Processor instances are identified using the format guestname: Hv VP 0, guestname: Hv VP 1, etc., up to the number of Virtual Processors defined for each partition. The % Total Run Time and the % Guest Run Time counters are the most important measurements available at the guest machine Virtual Processor level.*
-![02-hyper-v_virtual_cpu.png](../../zz/images/02-hyper-v_virtual_cpu.png "02-hyper-v_virtual_cpu.png")
+![02-hyper-v_virtual_cpu.png](attachments/02-hyper-v_virtual_cpu.png "02-hyper-v_virtual_cpu.png")
 
 ### Hyper-V Hypervisor Root Virtual Processor
 
 *The HVH Root Virtual Processor counter set is identical to the metrics reported at the guest machine Virtual Processor level. Hyper-V automatically configures a Virtual Processor instance for each Logical Processor for use by the Root partition. The instances of these counters are identified as Root VP 0, Root VP 1, etc., up to VP n-1.*
-![03-hyper-v_root_cpu.png](../../zz/images/03-hyper-v_root_cpu.png "03-hyper-v_root_cpu.png")
+![03-hyper-v_root_cpu.png](attachments/03-hyper-v_root_cpu.png "03-hyper-v_root_cpu.png")
 
 ### CPU Wait Time per Dispatch
 
@@ -27,7 +27,7 @@
 *VMware by default takes a 20 second capture interval & provides a summation of time spent in Ready state. So you might find a value of 1500ms (summed) for a 20 second capture period. To get to a percentage you would simply take the 1500ms value & divide it by the amount of milliseconds in the 20 second capture period (20,000); then multiply by 100 to get a percentage of 7.5%. ((1500ms/20000ms)\*100)*
 
 **Calculate "CPU Wait Time per Dispatch" in %:**
-![12-CPU-Ready.png](../../zz/images/12-CPU-Ready.png "Datei:12-CPU-Ready.png")
+![12-CPU-Ready.png](attachments/12-CPU-Ready.png "Datei:12-CPU-Ready.png")
   * **What**: The average time (in nanoseconds) spent waiting for a virtual processor to be dispatched onto a logical processor.
   - **Counter**:
       - Hyper-V Hypervisor Root Virtual Processor\\CPU Wait Time per Dispatch
@@ -49,7 +49,7 @@
   - **Additional informations**:
       - Veeam writes in the documentation about Veeam ONE 11 following that is very likely a typing error:
 
-![02-cpu_wait_time_per_dispatch-veeam.png](../../zz/images/02-cpu_wait_time_per_dispatch-veeam.png "02-cpu_wait_time_per_dispatch-veeam.png")
+![02-cpu_wait_time_per_dispatch-veeam.png](attachments/02-cpu_wait_time_per_dispatch-veeam.png "02-cpu_wait_time_per_dispatch-veeam.png")
 
 ### Hyper-V Hypervisor Logical Processor - Physical CPU Context Switching
 
@@ -66,34 +66,34 @@
 
 ### Memory
 
-![04-hyper-v_memory.png](../../zz/images/04-hyper-v_memory.png "04-hyper-v_memory.png")
+![04-hyper-v_memory.png](attachments/04-hyper-v_memory.png "04-hyper-v_memory.png")
 
 ### Memory (NUMA)
 
-![05-hyper-v_numa.png](../../zz/images/05-hyper-v_numa.png "05-hyper-v_numa.png")
+![05-hyper-v_numa.png](attachments/05-hyper-v_numa.png "05-hyper-v_numa.png")
 
 ### Hyper-V Dynamic Memory
 
-![06-hyper-v_dynamic-memory.png](../../zz/images/06-hyper-v_dynamic-memory.png "06-hyper-v_dynamic-memory.png")
+![06-hyper-v_dynamic-memory.png](attachments/06-hyper-v_dynamic-memory.png "06-hyper-v_dynamic-memory.png")
 
 ### LogicalDisk
 
-![07-hyper-v_logicaldisk.png](../../zz/images/07-hyper-v_logicaldisk.png "07-hyper-v_logicaldisk.png")
+![07-hyper-v_logicaldisk.png](attachments/07-hyper-v_logicaldisk.png "07-hyper-v_logicaldisk.png")
 
 ### PhysicalDisk
 
-![08-hyper-v_physicaldisk.png](../../zz/images/08-hyper-v_physicaldisk.png "08-hyper-v_physicaldisk.png")
+![08-hyper-v_physicaldisk.png](attachments/08-hyper-v_physicaldisk.png "08-hyper-v_physicaldisk.png")
 
 ### Cluster Shared Volumes
 
 **IO Write/Read Latency:** *Tells you how many seconds read/write operations take on average. If you see a value 0.003 that means IO takes 3 milliseconds. When all IO are sent using Direct IO then this value should be very close to PhysicalDisk\\Avg.Disk sec/Read and PhysicalDisk\\Avg.Disk sec/Write accordingly. If IO are sent using Block Level Redirected IO then counters value should be close to Smb Client Share\\Avg.sec/Write and Smb Client Share\\Avg.sec/Read.*
-![09-hyper-v_csv.png](../../zz/images/09-hyper-v_csv.png "09-hyper-v_csv.png")
-![10-hyper-v_csv.png](../../zz/images/10-hyper-v_csv.png "10-hyper-v_csv.png")
+![09-hyper-v_csv.png](attachments/09-hyper-v_csv.png "09-hyper-v_csv.png")
+![10-hyper-v_csv.png](attachments/10-hyper-v_csv.png "10-hyper-v_csv.png")
 (\> 1 MB/s) indicates Shared VHDX files or that CSV is in redirected mode.
 
 ### Network Interface
 
-![11-hyper-v_network-interface-summary.png](../../zz/images/11-hyper-v_network-interface-summary.png "11-hyper-v_network-interface-summary.png") ![11-hyper-v_network-interface.png](../../zz/images/11-hyper-v_network-interface.png "11-hyper-v_network-interface.png")
+![11-hyper-v_network-interface-summary.png](attachments/11-hyper-v_network-interface-summary.png "11-hyper-v_network-interface-summary.png") ![11-hyper-v_network-interface.png](attachments/11-hyper-v_network-interface.png "11-hyper-v_network-interface.png")
 
 ### Monitored Notifications
 
@@ -126,7 +126,7 @@
 
   - With the pink marked Perfmon counters you can calculate the percentage of StorageQoS based on **Bandwidth Limit**.
 
-![01-perfmon storageqos.png](../../zz/images/01-perfmon_storageqos.png "Datei:01-perfmon storageqos.png")
+![01-perfmon storageqos.png](attachments/01-perfmon_storageqos.png "Datei:01-perfmon storageqos.png")
 
 ### Network Output Queue Length
 
@@ -149,7 +149,7 @@ If an output queue length of 2 or more is measured, consider adding one or more 
 
 ## Character Mapping
 
-![01-perfmon characters.png](../../zz/images/01-perfmon_characters.png "Datei:01-perfmon characters.png")
+![01-perfmon characters.png](attachments/01-perfmon_characters.png "Datei:01-perfmon characters.png")
 
 
 More information's / Source:

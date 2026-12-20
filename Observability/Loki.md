@@ -33,12 +33,12 @@ fe80::2283:f8ff:fe8d:54db
 *If your logs starts and ends with a curly bracket `{}` and double quotes are escaped `"` then your log format are in a JSON format.*
 **Before parsing**
 Query: `{namespace="<NAMESPACE>"}`
-![](../zz/images/loki_longhorn_json_logs_before.png)
+![](attachments/loki_longhorn_json_logs_before.png)
 
 **After parsing**
 Query: `{namespace="<NAMESPACE>"} | json | line_format "{{.log}}"`
 Explanation: *The `| json` interprets the JSON and extract new labels & fields. Then the `| line_format "{{.log}}"` displays the values of the extracted label `log` instead of the old `log` field.*
-![](../zz/images/loki_longhorn_json_logs_after.png)
+![](attachments/loki_longhorn_json_logs_after.png)
 
 
 ##### Parse nested JSON
@@ -170,7 +170,7 @@ namespace_high:
 
 
 ### Grafana Managed Rules
-![](../zz/images/loki_alerting_grafana_managed.png)
+![](attachments/loki_alerting_grafana_managed.png)
 
 
 
@@ -264,10 +264,10 @@ Cannot use parser `logfmt` directly after my steam selector, resp. all my Logs l
 *Here the same Loki/Promtail configuration first on RKE1 and then on RKE2, with this example query `{job="grafana/grafana-operator"}`:* 
 
 RKE1:  
-![](../zz/images/loki_rke1_json.png)
+![](attachments/loki_rke1_json.png)
 
 RKE2:  
-![](../zz/images/loki_rke2_logfmt.png)
+![](attachments/loki_rke2_logfmt.png)
 
 **Workaround**
 First parse the JSON, then format the log line and optionally parse the log again with logfmt: `{job="grafana/grafana-operator"} | json | line_format "{{.log}}" | logfmt` **-> This is only a workaround and recommended because of slow performance with multiple parsing!**

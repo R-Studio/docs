@@ -30,9 +30,9 @@
 }
 ```
 - Enable your custom CSS in the Obsidian settings (OPTIONS -> Appearance -> CSS snippets -> wider): 
-  ![CSS Snippet "wider"](../zz/images/obsidian_css_snippet_wider.png)
+  ![CSS Snippet "wider"](attachments/obsidian_css_snippet_wider.png)
 
 
 
 ## Community Plugins
-![](../zz/images/obsidian_plugins.png)
+![](attachments/obsidian_plugins.png)

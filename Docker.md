@@ -1,6 +1,6 @@
 # Docker
 _Docker is an open platform for developing, shipping, and running applications. Docker enables you to separate your applications from your infrastructure so you can deliver software quickly._
-![](../zz/images/docker_overview.png)
+![](attachments/docker_overview.png)
 
 ## Docker Commands
 Pull Docker image: `docker pull nginx`  
@@ -67,7 +67,7 @@ Build:  `sudo docker build -t updated_ubuntu:v1.0 .`
 
 
 ### Layers
-![docker_layers](../zz/images/docker_layers.png)
+![docker_layers](attachments/docker_layers.png)
 Basically, a layer, or _image layer_ is a change on an image, or an **intermediate image**. Every command you specify (`FROM`, `RUN`, `COPY`, etc.) in your Dockerfile causes the previous image to change, thus creating a new layer. You can think of it as staging changes when you're using git: You add a file's change, then another one, then another one...
 
 > **Important:** Use as less layers (commands) as possible (this decrease build time of a image).
@@ -77,7 +77,7 @@ Although there is nothing technically wrong with the above process, the final im
 Multi-stage builds allow you to separate the creation/preparation phases from the runtime environment. More information in the next chapter...
 
 #### Docker Multi-Stage Builds
-![docker_multistage](../zz/images/docker_multistage.png)
+![docker_multistage](attachments/docker_multistage.png)
 You can still have a single Dockerfile to define your complete build workflow. However, you can copy artefacts from one stage to another while discarding the data in layers you don’t need.
 
 **Example:**

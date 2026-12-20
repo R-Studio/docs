@@ -197,4 +197,4 @@ query:
 
 The following picture is a deep research AI generated infographic! Maybe the comparison is not accurate.
 
-![ClickHouse vs Grafana Stack Ob_2026-07-15_13-53-13](ClickHouse_vs_Grafana-Stack.png)
+![ClickHouse vs Grafana Stack Ob_2026-07-15_13-53-13](attachments/ClickHouse_vs_Grafana-Stack.png)

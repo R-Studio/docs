@@ -1,6 +1,6 @@
 # Checkpoint failed
-![01-Checkpoint_failed.png](../../../zz/images/01-Checkpoint_failed.png "01-Checkpoint_failed.png")
-![02-Checkpoint_failed-VSS.png](../../../zz/images/02-Checkpoint_failed-VSS.png "02-Checkpoint_failed-VSS.png")
+![01-Checkpoint_failed.png](attachments/01-Checkpoint_failed.png "01-Checkpoint_failed.png")
+![02-Checkpoint_failed-VSS.png](attachments/02-Checkpoint_failed-VSS.png "02-Checkpoint_failed-VSS.png")
 
 ## Errors
 

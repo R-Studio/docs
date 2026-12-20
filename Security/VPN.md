@@ -3,7 +3,7 @@
 ### Connect to several VPN-Servers at the same time
 To connect to several VPN-Servers with only one Windows VPN-Client, you have to create new `TAP-windows6` virtual network adapter.
 - To create a `TAP-windows6 virtual network adapter`: Search `tap` in windows search and click **Add a new TAP-Windows6 virtual network adapter**
- ![](../zz/images/openvpn_tap_adapter.png)
+ ![](attachments/openvpn_tap_adapter.png)
 
 
 ### Increase inactivity Timeout

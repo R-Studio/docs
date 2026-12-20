@@ -2,7 +2,7 @@
 # Capacity Report
 ## Example
 
-![Hyper-v_report.png](../../zz/images/Hyper-v_report.png "Hyper-v_report.png")
+![Hyper-v_report.png](attachments/Hyper-v_report.png "Hyper-v_report.png")
 
 ## Script
 

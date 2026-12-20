@@ -2,5 +2,7 @@
   "useTab": false,
   "showInlineTitle": true,
   "useMarkdownLinks": true,
-  "alwaysUpdateLinks": true
+  "alwaysUpdateLinks": true,
+  "attachmentFolderPath": "./attachments",
+  "newLinkFormat": "relative"
 }

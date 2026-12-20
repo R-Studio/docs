@@ -43,7 +43,7 @@ The binary of an container application is in /app and will be run when the conta
 
 > **IMPORTANT:** Don't mount the volume in /app because you get an error and the application not works. Instead mount the volume to an unused directory name (in this example /app/config (red)).
 
-![](../../zz/images/deployment_configmap_as_volume.png)
+![](attachments/deployment_configmap_as_volume.png)
 -> [Official Documentation](https://kubernetes.io/docs/concepts/configuration/configmap/#using-configmaps-as-files-from-a-pod)
 
 
@@ -541,9 +541,9 @@ There are two types of pod isolation:
 #### Conditions
 They are two conditions (OR, AND) for `ingress.from` and `egress.to`.
 If you want to use the OR condition write `-` before the selector like the following example:
-![](../../zz/images/kubernetes_network_policies_or-condition.png)
+![](attachments/kubernetes_network_policies_or-condition.png)
 If you want to use the AND condition then remove the "minus" like this example:
-![](../../zz/images/kubernetes_network_policies_and-condition.png)
+![](attachments/kubernetes_network_policies_and-condition.png)
 
 
 **Example: Allow Pods from a Namespace to communicate with my NGINX Pod on Port 80** 

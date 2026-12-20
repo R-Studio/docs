@@ -16,7 +16,7 @@ _An open-source monitoring system with a dimensional data model, flexible query 
 This calculates the rate of increase _per second_, averaged over the entire provided time window. Example: `rate(http_requests_total[5m])` yields the per-second rate of HTTP requests as averaged over a time window of 5 minutes. Breaks in monotonicity (such as **counter resets due to target restarts) are automatically adjusted** for. **This function is the most common**, as it yields a nicely smoothed rate with a predictable per-second output unit. 
 
 The following diagram shows an example of using `rate()` with a 1-minute window and samples that are 15 seconds apart, with one actual counter increase by `1` happening under the time window (*Source and a great blog post ->  [How Exactly Does PromQL Calculate Rates?](https://promlabs.com/blog/2021/01/29/how-exactly-does-promql-calculate-rates)*):
-![](../zz/images/prometheus_rate_window.png)
+![](attachments/prometheus_rate_window.png)
 
 #### irate()
 Called "instant rate": This calculates the rate of increase _per second_ just like `rate()`, but **only considers the _last two samples_ under the provided time window for the calculation and ignores all earlier ones**. Example: `irate(http_requests_total[5m])` looks at the two last samples under the provided 5-minute window and calculates the per-second rate of increase between them. This function can be helpful if you want to make a zoomed-in graph show very quick responses to changes in a rate, but **the output will be** much more **spiky** than for `rate()`. Breaks in monotonicity (such as **counter resets due to target restarts) are automatically adjusted** for. 
@@ -411,12 +411,12 @@ kube-state-metrics:
 ### Rules
 #### Alert - PrometheusRuleFailures: found duplicate series for the match group
 **Error:** found duplicate series for the match group {instance=""} on the right hand-side of the operation...many-to-many matching not allowed: matching labels must be unique on one side.
-![](../zz/images/prometheus_rule_evaluation_error.png)
+![](attachments/prometheus_rule_evaluation_error.png)
 
 **Affects:** Some rules in kubelet.rules & kubernetes-system-kubelet.
 
 **Cause:** The metric `kubelet_node_name` has the same information of a node multiple times. This is maybe because you had another Prometheus instance running in the past and not all resources was cleanly removed. In my case there was a orphaned service `prometheus-operator-kube-p-kubelet`:
-![](../zz/images/prometheus_rule_evaluation_error_kubelet_node_name.png)
+![](attachments/prometheus_rule_evaluation_error_kubelet_node_name.png)
 
 **Solution:** 
 * Search the orphaned serivce in metric `kubelet_node_name`. (*Like in the picture above.*)

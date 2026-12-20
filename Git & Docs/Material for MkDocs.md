@@ -18,7 +18,7 @@ Create a GitHub Repository and add following directories and files:
 
 #### Configure Permissions for GitHub Actions
 In your GitHub Repository go to **Settings -> Actions -> General** and configure following under **Workflow permissions**:
-![](../zz/images/github-pages_settings.png)
+![](attachments/github-pages_settings.png)
 
 
 ### Files
