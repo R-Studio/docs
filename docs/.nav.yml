@@ -1,10 +1,10 @@
 # Navigation order for Zensical (awesome-nav format).
-# Everything is listed automatically; only the homepage is pinned first
-# and the "Others" folder is moved to the end.
+# Everything is listed automatically: each top-level folder becomes a tab.
+# Only the homepage is pinned first (as "Home") and "Others" is moved to the end.
 preserve_directory_names: true
 sort:
   ignore_case: true
 nav:
-  - index.md
+  - Home: index.md
   - "*"
   - Others

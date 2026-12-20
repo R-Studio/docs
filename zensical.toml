@@ -30,6 +30,7 @@ features = [
   "content.code.copy",
   "navigation.indexes",
   "navigation.instant",
+  "navigation.tabs",
   "navigation.path",
   "navigation.top",
   "navigation.tracking",

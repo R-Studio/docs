@@ -263,7 +263,7 @@ To use the same values with the `--set` argument you can use it like following e
 **Install the Helm plugin:** `helm plugin install https://github.com/jkroepke/helm-secrets`
   -> If you are using Windows, run the following command after installation: `helm secrets patch windows` 
 
-More information's about how to encrypt a values file with SOPS: [Encryption & Decryption](../../Security/Encryption%20&%20Decryption.md)
+More information's about how to encrypt a values file with SOPS: [Encryption & Decryption](../../../Security/Encryption%20&%20Decryption.md)
 
 After you encrypted a values file with SOPS you can use the plugin like this
 
