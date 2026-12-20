@@ -1,6 +1,6 @@
 # Knowledge Base
 
-My personal knowledge base, written in Markdown with [Obsidian](https://obsidian.md/) and published with [Zensical](https://zensical.org/) on GitHub Pages: <https://r-studio.github.io/docs/>
+My personal knowledge base, written in Markdown with [Obsidian](https://obsidian.md/) and published with [Zensical](https://zensical.org/) on GitHub Pages: <https://docs.rhermann.ch/>
 
 ## Layout
 
@@ -16,4 +16,4 @@ uv venv .venv && uv pip install --python .venv/bin/python zensical
 .venv/bin/zensical serve
 ```
 
-Then open <http://localhost:8000/docs/>.
+Then open <http://localhost:8000/>.

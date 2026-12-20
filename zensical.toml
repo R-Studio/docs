@@ -8,7 +8,7 @@
 
 [project]
 site_name = "Knowledge Base"
-site_url = "https://r-studio.github.io/docs/"
+site_url = "https://docs.rhermann.ch/"
 repo_url = "https://github.com/R-Studio/docs"
 repo_name = "R-Studio/docs"
 edit_uri = "edit/main/docs/"
