@@ -8,7 +8,6 @@
 
 [project]
 site_name = "Knowledge Base"
-site_description = "My personal knowledge base."
 site_url = "https://r-studio.github.io/docs/"
 repo_url = "https://github.com/R-Studio/docs"
 repo_name = "R-Studio/docs"
@@ -58,6 +57,12 @@ toggle.name = "Switch to system preference"
 
 # Place "Others" last in the navigation (see docs/.nav.yml).
 [project.plugins.awesome-nav]
+
+# Search engine snippets: each page's description is taken automatically from
+# its first paragraph (trimmed to 160 characters) instead of one site-wide text.
+[project.plugins.meta-descriptions]
+trim = true
+quiet = true
 
 # GFM-compatible Markdown only (replaces Zensical's larger default set).
 [project.markdown_extensions.toc]
