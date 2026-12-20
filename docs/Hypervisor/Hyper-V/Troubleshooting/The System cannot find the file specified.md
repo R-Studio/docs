@@ -1,9 +1,10 @@
 # The System cannot find the file specified
 ## Error
-```
+
+```text
 The error code was '0x2' ('The System cannot find the file specified')
 The specified network resource or device is no longer available (0x80070037)
-Cluster resource 'Virtual Machine Configuration <VMName> of type 'Virtual Machine Configuration' in clustered role <VMName> failed. The error code was '0xd' ('The data is invalid.').
+Cluster resource 'Virtual Machine Configuration <VMName>' of type 'Virtual Machine Configuration' in clustered role '<VMName>' failed. The error code was '0xd' ('The data is invalid.').
 ```
 
 ## Cause

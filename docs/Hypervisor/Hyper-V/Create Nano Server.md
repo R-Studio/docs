@@ -1,9 +1,14 @@
 # Create Nano Server
 
+## Prerequisites
+
+1. Mount the Windows Server ISO
+2. Copy the folder *NanoServer* from the ISO to another path
+
 ## Basic Commands
 
 ``` powershell
-# Hyper-V_Nano_Server_erstellen
+# Change Working Directory
 cd D:\NanoServer
 
 # Import Module

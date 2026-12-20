@@ -10,22 +10,33 @@
 ## Solution
 
 - Run DiskPart
-- List and select the disk that needs to be made available.
-`LIST DISK`
+- List and select the disk that needs to be made available:
 
-`SELECT DISK <disk #>`
+    ```text
+    LIST DISK
+    SELECT DISK <disk #>
+    ```
 
-- If the disk is offline, bring it online by running
-`ONLINE DISK`
+- If the disk is offline, bring it online by running:
 
-- View the attributes by running
-`DETAIL DISK`
+    ```text
+    ONLINE DISK
+    ```
 
-- To clear the read only flag run
-`ATTRIBUTE DISK CLEAR READONLY`
+- View the attributes by running:
+
+    ```text
+    DETAIL DISK
+    ```
+
+- To clear the read only flag run:
+
+    ```text
+    ATTRIBUTE DISK CLEAR READONLY
+    ```
 
 - Exit DiskPart
 
-More informationen: <https://support.microsoft.com/de-ch/help/971436/you-may-see-media-is-write-protected-error-or-vds-error-80070013-after>
+More information: <https://support.microsoft.com/de-ch/help/971436/you-may-see-media-is-write-protected-error-or-vds-error-80070013-after>
 
 

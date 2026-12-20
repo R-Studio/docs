@@ -1,4 +1,3 @@
-
 # Capacity Report
 ## Example
 
@@ -6,285 +5,285 @@
 
 ## Script
 
-``` powershell
+```powershell
 #region Help
-# Hyper-V_Capacity_Report
+# ----------
 
 <#
-    .SYNOPSIS
+	.SYNOPSIS
+    
+		Get-HyperVReport.ps1 (aka Hyper-V Reporting Script) can be used to report Hyper-V Cluster or Standalone environments.
 
-        Get-HyperVReport.ps1 (aka Hyper-V Reporting Script) can be used to report Hyper-V Cluster or Standalone environments.
+		Highlights:
+			
+			o Creates a plain but detailed and user-friendly HTML report which is compatible with all modern browsers.
+			o Has an Overview section which shows momentary cluster resource usage.
+			o Storage Overcommitment (see details below)
+			o Shows alerts in the report for certain situations (utilizations, vm checkpoints, replication status, etc.)
+			o Provides more detailed information via tooltips in the HTML report. (cells with asteriks and highlighted)
+			o Includes a mode that reports only alerts in the Hyper-V environment. (aka HighlightsOnly mode)
+			o Collects information by using standard Hyper-V and Clustering PowerShell cmdlets and custom WMI queries.
+			o Checks and installs required runtime environment prerequisites like Hyper-V and Clustering Powershells.
+			o Can be used directly from command-line or as a scheduled Windows task.
+			o Supports report delivery via e-mail with advanced options. (authentication, TLS/SSL, multiple recipients)
+			o Advanced error handling and logging. (Console messages and log file)
 
-        Highlights:
+		Version History:
 
-            o Creates a plain but detailed and user-friendly HTML report which is compatible with all modern browsers.
-            o Has an Overview section which shows momentary cluster resource usage.
-            o Storage Overcommitment (see details below)
-            o Shows alerts in the report for certain situations (utilizations, vm checkpoints, replication status, etc.)
-            o Provides more detailed information via tooltips in the HTML report. (cells with asteriks and highlighted)
-            o Includes a mode that reports only alerts in the Hyper-V environment. (aka HighlightsOnly mode)
-            o Collects information by using standard Hyper-V and Clustering PowerShell cmdlets and custom WMI queries.
-            o Checks and installs required runtime environment prerequisites like Hyper-V and Clustering Powershells.
-            o Can be used directly from command-line or as a scheduled Windows task.
-            o Supports report delivery via e-mail with advanced options. (authentication, TLS/SSL, multiple recipients)
-            o Advanced error handling and logging. (Console messages and log file)
+			[x] Version 1.9 - 09.November.2017 - RHE: Change Date & Time Format
+			[ ] Version 1.8 - 08.November.2017 - RHE: Fix Incompatible Module Hyper-V (Import-Module Hyper-V 1.1)
+			[ ] Version 1.7 - 23.Oktober.2017 - RHE: Output Filename Changes ($Cluster + "-" +)
+			[ ] Version 1.6 - 20.Oktober.2017 - RHE: Minor fixes (Hyper-V\Get-VM & ($Cluster-Name HTML-Output)
+			[ ] Version 1.5 - 05.March.2015
+			[ ] Version 1.1 - 14.January.2015
+			[ ] Version 1.0 - 06.January.2015
 
-        Version History:
+		Requirements:
 
-            [x] Version 1.9 - 09.November.2017 - RHE: Change Date & Time Format
-            [ ] Version 1.8 - 08.November.2017 - RHE: Fix Incompatible Module Hyper-V (Import-Module Hyper-V 1.1)
-            [ ] Version 1.7 - 23.Oktober.2017 - RHE: Output Filename Changes ($Cluster + "-" +)
-            [ ] Version 1.6 - 20.Oktober.2017 - RHE: Minor fixes (Hyper-V\Get-VM & ($Cluster-Name HTML-Output)
-            [ ] Version 1.5 - 05.March.2015
-            [ ] Version 1.1 - 14.January.2015
-            [ ] Version 1.0 - 06.January.2015
-
-        Requirements:
-
-            o Hyper-V Targets (Clustered or Standalone)
-                * Active Directory domain membership
-                * Supported Operating Systems
-                    - Windows Server 2012
-                    - Windows Server 2012 R2
-                    - Windows Server 2016
-                    - Hyper-V Server 2012
-                    - Hyper-V Server 2012 R2
-                    - Hyper-V Server 2016
-            o Script Runtime Operating System (directly on a Hyper-V target or remote Windows operating system)
-                * Same or trusted Active Directory domain membership with Hyper-V target
-                * Supported Operating Systems
-                    - Windows Server 2012
-                    - Windows Server 2012 R2
-                    - Windows 8
-                    - Windows 8.1
-                    - Windows 10
-                * Windows PowerShell 3.0 or 4.0 (installed by default on supported server operating systems)
-                * Sets the Windows PowerShell execution policy to RemoteSigned or Unrestricted
-                * Hyper-V PowerShell (if not, automatically installed by the Get-HyperVReport.ps1 for server oses)
-                * Failover Clustering PowerShell (if not, automatically installed by the Get-HyperVReport.ps1 for server oses)
-                * The script requires administrative privileges on the target Hyper-V server(s)
+			o Hyper-V Targets (Clustered or Standalone)
+				* Active Directory domain membership
+				* Supported Operating Systems
+					- Windows Server 2012
+					- Windows Server 2012 R2
+					- Windows Server 2016
+					- Hyper-V Server 2012
+					- Hyper-V Server 2012 R2
+					- Hyper-V Server 2016
+			o Script Runtime Operating System (directly on a Hyper-V target or remote Windows operating system)
+				* Same or trusted Active Directory domain membership with Hyper-V target
+				* Supported Operating Systems 
+					- Windows Server 2012
+					- Windows Server 2012 R2
+					- Windows 8
+					- Windows 8.1
+					- Windows 10
+				* Windows PowerShell 3.0 or 4.0 (installed by default on supported server operating systems)
+				* Sets the Windows PowerShell execution policy to RemoteSigned or Unrestricted
+				* Hyper-V PowerShell (if not, automatically installed by the Get-HyperVReport.ps1 for server oses)
+				* Failover Clustering PowerShell (if not, automatically installed by the Get-HyperVReport.ps1 for server oses)
+				* The script requires administrative privileges on the target Hyper-V server(s)
 
     .DESCRIPTION
+ 
+		It can be difficult to monitor and assess resources in large Hyper-V environments. This script helps you to understand virtualization inventory, capacity and general resource availability in your Hyper-V environment. 
+
+		Report details:
+		
+		1) Cluster Overview (Applicable on clusters only):
+
+			o Pyhsical Resources
+				* Node
+				* Processor
+				* Memory
+				* Storage
+
+			o Virtual Resources
+				* vMachine
+				* vProcessor
+				* vMemory
+				* vStorage
+
+		2) Hyper-V Host (Clustered or Standalone):
+        
+			o Hostname
+				* Computer Manufacturer, Model
+			o Operating System Version
+			o State
+			o Uptime
+			o Domain Name
+			o Total and Running VM Count
+				* Detailed as Clustered and Non-clustered
+			o Processor Count
+				* Logical processor count
+				* Physical processor socket count
+				* Processor Manufacturer, Model, Ghz
+				* Hyper-Threading state for Intel processor (shown as tooltip)
+				* Virtual Processors per Logical Processor ratio
+			o Used Physical RAM
+			o Free Physical RAM
+			o Total Physical RAM
+
+		3) Disk/Volume (Clustered or Standalone):
+
+			o Name
+				* Volume Name (Local Volume, Clustered Volume, Cluster Shared Volume)
+				* Volume label or CSV path (shown as tooltip)
+				* Disk name (Physical Disk, Clustered Disk)
+				* Total/Allocated/Unallocated physical disk size (shown as tooltip)
+			o Disk/Volume State
+			o Usage (Logical Partition, Cluster Volume, Cluster Shared Volume, Quorum, System Volume, Pass-through, Unassigned)
+			o Owner
+			o Physical Disk Bus Type
+			o Volume File System
+			o Active VHD (Storage Overcommitment)
+			o Used Size
+			o Free Size
+			o Total Size
+
+		4) Virtual Machine
+
+			o Name
+				* VM name 
+				* Configuration XML path (shown as tooltip)
+				* Generation
+				* Version
+			o State
+			o Uptime
+			o Owner
+				* Owner hostname
+			o Virtual Processor
+				* Count
+			o Virtual RAM
+				* Startup
+				* Minimum (if dynamic memory enabled)
+				* Maximum (if dynamic memory enabled)
+				* Assigned
+			o Integration Services
+				* State like UpToDate, UpdateRequired, MayBeRequired, NotDetected
+				* Version number (shown as tooltip)
+			o Checkpoint
+				* Checkpoint state
+				* Checkpoint count (if exists, shown as tooltip)
+				* Checkpoint chain (if exists)
+			o Replica
+				* Replication State and Health
+				* Primary, Replica and Extended modes
+				* Replica Server or Primary Server (shown as tooltip)
+				* Replication Frequency (shown as tooltip)
+				* Last Replication Time (shown as tooltip)
+			o Disk
+				* VHD Name
+				* VHD File Path (shown as tooltip)
+				* Current VHD file size
+				* Maximum VHD disk size
+				* VHD Type
+				* Controller Type
+				* VHD fragmentation percent
+				* Including pass-through disks (if exists)
+				* Including differencing virtual disk chain (if exists)
+				* Can detects missing VHD files (if exists)
+			o Network Adapter
+				* Device type
+				* Connection status
+				* Virtual switch name
+				* IP address
+				* VLAN ID
+				* Advanced - MAC Address, MAC Type, DHCP Guard, Raouter Guard, Port Mirroring, Protected Network
+			o Can detects missing VHD files
+			o Can detects clustered VM configuration resource problems like offline
+			o Can detects clustered VM failed state
 
-        It can be difficult to monitor and assess resources in large Hyper-V environments. This script helps you to understand virtualization inventory, capacity and general resource availability in your Hyper-V environment.
-
-        Report details:
-
-        1) Cluster Overview (Applicable on clusters only):
-
-            o Pyhsical Resources
-                * Node
-                * Processor
-                * Memory
-                * Storage
-
-            o Virtual Resources
-                * vMachine
-                * vProcessor
-                * vMemory
-                * vStorage
-
-        2) Hyper-V Host (Clustered or Standalone):
-
-            o Hostname
-                * Computer Manufacturer, Model
-            o Operating System Version
-            o State
-            o Uptime
-            o Domain Name
-            o Total and Running VM Count
-                * Detailed as Clustered and Non-clustered
-            o Processor Count
-                * Logical processor count
-                * Physical processor socket count
-                * Processor Manufacturer, Model, Ghz
-                * Hyper-Threading state for Intel processor (shown as tooltip)
-                * Virtual Processors per Logical Processor ratio
-            o Used Physical RAM
-            o Free Physical RAM
-            o Total Physical RAM
-
-        3) Disk/Volume (Clustered or Standalone):
-
-            o Name
-                * Volume Name (Local Volume, Clustered Volume, Cluster Shared Volume)
-                * Volume label or CSV path (shown as tooltip)
-                * Disk name (Physical Disk, Clustered Disk)
-                * Total/Allocated/Unallocated physical disk size (shown as tooltip)
-            o Disk/Volume State
-            o Usage (Logical Partition, Cluster Volume, Cluster Shared Volume, Quorum, System Volume, Pass-through, Unassigned)
-            o Owner
-            o Physical Disk Bus Type
-            o Volume File System
-            o Active VHD (Storage Overcommitment)
-            o Used Size
-            o Free Size
-            o Total Size
-
-        4) Virtual Machine
-
-            o Name
-                * VM name
-                * Configuration XML path (shown as tooltip)
-                * Generation
-                * Version
-            o State
-            o Uptime
-            o Owner
-                * Owner hostname
-            o Virtual Processor
-                * Count
-            o Virtual RAM
-                * Startup
-                * Minimum (if dynamic memory enabled)
-                * Maximum (if dynamic memory enabled)
-                * Assigned
-            o Integration Services
-                * State like UpToDate, UpdateRequired, MayBeRequired, NotDetected
-                * Version number (shown as tooltip)
-            o Checkpoint
-                * Checkpoint state
-                * Checkpoint count (if exists, shown as tooltip)
-                * Checkpoint chain (if exists)
-            o Replica
-                * Replication State and Health
-                * Primary, Replica and Extended modes
-                * Replica Server or Primary Server (shown as tooltip)
-                * Replication Frequency (shown as tooltip)
-                * Last Replication Time (shown as tooltip)
-            o Disk
-                * VHD Name
-                * VHD File Path (shown as tooltip)
-                * Current VHD file size
-                * Maximum VHD disk size
-                * VHD Type
-                * Controller Type
-                * VHD fragmentation percent
-                * Including pass-through disks (if exists)
-                * Including differencing virtual disk chain (if exists)
-                * Can detects missing VHD files (if exists)
-            o Network Adapter
-                * Device type
-                * Connection status
-                * Virtual switch name
-                * IP address
-                * VLAN ID
-                * Advanced - MAC Address, MAC Type, DHCP Guard, Raouter Guard, Port Mirroring, Protected Network
-            o Can detects missing VHD files
-            o Can detects clustered VM configuration resource problems like offline
-            o Can detects clustered VM failed state
-
-    .PARAMETER  Cluster
-
-        A single Hyper-V Cluster name.
-
-    .PARAMETER  VMHost
-
-        A single standalone Hyper-V Host name or an array of standalone Hyper-V Host names.
-
-    .PARAMETER  HighlightsOnly
-
-        A filtering mode only allows the reporting of highlighted events and alerts.
-
-    .PARAMETER  ReportFilePath
-
-        HTML report file path. Script working directory is the default value.
-
-    .PARAMETER  ReportFileNamePrefix
-
-        HTML report file name prefix. The default value is "HyperVReport"
-
-    .PARAMETER SendMail
-
-        Send e-mail option ($true/$false). The default value is "$fale".
-
-    .PARAMETER SMTPServer
-
-        Mail server address.
-
-    .PARAMETER SMTPPort
-
-        Mail server port. The default value is "25".
-
-    .PARAMETER MailTo
-
-        A single mail recipient or an array of mail recipients.
-
-    .PARAMETER MailFrom
-
-        Mail sender address.
-
-    .PARAMETER MailFromPassword
-
-        Mail sender password for SMTP authentication.
-
-    .PARAMETER SMTPServerTLSorSSL
-
-        SMTP TLS/SSL option ($true/$false). The default value is "$fale".
-
-    .PARAMETER ReportFileNameTimeStamp
-
-        Adds Timestamp to HTML report file name (The default is $true). If you set it to $false then html report’s filename will not have date and time value and it will always has the same filename.
-
-    .EXAMPLE
-
-        Creates a Hyper-V Cluster report in the working directory.
-
-        .\Get-HyperVReport.ps1 -Cluster Hvcluster1
-
-    .EXAMPLE
-
-        Creates a Hyper-V Cluster report that shown only highlighted events and alerts in the working directory.
-
-        .\Get-HyperVReport.ps1 -Cluster Hvcluster1 -HighlightsOnly $true
-
-    .EXAMPLE
-
-        Creates one or more standalone Hyper-V Host(s) report in the working directory.
-
-        .\Get-HyperVReport.ps1 -VMHost Host1,Host2,Host3
-
-    .EXAMPLE
-
-        Creates a Hyper-V Cluster report with custom file name prefix and saves is to the specified folder.
-
-        .\Get-HyperVReport.ps1 -Cluster Hvcluster1 -ReportFileNamePrefix HvReport -ReportFilePath c:\tools
-
-    .EXAMPLE
-
-        Creates a Hyper-V Cluster report and sends it to multiple recipients as attachment without smtp authentication.
-
-        .\Get-HyperVReport.ps1 -Cluster Hvcluster1 -SendMail $true -SMTPServer 10.29.0.50 -MailFrom sender@hyperv.corp -MailTo recepient1@hyperv.corp,recepient2@hyperv.corp
-
-    .EXAMPLE
-
-        Creates a Hyper-V Cluster report and sends it to multiple recipients as attachment with smtp authentication and TLS/SSL communication. -SMTPServerTLSorSSL is optional and used if forced by the smtp server.
-
-        .\Get-HyperVReport.ps1 -Cluster Hvcluster1 -SendMail $true -SMTPServer 10.29.0.50 -MailFrom sender@hyperv.corp -MailFromPassword P@ssw0rd -SMTPServerTLSorSSL $true -MailTo recepient1@hyperv.corp,recepient2@hyperv.corp
-
-    .INPUTS
-
-        None
-
-    .OUTPUTS
-
-        None
-
-    .NOTES
-
-        Author: Serhat AKINCI
-        Website: http://www.serhatakinci.com
-        Email: serhatakinci@gmail.com
-        Date created: 26.December.2014
-
-        Changes: Robin Hermann
-        Last modified: 09.November.2017
-        Version: 1.9
-
-    .LINK
-
-        http://www.serhatakinci.com
-        https://twitter.com/serhatakinci
+	.PARAMETER  Cluster
+ 
+		A single Hyper-V Cluster name.
+ 
+	.PARAMETER  VMHost
+ 
+		A single standalone Hyper-V Host name or an array of standalone Hyper-V Host names.
+
+	.PARAMETER  HighlightsOnly
+ 
+		A filtering mode only allows the reporting of highlighted events and alerts.
+
+	.PARAMETER  ReportFilePath
+ 
+		HTML report file path. Script working directory is the default value.
+
+	.PARAMETER  ReportFileNamePrefix
+ 
+		HTML report file name prefix. The default value is "HyperVReport"
+
+	.PARAMETER SendMail
+ 
+		Send e-mail option ($true/$false). The default value is "$fale".
+
+	.PARAMETER SMTPServer
+ 
+		Mail server address.
+
+	.PARAMETER SMTPPort
+ 
+		Mail server port. The default value is "25".
+
+	.PARAMETER MailTo
+ 
+		A single mail recipient or an array of mail recipients.
+
+	.PARAMETER MailFrom
+ 
+		Mail sender address.
+
+	.PARAMETER MailFromPassword
+ 
+		Mail sender password for SMTP authentication.
+
+	.PARAMETER SMTPServerTLSorSSL
+ 
+		SMTP TLS/SSL option ($true/$false). The default value is "$fale".
+
+	.PARAMETER ReportFileNameTimeStamp
+ 
+		Adds Timestamp to HTML report file name (The default is $true). If you set it to $false then html report’s filename will not have date and time value and it will always has the same filename.
+		 
+	.EXAMPLE
+
+		Creates a Hyper-V Cluster report in the working directory.
+
+		.\Get-HyperVReport.ps1 -Cluster Hvcluster1
+
+	.EXAMPLE
+
+		Creates a Hyper-V Cluster report that shown only highlighted events and alerts in the working directory.
+
+		.\Get-HyperVReport.ps1 -Cluster Hvcluster1 -HighlightsOnly $true
+
+	.EXAMPLE
+
+		Creates one or more standalone Hyper-V Host(s) report in the working directory.
+
+		.\Get-HyperVReport.ps1 -VMHost Host1,Host2,Host3
+
+	.EXAMPLE
+
+		Creates a Hyper-V Cluster report with custom file name prefix and saves is to the specified folder.
+
+		.\Get-HyperVReport.ps1 -Cluster Hvcluster1 -ReportFileNamePrefix HvReport -ReportFilePath c:\tools
+ 
+	.EXAMPLE
+
+		Creates a Hyper-V Cluster report and sends it to multiple recipients as attachment without smtp authentication.
+
+		.\Get-HyperVReport.ps1 -Cluster Hvcluster1 -SendMail $true -SMTPServer 10.29.0.50 -MailFrom sender@hyperv.corp -MailTo recepient1@hyperv.corp,recepient2@hyperv.corp
+
+	.EXAMPLE
+
+		Creates a Hyper-V Cluster report and sends it to multiple recipients as attachment with smtp authentication and TLS/SSL communication. -SMTPServerTLSorSSL is optional and used if forced by the smtp server.
+
+		.\Get-HyperVReport.ps1 -Cluster Hvcluster1 -SendMail $true -SMTPServer 10.29.0.50 -MailFrom sender@hyperv.corp -MailFromPassword P@ssw0rd -SMTPServerTLSorSSL $true -MailTo recepient1@hyperv.corp,recepient2@hyperv.corp
+ 
+	.INPUTS
+ 
+		None
+ 
+	.OUTPUTS
+ 
+		None
+ 
+	.NOTES
+ 
+		Author: Serhat AKINCI
+		Website: http://www.serhatakinci.com
+		Email: serhatakinci@gmail.com
+		Date created: 26.December.2014
+		
+		Changes: Robin Hermann
+		Last modified: 09.November.2017
+		Version: 1.9
+ 
+	.LINK
+    
+		http://www.serhatakinci.com
+		https://twitter.com/serhatakinci
 #>
 
 #endregion Help
@@ -312,7 +311,7 @@ Param (
                 Mandatory=$false,
                 HelpMessage='Reports that shown only highlighted events and alerts')]
                 [bool]$HighlightsOnly = $false,
-
+    
     [parameter(
                 Mandatory=$false,
                 HelpMessage='Disk path for HTML reporting file')]
@@ -377,7 +376,7 @@ Param (
 
             [Parameter(Mandatory = $true)]
             [string]$ComputerName,
-
+            
             [Parameter(Mandatory = $true)]
             [string]$Namespace,
 
@@ -394,7 +393,7 @@ Param (
             [switch]$AI
 
         )
-
+    
         # Base string
         $wmiCommand = "gwmi -ComputerName $ComputerName -Namespace $Namespace -Class $Class -ErrorAction Stop"
 
@@ -425,7 +424,7 @@ Param (
             $wmiResult = $_.Exception.Message
             $ResultCode = "0"
         }
-
+    
         # If wmiResult is null
         if ($wmiResult -eq $null) {
             $wmiResult = "Result is null"
@@ -438,12 +437,12 @@ Param (
     # Write Log
     Function sPrint {
 
-        param(
-
+        param( 
+        
             [byte]$Type=1,
             [string]$Message,
             [bool]$WriteToLogFile
-
+        
         )
 
         $TimeStamp = Get-Date -Format "dd.MMM.yyyy HH:mm:ss"
@@ -493,13 +492,13 @@ Param (
     Function sConvert-Size {
 
         param (
-            # Disk or Volume Space
-            [Parameter(Mandatory = $false)]
-            $DiskVolumeSpace,
+	        # Disk or Volume Space
+	        [Parameter(Mandatory = $false)]
+	        $DiskVolumeSpace,
 
-            # Disk or Volume Space Input Unit
-            [Parameter(Mandatory = $true)]
-            [string]$DiskVolumeSpaceUnit
+	        # Disk or Volume Space Input Unit
+	        [Parameter(Mandatory = $true)]
+	        [string]$DiskVolumeSpaceUnit
         )
 
         if ($DiskVolumeSpaceUnit -eq "byte") { # byte input
@@ -533,9 +532,9 @@ Param (
                 $DiskVolumeSpace =  $DiskVolumeSpace
                 $DiskVolumeSpaceUnit = "Byte"
                 return $DiskVolumeSpace, $DiskVolumeSpaceUnit
-            }
+            }    
         }
-        elseif ($DiskVolumeSpaceUnit -eq "kb") { # kb input
+        elseif ($DiskVolumeSpaceUnit -eq "kb") { # kb input 
             if (($DiskVolumeSpace -ge "1") -and ($DiskVolumeSpace -lt "1024")) {
                 $DiskVolumeSpace =  $DiskVolumeSpace
                 $DiskVolumeSpaceUnit = "KB"
@@ -565,9 +564,9 @@ Param (
                 $DiskVolumeSpace =  $DiskVolumeSpace
                 $DiskVolumeSpaceUnit = "KB"
                 return $DiskVolumeSpace, $DiskVolumeSpaceUnit
-            }
+            }    
         }
-        elseif ($DiskVolumeSpaceUnit -eq "mb") { # mb input
+        elseif ($DiskVolumeSpaceUnit -eq "mb") { # mb input 
             if (($DiskVolumeSpace -ge "1") -and ($DiskVolumeSpace -lt "1024")) {
                 $DiskVolumeSpace =  $DiskVolumeSpace
                 $DiskVolumeSpaceUnit = "MB"
@@ -592,7 +591,7 @@ Param (
                 $DiskVolumeSpace =  $DiskVolumeSpace
                 $DiskVolumeSpaceUnit = "MB"
                 return $DiskVolumeSpace, $DiskVolumeSpaceUnit
-            }
+            }    
         }
         else {
             return "Unknown Parameter"
@@ -601,9 +600,9 @@ Param (
 
     # Convert BusType Value to BusType Name
     Function sConvert-BusTypeName {
-
+    
         Param ([Byte] $BusTypeValue)
-
+    
         if ($BusTypeValue -eq 1){$Result = "SCSI"}
         elseif ($busTypeValue -eq 2){$Result = "ATAPI"}
         elseif ($busTypeValue -eq 3){$Result = "ATA"}
@@ -628,7 +627,7 @@ Param (
 
     # Convert Cluster Disk State Value to Name
     Function sConvert-ClusterDiskState {
-
+    
         Param ([Byte] $StateValue)
 
         if ($StateValue -eq 0){$Result = "Inherited",$stateBgColors[5],$stateWordColors[5]}
@@ -639,7 +638,7 @@ Param (
         elseif ($StateValue -eq 127){$Result = "Offline",$stateBgColors[2],$stateWordColors[2]}
         elseif ($StateValue -eq 128){$Result = "Pending",$stateBgColors[4],$stateWordColors[4]}
         elseif ($StateValue -eq 129){$Result = "Online Pending",$stateBgColors[4],$stateWordColors[4]}
-        elseif ($StateValue -eq 130){$Result = "Offline Pending",$stateBgColors[4],$stateWordColors[4]}
+        elseif ($StateValue -eq 130){$Result = "Offline Pending",$stateBgColors[4],$stateWordColors[4]}  
         else {$Result = "Unknown",$stateBgColors[5],$stateWordColors[5]} # Including "-1" state
 
         Return $Result
@@ -647,9 +646,9 @@ Param (
 
     # Convert BusType Value to BusType Name
     Function sConvert-DiskPartitionStyle {
-
+    
         Param ([Byte] $PartitionStyleValue)
-
+    
         if ($PartitionStyleValue -eq 1) {
             $Result = "MBR"
         }
@@ -717,7 +716,7 @@ Param (
     # HighlightsOnly Mode String
     $hlString = $null
     if ($HighlightsOnly) {
-        $hlString = "<center><span style=""padding-top:1px;padding-bottom:1px;font-size:12px;background-color:#FBD95B;color:#FFFFFF""> (HighlightsOnly Mode) </span></center>"
+        $hlString = "<center><span style=""padding-top:1px;padding-bottom:1px;font-size:12px;background-color:#FBD95B;color:#FFFFFF"">&nbsp;(HighlightsOnly Mode)&nbsp;</span></center>"
         sPrint -Type 1 -Message "HighlightsOnly mode is enabled." -WriteToLogFile $True
     }
 
@@ -739,7 +738,7 @@ Param (
     if (!(Test-Path -Path $LogFile)) {
 
         New-Item -Path $LogFile -ItemType file -Force -ErrorAction SilentlyContinue | Out-Null
-
+    
         if (Test-Path -Path $LogFile) {
             sPrint -Type 6 -WriteToLogFile $true
             sPrint -Type 5 -Message "----- Start -----" -WriteToLogFile $true
@@ -778,7 +777,7 @@ Param (
     $osVersion = $null
     $osName = $null
     $osVersion = sGet-Wmi -ComputerName $env:COMPUTERNAME -Namespace root\Cimv2 -Class Win32_OperatingSystem -Property Version,Caption
-
+    
         if ($osVersion[1] -eq 1) {
             $osName = $osVersion[0].Caption
             $osVersion = $osVersion[0].Version
@@ -845,7 +844,7 @@ Param (
                             Break
                         }
                     }
-
+            
                     # Check Failover Cluster PowerShell
                     if ($Cluster) {
                         if ((Get-WindowsFeature -ComputerName $env:COMPUTERNAME -Name "RSAT-Clustering-PowerShell").Installed)
@@ -874,7 +873,7 @@ Param (
                 sPrint -Type 0 -Message "$($env:COMPUTERNAME.ToUpper()): Incompatible operating system version detected. Supported operating systems are Windows Server 2012 and Windows Server 2012 R2." -WriteToLogFile $True
                 sPrint -Type 0 -Message "Script terminated!" -WriteToLogFile $True
                 Break
-            }
+            }    
         }
         else {
             sPrint -Type 0 -Message "$($env:COMPUTERNAME.ToUpper()): Could not detect operating system version." -WriteToLogFile $True
@@ -901,7 +900,7 @@ Param (
     /*Reset CSS*/
     html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q, s, samp,
     small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td,
-    article, aside, canvas, details, embed, figure, figcaption, footer, header, hgroup, menu, nav, output, ruby, section, summary,
+    article, aside, canvas, details, embed, figure, figcaption, footer, header, hgroup, menu, nav, output, ruby, section, summary, 
     time, mark, audio, video {margin: 0;padding: 0;border: 0;font-size: 100%;font: inherit;vertical-align: baseline;}
     ol, ul {list-style: none;}
     blockquote, q {quotes: none;}
@@ -948,7 +947,7 @@ Param (
 
     .Overview{
         width:100%;
-        min-width:1280px;
+	    min-width:1280px;
         margin-bottom:30px;
     }
 
@@ -1051,17 +1050,17 @@ Param (
 
     #region Gathering Hyper-V Host Information
     #-----------------------------------------
-
+    
 
     if ($Cluster) {
-
+    
         if (($Cluster -eq "localhost") -or ($Cluster -eq "127.0.0.1")) {
             $ClusterName = $env:COMPUTERNAME
         }
         else {
             $ClusterName = $Cluster
         }
-
+    
         $ClusterNodes = $null
 
         if (Get-Cluster -Name $ClusterName -ErrorAction SilentlyContinue) {
@@ -1096,7 +1095,7 @@ Param (
                     sPrint -Type 0 -Message "Script terminated!" -WriteToLogFile $True
                     Break
                 }
-
+            
                 $osVersion = $null
                 $getClusterOwnerNode = Get-ClusterNode -Cluster $ClusterName -Name $clusterOwnerHostName
                 $osVersion = ($getClusterOwnerNode.MajorVersion).ToString() + "." + ($getClusterOwnerNode.MinorVersion).ToString()
@@ -1142,7 +1141,7 @@ Param (
             Break
         }
     }
-
+    
     if ($VMHost) {
 
         if (($Cluster -eq "localhost") -or ($Cluster -eq "127.0.0.1")) {
@@ -1163,7 +1162,7 @@ Param (
         foreach ($ComputerName in $Computers) {
             $osVersion = $null
             $osVersion = sGet-Wmi -ComputerName $ComputerName -Namespace root\Cimv2 -Class Win32_OperatingSystem -Property Version
-
+        
             if ($osVersion[1] -eq 1) {
                 $osVersion = $osVersion[0].Version
             }
@@ -1203,7 +1202,7 @@ Param (
                     sPrint -Type 0 -Message "$($ComputerName.ToUpper()): Could not be added to the VMHost list because incompatible operating system version detected." -WriteToLogFile $True
                     $invalidVmHost += $ComputerName
                     $invalidVmHostMsg += "Could not be added to the VMHost list because incompatible operating system version detected"
-                }
+                }            
             }
             else
             {
@@ -1221,7 +1220,7 @@ Param (
         Break
     }
     else {
-
+    
         if ($Cluster)
         {
             sPrint -Type 1 "Available Hyper-V Cluster Node(s) for reporting: $VMHosts" -WriteToLogFile $True
@@ -1274,7 +1273,7 @@ Param (
         $vmHostVmCount = $vmHostVMs.Count + ($offlineVmConfigData | where{$_.OwnerNode -eq "$vmHostItem"}).Count
         $vmHostRunningVmCount = ($vmHostVMs | where{$_.State -eq "Running"}).Count
         $vmHostRunningClusVmCount = ($vmHostVMs | where{($_.IsClustered -eq $true) -and ($_.State -eq "Running")}).Count
-        $vmHostRunningNonClusVmCount = $vmHostRunningVmCount - $vmHostRunningClusVmCount
+        $vmHostRunningNonClusVmCount = $vmHostRunningVmCount - $vmHostRunningClusVmCount 
         $vmHostTotalVProc = (($vmHostVMs | where{(($_.State -eq "Running") -or ($_.State -eq "Paused"))}).ProcessorCount | Measure-Object -Sum).Sum
         $vmHostClusVProc = (($vmHostVMs | where{(($_.State -eq "Running") -and ($_.IsClustered -eq $true)) -or (($_.State -eq "Paused") -and ($_.IsClustered -eq $true))}).ProcessorCount | Measure-Object -Sum).Sum
         $vmHostWmiData = Get-WmiObject -ComputerName $vmHostItem -Class Win32_OperatingSystem
@@ -1289,7 +1288,7 @@ Param (
         }
         else
         {
-            $vmHostState = "Up"
+            $vmHostState = "Up"  
         }
 
         # State Colors
@@ -1315,14 +1314,14 @@ Param (
             $outVmHostState = "Unknown",$stateBgColors[5],$stateWordColors[5]
             $highL = $true
         }
-
+    
         # Clear
         $TotalUsedMemory = $null
         $TotalFreeMemory = $null
         $TotalVisibleMemory = $null
         $vmHostUptime = $null
         $TotalFreeMemoryPercentage = $null
-
+     
         # Memory Capacty
         $TotalUsedMemory = sConvert-Size -DiskVolumeSpace ($vmHostWmiData.TotalVisibleMemorySize - $vmHostWmiData.FreePhysicalMemory) -DiskVolumeSpaceUnit kb
         $TotalFreeMemory = sConvert-Size -DiskVolumeSpace $vmHostWmiData.FreePhysicalMemory -DiskVolumeSpaceUnit kb
@@ -1350,7 +1349,7 @@ Param (
 
         # Hostname
         $outVMHostName = ($vmHostGet.ComputerName).ToUpper()
-
+     
         # Uptime
         $vmHostUptime = ([Management.ManagementDateTimeConverter]::ToDateTime($vmHostWmiData.LocalDateTime)) - ([Management.ManagementDateTimeConverter]::ToDateTime($vmHostWmiData.LastBootUpTime))
             if($vmHostUptime.Days -eq "0"){$vmHostUptimeDays = ""}
@@ -1413,18 +1412,16 @@ Param (
         # Data Line
         $chargerVMHostTable ="
                 <tr><!--Data Line-->
-                    <td><p style=""text-align:left;""><abbr title=""Manufacturer: $($outVmHostComputerInfo.Manufacturer)
-Model: $($outVmHostComputerInfo.Model)"">$($outVMHostName) <span style=""font-size:10px;color:orange"">*</span></abbr><br><span style=""font-size:10px;color:#BDBDBD;text-align:left"">$($vmHostOsVersion)</span></p></td>
+                    <td><p style=""text-align:left;""><abbr title=""Manufacturer: $($outVmHostComputerInfo.Manufacturer)&#10;Model: $($outVmHostComputerInfo.Model)"">$($outVMHostName) <span style=""font-size:10px;color:orange"">*</span></abbr><br><span style=""font-size:10px;color:#BDBDBD;text-align:left"">$($vmHostOsVersion)</span></p></td>
                     <td bgcolor=""$($outVmHostState[1])""><p style=""color:$($outVmHostState[2])"">$($outVmHostState[0])</p></td>
                     <td><p>$($vmHostUptimeDays)$($vmHostUptime)</p></td>
                     <td><p>$($vmHostGet.FullyQualifiedDomainName)</p></td>
                     <td><p style=""line-height:1.2"">$($vmHostVmCount) <br><span style=""font-size:10px;color:#BDBDBD""><abbr title=""Non-Clustered: $($vmHostRunningNonClusVmCount) | Clustered: $($vmHostRunningClusVmCount)"">$($vmHostRunningVmCount) Running <span style=""font-size:10px;color:orange"">*</span></abbr></span></p></td>
                     <td><p style=""line-height:1.2"">$($vmHostTotalVProc)<br><abbr title=""Virtual Processors per Logical Processor ratio (VP:LP)""><span style=""font-size:10px;color:#BDBDBD"">$($vmHostVpLpRatio):1 <span style=""font-size:10px;color:orange"">*</span></span></abbr></p></td>
-                    <td><p style=""line-height:1.2"">$($vmHostLpCount) <br><span style=""font-size:10px;color:#BDBDBD""><abbr title=""Hyper-Threading: $($htState)
-Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:10px;color:orange"">*</span></abbr></span></p></td>
+                    <td><p style=""line-height:1.2"">$($vmHostLpCount) <br><span style=""font-size:10px;color:#BDBDBD""><abbr title=""Hyper-Threading: $($htState)&#10;Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:10px;color:orange"">*</span></abbr></span></p></td>
                     <td><p style=""line-height:1.2"">$(($TotalUsedMemory)[0])<br><span style=""font-size:10px"">$(($TotalUsedMemory)[1])</span></p></td>
                     <td bgcolor=""$($outVmHostFreeMemoryState[0])""><p style=""line-height:1.2"">$(($TotalFreeMemory)[0])<br><span style=""font-size:10px"">$(($TotalFreeMemory)[1])</span></p></td>
-                    <td><p style=""line-height:1.2"">$(($TotalVisibleMemory)[0]) <span style=""font-size:10px"">$(($TotalVisibleMemory)[1])</span> <br><span style=""font-size:10px;background-color:$($outVmHostFreeMemoryState[1]);color:$($outVmHostFreeMemoryState[2])""> ~%$($TotalFreeMemoryPercentage) free </span></p></td>
+                    <td><p style=""line-height:1.2"">$(($TotalVisibleMemory)[0]) <span style=""font-size:10px"">$(($TotalVisibleMemory)[1])</span> <br><span style=""font-size:10px;background-color:$($outVmHostFreeMemoryState[1]);color:$($outVmHostFreeMemoryState[2])"">&nbsp;~%$($TotalFreeMemoryPercentage) free&nbsp;</span></p></td>
                 </tr>"
 
         # Add to HTML Table
@@ -1457,7 +1454,7 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
                     <td bgcolor=""$($stateBgColors[2])""><p style=""color:$($stateWordColors[2])"">Unaccessible</p></td>
                     <td colspan=""8""><p style=""text-align:left; color:#BDBDBD"">$($invalidVmHostMsg[$numb])</p></td>
                 </tr>"
-
+    
         $numb = $numb + 1
 
         }
@@ -1484,14 +1481,14 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
         {
             $outVMHostTable +="
                 <tr><!--Data Line-->
-                    <td colspan=""10""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">  All Hyper-V Cluster Nodes are healthy  </span></p></td>
+                    <td colspan=""10""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">&nbsp;&nbsp;All Hyper-V Cluster Nodes are healthy&nbsp;&nbsp;</span></p></td>
                 </tr>"
         }
         else
         {
             $outVMHostTable +="
                 <tr><!--Data Line-->
-                    <td colspan=""10""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08""> All Standalone Hyper-V Hosts are healthy  </span></p></td>
+                    <td colspan=""10""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">&nbsp;All Standalone Hyper-V Hosts are healthy&nbsp;&nbsp;</span></p></td>
                 </tr>"
         }
     }
@@ -1540,7 +1537,7 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
     $activeVhds = @()
 
     ForEach ($VMHostItem in $VMHosts) {
-
+    
         $getVMerr = $null
         $VMs = Hyper-V\Get-VM -ComputerName $VMHostItem -ErrorVariable getVMerr -ErrorAction SilentlyContinue
         $vNetworkAdapters = Hyper-V\Get-VM -ComputerName $VMHostItem | Get-VMNetworkAdapter -ErrorAction SilentlyContinue
@@ -1556,7 +1553,7 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
         if ($VMs)
         {
             $cntVM = $cntVM + 1
-
+        
             foreach ($VM in $VMs)
             {
                 $highL = $false
@@ -1620,7 +1617,7 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
                         }
 
                         $ovUsedVmMemory = $ovUsedVmMemory + $VM.MemoryAssigned
-                    }
+                    } 
 
                     # Clustered VM State
                     $getClusVMerr = $null
@@ -1640,7 +1637,7 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
                         else
                         {
                             $outVmState = "Running"
-                        }
+                        } 
                     }
                     elseif ($clusVmState -eq "Offline")
                     {
@@ -1651,7 +1648,7 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
                         else
                         {
                             $outVmState = "Off"
-                        }
+                        } 
                     }
                     else
                     {
@@ -1691,7 +1688,7 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
                     $vmStateBgColor = $stateBgColors[5]
                     $vmStateWordColor = $stateWordColors[5]
                 }
-
+        
                 # Uptime
                 if ($VM.Uptime -eq "00:00:00")
                 {
@@ -1717,7 +1714,7 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
 
                 # vCPU
                 $outVmCPU = $VM.ProcessorCount
-
+        
                 # IS State, Version and Color
                 if ($VM.IntegrationServicesState -eq "Up to date")
                 {
@@ -1768,7 +1765,7 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
                         $vmIsStateWordColor = ""
                     }
                 }
-
+        
                 # Checkpoint State and Color
                 if ($VM.ParentSnapshotId)
                 {
@@ -1800,68 +1797,55 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
                         if ($getVmReplItem.Mode -eq "Primary") #Primary
                         {
                             $outVmReplType = "Primary"
-                            $outVmReplServer = "ReplicaServer: $($getVmReplItem.ReplicaServer)
-"
+                            $outVmReplServer = "ReplicaServer: $($getVmReplItem.ReplicaServer) &#10;"
                         }
                         elseif ($getVmReplItem.Mode -eq "Replica" -and $getVmReplItem.RelationshipType -eq "Simple") #Replica
                         {
                             $outVmReplType = "Replica"
-                            $outVmReplServer = "PrimaryServer: $($getVmReplItem.PrimaryServer)
-"
+                            $outVmReplServer = "PrimaryServer: $($getVmReplItem.PrimaryServer) &#10;"
                         }
                         elseif ($getVmReplItem.Mode -eq "Replica" -and $getVmReplItem.RelationshipType -eq "Extended") #Replica to Extended
                         {
                             $outVmReplType = "Extended"
-                            $outVmReplServer = "ReplicaServer: $($getVmReplItem.ReplicaServer)
-"
+                            $outVmReplServer = "ReplicaServer: $($getVmReplItem.ReplicaServer) &#10;"
                         }
                         elseif ($getVmReplItem.Mode -eq "ExtendedReplica") #Extended
                         {
                             $outVmReplType = "Extended"
-                            $outVmReplServer = "PrimaryServer: $($getVmReplItem.PrimaryServer)
-"
+                            $outVmReplServer = "PrimaryServer: $($getVmReplItem.PrimaryServer) &#10;"
                         }
                         elseif ($getVmReplItem.Mode -eq "Replica")
                         {
                             $outVmReplType = "Replica"
-                            $outVmReplServer = "PrimaryServer: $($getVmReplItem.PrimaryServer)
-"
+                            $outVmReplServer = "PrimaryServer: $($getVmReplItem.PrimaryServer) &#10;"
                         }
                         else
                         {
                             $outVmReplType = $getVmReplItem.Mode
-                            $outVmReplServer = "PrimaryServer/ReplicaServer
-"
+                            $outVmReplServer = "PrimaryServer/ReplicaServer &#10;"
                         }
 
-                        $outVmReplHealth = "Health: $($getVmReplItem.Health)
-"
-                        $outVmReplMode = "Mode: $($getVmReplItem.Mode)
-"
-                        $outVmLastReplTime = "LastReplTime: $($getVmReplItem.LastReplicationTime)
-"
+                        $outVmReplHealth = "Health: $($getVmReplItem.Health) &#10;"
+                        $outVmReplMode = "Mode: $($getVmReplItem.Mode) &#10;"
+                        $outVmLastReplTime = "LastReplTime: $($getVmReplItem.LastReplicationTime) &#10;"
                         $outVMReplState = "ReplState: $($getVmReplItem.State)"
 
                         # Repl Frequency
                         if ($getVmReplItem.FrequencySec -gt 30)
                         {
-                            $outVmReplFrequency = "Frequency: " + (($getVmReplItem.FrequencySec)/60) + " Min
-"
+                            $outVmReplFrequency = "Frequency: " + (($getVmReplItem.FrequencySec)/60) + " Min &#10;"
                         }
                         elseif ($getVmReplItem.FrequencySec -le 30 -and $getVmReplItem.FrequencySec -gt 0)
                         {
-                            $outVmReplFrequency = "Frequency: " + ($getVmReplItem.FrequencySec) + " Sec
-"
+                            $outVmReplFrequency = "Frequency: " + ($getVmReplItem.FrequencySec) + " Sec &#10;"
                         }
                         elseif($OsVersion -like "6.2*")
                         {
-                            $outVmReplFrequency = "Frequency: 5 Min
-"
+                            $outVmReplFrequency = "Frequency: 5 Min &#10;"
                         }
                         else
                         {
-                            $outVmReplFrequency = "Frequency:
-"
+                            $outVmReplFrequency = "Frequency: &#10;"
                         }
 
                         # Repl Health Colors
@@ -1927,7 +1911,7 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
                         {
                             $outVmNetAdapterName = "Legacy Network Adapter"
                         }
-
+                    
                         # IP
                         if ($vmNetAdapter.IPAddresses)
                         {
@@ -1954,7 +1938,7 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
                         {
                             $outVmNetAdapterMacAddress = "MAC Address: Null"
                         }
-
+                    
                         if ($vmNetAdapter.DynamicMacAddressEnabled)
                         {
                             $outVmNetAdapterMacAddressType = "MAC Type: Dynamic"
@@ -1991,7 +1975,7 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
                         $outVmNetAdapterDhcpGuard = "DHCP Guard: $($vmNetAdapter.DhcpGuard)"
                         $outVmNetAdapterRouterGuard = "Router Guard: $($vmNetAdapter.RouterGuard)"
                         $outVmNetAdapterPortMirroringMode = "Port Mirroring: $($vmNetAdapter.PortMirroringMode)"
-
+                    
                         if ($vmNetAdapter.ClusterMonitored)
                         {
                             $outVmNetAdapterClusterMonitored = "Protected Network: On"
@@ -2007,25 +1991,15 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
                                 $outVmNetAdapterClusterMonitored = "Protected Network: Off"
                             }
                         }
-
+                    
                         # Write
                         if ($vmNetAdapterCount -eq 1)
                         {
-                            $chargerVmNetAdapter = "<p style=""text-align:left""><abbr title=""$($outVmNetAdapterIP)"">$($outVmNetAdapterName)<span style=""font-size:10px;color:orange""> *</span><br><span style=""font-size:10px;color:#BDBDBD"">➤ <abbr title=""$($outVmNetAdapterSwitch)"">$($outVmNetAdapterConnection)</abbr> | <abbr title=""$($outVmNetAdapterVlan)"">VLAN</abbr> | <abbr title=""$($outVmNetAdapterMacAddress)
-$outVmNetAdapterMacAddressType
-$outVmNetAdapterDhcpGuard
-$outVmNetAdapterRouterGuard
-$outVmNetAdapterPortMirroringMode
-$outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
+                            $chargerVmNetAdapter = "<p style=""text-align:left""><abbr title=""$($outVmNetAdapterIP)"">$($outVmNetAdapterName)<span style=""font-size:10px;color:orange""> *</span><br><span style=""font-size:10px;color:#BDBDBD"">&#10148; <abbr title=""$($outVmNetAdapterSwitch)"">$($outVmNetAdapterConnection)</abbr> | <abbr title=""$($outVmNetAdapterVlan)"">VLAN</abbr> | <abbr title=""$($outVmNetAdapterMacAddress) &#10;$outVmNetAdapterMacAddressType &#10;$outVmNetAdapterDhcpGuard &#10;$outVmNetAdapterRouterGuard &#10;$outVmNetAdapterPortMirroringMode &#10;$outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                         }
                         else
                         {
-                            $chargerVmNetAdapter = "<p style=""text-align:left;margin-top:6px""><abbr title=""$($outVmNetAdapterIP)"">$($outVmNetAdapterName)<span style=""font-size:10px;color:orange""> *</span><br><span style=""font-size:10px;color:#BDBDBD"">➤ <abbr title=""$($outVmNetAdapterSwitch)"">$($outVmNetAdapterConnection)</abbr> | <abbr title=""$($outVmNetAdapterVlan)"">VLAN</abbr> | <abbr title=""$($outVmNetAdapterMacAddress)
-$outVmNetAdapterMacAddressType
-$outVmNetAdapterDhcpGuard
-$outVmNetAdapterRouterGuard
-$outVmNetAdapterPortMirroringMode
-$outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
+                            $chargerVmNetAdapter = "<p style=""text-align:left;margin-top:6px""><abbr title=""$($outVmNetAdapterIP)"">$($outVmNetAdapterName)<span style=""font-size:10px;color:orange""> *</span><br><span style=""font-size:10px;color:#BDBDBD"">&#10148; <abbr title=""$($outVmNetAdapterSwitch)"">$($outVmNetAdapterConnection)</abbr> | <abbr title=""$($outVmNetAdapterVlan)"">VLAN</abbr> | <abbr title=""$($outVmNetAdapterMacAddress) &#10;$outVmNetAdapterMacAddressType &#10;$outVmNetAdapterDhcpGuard &#10;$outVmNetAdapterRouterGuard &#10;$outVmNetAdapterPortMirroringMode &#10;$outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                         }
 
                         $outVmNetAdapter += $chargerVmNetAdapter
@@ -2043,13 +2017,13 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                 $rowSpanCount = 0
                 $getVhdErr = $null
                 $vmDisks = Get-VHD -ComputerName $VMHostItem -VMId $vm.VMId -ErrorAction SilentlyContinue -ErrorVariable getVhdErr
-
+            
                 if ($getVhdErr)
                 {
                     if ($rowSpanCount -eq 0)
                     {
-                        $vmDiskOutput +="
-                    <td><p style=""text-align:left""><span style=""background-color:$($stateBgColors[3]);color:$($stateWordColors[3])""> $($getVhdErr.count) VHD file(s) missing </span> <br><span style=""font-size:10px;color:#BDBDBD"">➤ CurrentFileSize N/A (MaximumDiskSize N/A) <br><span style=""font-size:10px;color:#BDBDBD"">➤ VhdType N/A | ControllerType N/A | Fragmentation N/A</span></p></td>
+			            $vmDiskOutput +="
+                    <td><p style=""text-align:left""><span style=""background-color:$($stateBgColors[3]);color:$($stateWordColors[3])"">&nbsp;$($getVhdErr.count) VHD file(s) missing&nbsp;</span> <br><span style=""font-size:10px;color:#BDBDBD"">&#10148; CurrentFileSize N/A (MaximumDiskSize N/A) <br><span style=""font-size:10px;color:#BDBDBD"">&#10148; VhdType N/A | ControllerType N/A | Fragmentation N/A</span></p></td>
                 </tr>"
                         $highL = $true
                         $rowSpanCount = $rowSpanCount + 1
@@ -2058,7 +2032,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                     {
                         $vmDiskOutput +="
                 <tr style=""background:$($vmTableTrBgColor)"">
-                    <td Style=""border-top:2px dotted #ccc""><p style=""text-align:left""><span style=""background-color:$($stateBgColors[3]);color:$($stateWordColors[3])""> $($getVhdErr.count) VHD file(s) missing </span> <br><span style=""font-size:10px;color:#BDBDBD"">➤ CurrentFileSize N/A (MaximumDiskSize N/A) <br><span style=""font-size:10px;color:#BDBDBD"">➤ VhdType N/A | ControllerType N/A | Fragmentation N/A</span></p></td>
+                    <td Style=""border-top:2px dotted #ccc""><p style=""text-align:left""><span style=""background-color:$($stateBgColors[3]);color:$($stateWordColors[3])"">&nbsp;$($getVhdErr.count) VHD file(s) missing&nbsp;</span> <br><span style=""font-size:10px;color:#BDBDBD"">&#10148; CurrentFileSize N/A (MaximumDiskSize N/A) <br><span style=""font-size:10px;color:#BDBDBD"">&#10148; VhdType N/A | ControllerType N/A | Fragmentation N/A</span></p></td>
                 </tr>"
                         $highL = $true
                         $rowSpanCount = $rowSpanCount + 1
@@ -2075,8 +2049,8 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                     {
                         if ($rowSpanCount -eq 0)
                         {
-                            $vmDiskOutput +="
-                    <td><p style=""text-align:left""><abbr title=""$($vmPTDisk.Path)"">Pass-through disk $vmPTDiskNo <span style=""font-size:10px;color:orange"">*</span></abbr> <br><span style=""font-size:10px;color:#BDBDBD"">➤ Path: $($vmPTDisk.Path)</span> <br><span style=""font-size:10px;color:#BDBDBD"">➤ $($vmPTDisk.ControllerType) Controller</span></p></td>
+			                $vmDiskOutput +="
+                    <td><p style=""text-align:left""><abbr title=""$($vmPTDisk.Path)"">Pass-through disk $vmPTDiskNo <span style=""font-size:10px;color:orange"">*</span></abbr> <br><span style=""font-size:10px;color:#BDBDBD"">&#10148; Path: $($vmPTDisk.Path)</span> <br><span style=""font-size:10px;color:#BDBDBD"">&#10148; $($vmPTDisk.ControllerType) Controller</span></p></td>
                 </tr>"
                             $rowSpanCount = $rowSpanCount + 1
                             $vmPTDiskNo = $vmPTDiskNo + 1
@@ -2085,11 +2059,11 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                         {
                             $vmDiskOutput +="
                 <tr style=""background:$($vmTableTrBgColor)"">
-                    <td Style=""border-top:2px dotted #ccc""><p style=""text-align:left""><abbr title=""$($vmPTDisk.Path)"">Pass-through disk $vmPTDiskNo <span style=""font-size:10px;color:orange"">*</span></abbr> <br><span style=""font-size:10px;color:#BDBDBD"">➤ Path: $($vmPTDisk.Path)</span> <br><span style=""font-size:10px;color:#BDBDBD"">➤ $($vmPTDisk.ControllerType) Controller</span></p></td>
+                    <td Style=""border-top:2px dotted #ccc""><p style=""text-align:left""><abbr title=""$($vmPTDisk.Path)"">Pass-through disk $vmPTDiskNo <span style=""font-size:10px;color:orange"">*</span></abbr> <br><span style=""font-size:10px;color:#BDBDBD"">&#10148; Path: $($vmPTDisk.Path)</span> <br><span style=""font-size:10px;color:#BDBDBD"">&#10148; $($vmPTDisk.ControllerType) Controller</span></p></td>
                 </tr>"
                             $rowSpanCount = $rowSpanCount + 1
                             $vmPTDiskNo = $vmPTDiskNo + 1
-                        }
+                        }               
                     }
                 }
 
@@ -2097,11 +2071,11 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                 if ($vmDisks -eq $null)
                 {
                      $vmDiskOutput = "
-                    <td rowspan=""0""><p style=""text-align:left""><span style=""background-color:$($stateBgColors[4]);color:$($stateWordColors[4])""> Does not have a virtual disk </span></p></td>"
+                    <td rowspan=""0""><p style=""text-align:left""><span style=""background-color:$($stateBgColors[4]);color:$($stateWordColors[4])"">&nbsp;Does not have a virtual disk&nbsp;</span></p></td>"
                     $highL = $true
                 }
                 else
-                {
+                {    
                     foreach($vmDisk in $vmDisks)
                     {
                         [array]$vmDiskData = $null
@@ -2122,7 +2096,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
 
                         # For Active VHDs File Size
                         $activeVhdFileSize = $vmDisk.FileSize
-
+                 
                         # Get Controller Type
                         $vmDiskControllerType = (Get-VMHardDiskDrive -ComputerName $VMHostItem -VMName $vm.VMName | where{$_.Path -eq $vmDiskPath}).ControllerType
 
@@ -2136,14 +2110,14 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                         else
                         {
                            $vmDiskFragmentation = "%$($vmDisk.FragmentationPercentage)"
-
-                           if (($vmDisk.FragmentationPercentage -ge "30") -and ($vmDisk.FragmentationPercentage -lt "50"))
+                
+                           if (($vmDisk.FragmentationPercentage -ge "30") -and ($vmDisk.FragmentationPercentage -lt "50")) 
                            {
                                $vmDiskFragmentationBgColor = $stateBgColors[4]
                                $vmDiskFragmentationTextColor = $stateWordColors[4]
                                $highL = $true
                            }
-                           elseif ($vmDisk.FragmentationPercentage -ge "50")
+                           elseif ($vmDisk.FragmentationPercentage -ge "50") 
                            {
                                $vmDiskFragmentationBgColor = $stateBgColors[3]
                                $vmDiskFragmentationTextColor = $stateWordColors[3]
@@ -2172,7 +2146,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                 }
                             }
 
-                            $vmDiskData += "<p style=""margin-top:5px;text-align:left;text-indent:1nd3ntPlaceHolderpx""><abbr title=""$($vmDiskPath)"">$($vmDiskName)<span style=""font-size:10px;color:orange""> *</span></abbr> <br><span style=""display:inline-block;text-indent:1nd3ntPlaceHolderpx;font-size:10px;color:#BDBDBD"">➤ CurrentFileSize $($vmDiskFileSize[0])$($vmDiskFileSize[1]) (MaximumDiskSize $($vmDiskMaxSize[0])$($vmDiskMaxSize[1])) <br><span style=""display:inline-block;text-indent:1nd3ntPlaceHolderpx;font-size:10px;color:#BDBDBD"">➤ $($vmDiskType) VHD | $($vmDiskControllerType) Controller | Fragmentation <span style=""color:$($vmDiskFragmentationTextColor);background-color:$($vmDiskFragmentationBgColor)"">$($vmDiskFragmentation)</span></span></p>"
+                            $vmDiskData += "<p style=""margin-top:5px;text-align:left;text-indent:1nd3ntPlaceHolderpx""><abbr title=""$($vmDiskPath)"">$($vmDiskName)<span style=""font-size:10px;color:orange""> *</span></abbr> <br><span style=""display:inline-block;text-indent:1nd3ntPlaceHolderpx;font-size:10px;color:#BDBDBD"">&#10148; CurrentFileSize $($vmDiskFileSize[0])$($vmDiskFileSize[1]) (MaximumDiskSize $($vmDiskMaxSize[0])$($vmDiskMaxSize[1])) <br><span style=""display:inline-block;text-indent:1nd3ntPlaceHolderpx;font-size:10px;color:#BDBDBD"">&#10148; $($vmDiskType) VHD | $($vmDiskControllerType) Controller | Fragmentation <span style=""color:$($vmDiskFragmentationTextColor);background-color:$($vmDiskFragmentationBgColor)"">$($vmDiskFragmentation)</span></span></p>"
                             $parentPath = $vmDisk.ParentPath
 
                             # Differencing disk loop
@@ -2214,14 +2188,14 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                 if ($vmDiffDisk.FragmentationPercentage)
                                 {
                                     $vmDiskFragmentation = "%$($vmDiffDisk.FragmentationPercentage)"
-
-                                    if (($vmDiffDisk.FragmentationPercentage -ge "30") -and ($vmDiffDisk.FragmentationPercentage -lt "50"))
+                
+                                    if (($vmDiffDisk.FragmentationPercentage -ge "30") -and ($vmDiffDisk.FragmentationPercentage -lt "50")) 
                                     {
                                         $vmDiskFragmentationBgColor = $stateBgColors[4]
                                         $vmDiskFragmentationTextColor = $stateWordColors[4]
                                         $highL = $true
                                     }
-                                    elseif ($vmDiffDisk.FragmentationPercentage -ge "50")
+                                    elseif ($vmDiffDisk.FragmentationPercentage -ge "50") 
                                     {
                                         $vmDiskFragmentationBgColor = $stateBgColors[3]
                                         $vmDiskFragmentationTextColor = $stateWordColors[3]
@@ -2234,21 +2208,21 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                     }
                                 }
 
-                                $vmDiskData += "<p style=""margin-top:5px;text-align:left;text-indent:1nd3ntPlaceHolderpx""><abbr title=""$($vmDiskPath)"">$($vmDiskName)<span style=""font-size:10px;color:orange""> *</span></abbr> <br><span style=""display:inline-block;text-indent:1nd3ntPlaceHolderpx;font-size:10px;color:#BDBDBD"">➤ CurrentFileSize $($vmDiskFileSize[0])$($vmDiskFileSize[1]) (MaximumDiskSize $($vmDiskMaxSize[0])$($vmDiskMaxSize[1]))</span> <br><span style=""display:inline-block;text-indent:1nd3ntPlaceHolderpx;font-size:10px;color:#BDBDBD"">➤ $($vmDiskType) VHD | $($vmDiskControllerType) Controller | Fragmentation <span style=""color:$($vmDiskFragmentationTextColor);background-color:$($vmDiskFragmentationBgColor)"">$($vmDiskFragmentation)</span></span></p>"
+                                $vmDiskData += "<p style=""margin-top:5px;text-align:left;text-indent:1nd3ntPlaceHolderpx""><abbr title=""$($vmDiskPath)"">$($vmDiskName)<span style=""font-size:10px;color:orange""> *</span></abbr> <br><span style=""display:inline-block;text-indent:1nd3ntPlaceHolderpx;font-size:10px;color:#BDBDBD"">&#10148; CurrentFileSize $($vmDiskFileSize[0])$($vmDiskFileSize[1]) (MaximumDiskSize $($vmDiskMaxSize[0])$($vmDiskMaxSize[1]))</span> <br><span style=""display:inline-block;text-indent:1nd3ntPlaceHolderpx;font-size:10px;color:#BDBDBD"">&#10148; $($vmDiskType) VHD | $($vmDiskControllerType) Controller | Fragmentation <span style=""color:$($vmDiskFragmentationTextColor);background-color:$($vmDiskFragmentationBgColor)"">$($vmDiskFragmentation)</span></span></p>"
                                 $parentPath = $vmDiffDisk.ParentPath
                             }
                             Until (($parentPath -eq $null) -or ($parentPath -eq ""))
                         }
                         else
                         {
-                            $vmDiskData = "<p style=""text-align:left""><abbr title=""$($vmDiskPath)"">$($vmDiskName)<span style=""font-size:10px;color:orange""> *</span></abbr> <br><span style=""font-size:10px;color:#BDBDBD"">➤ CurrentFileSize $($vmDiskFileSize[0])$($vmDiskFileSize[1]) (MaximumDiskSize $($vmDiskMaxSize[0])$($vmDiskMaxSize[1])) <br>➤ $($vmDiskType) VHD | $($vmDiskControllerType) Controller | Fragmentation <span style=""color:$($vmDiskFragmentationTextColor);background-color:$($vmDiskFragmentationBgColor)"">$($vmDiskFragmentation)</span></span></p>"
+                            $vmDiskData = "<p style=""text-align:left""><abbr title=""$($vmDiskPath)"">$($vmDiskName)<span style=""font-size:10px;color:orange""> *</span></abbr> <br><span style=""font-size:10px;color:#BDBDBD"">&#10148; CurrentFileSize $($vmDiskFileSize[0])$($vmDiskFileSize[1]) (MaximumDiskSize $($vmDiskMaxSize[0])$($vmDiskMaxSize[1])) <br>&#10148; $($vmDiskType) VHD | $($vmDiskControllerType) Controller | Fragmentation <span style=""color:$($vmDiskFragmentationTextColor);background-color:$($vmDiskFragmentationBgColor)"">$($vmDiskFragmentation)</span></span></p>"
                         }
 
                         # Active VHD Array ($activeVhds)
                         if ($vm.State -eq "Running")
                         {
                             $vhdHash = @{
-
+            
                                 Path      = $vmDisk.Path
                                 Size      = $vmDisk.Size
                                 FileSize  = $activeVhdFileSize
@@ -2283,13 +2257,13 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
 
 
                         # Convert String
-                        [array]::Reverse($vmDiskData)
+                        [array]::Reverse($vmDiskData) 
                         $vmDiskData = ($vmDiskData -join "").ToString()
 
                         # Write
                         if ($rowSpanCount -eq 0)
                         {
-                            $vmDiskOutput = "
+			                $vmDiskOutput = "
                     <td>$vmDiskData</td>
                 </tr>"
                             $rowSpanCount = $rowSpanCount + 1
@@ -2305,12 +2279,12 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                     }
                 }
 
-                #If single VHD, rowSpanCount equal to 0
+                #If single VHD, rowSpanCount equal to 0 
                 if ($rowSpanCount -eq 1)
                 {
                     $rowSpanCount = 0
                 }
-
+            
                 # VM Memory Information
                 if ($VM.DynamicMemoryEnabled)
                 {
@@ -2357,13 +2331,13 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                     <td rowspan=""$($rowSpanCount)""><p>$($outVmHost)</p></td>
                     <td rowspan=""$($rowSpanCount)""><p style=""line-height:1.1"">$($outVmCPU)<br><span style=""font-size:10px"">CPU</span></p></td>"
                 $chargerVmTable += $chargerVmMemoryTable
-
+            
                 $chargerVmTable +="
                     <td rowspan=""$($rowSpanCount)""><p style=""background-color:$($vmIsStateBgColor);color:$($vmIsStateWordColor)""><abbr title=""IS Version: $($outVmIsVer)"">$($outVmIs) <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
                     <td rowspan=""$($rowSpanCount)""><p style=""background-color:$($vmCheckpointBgColor);color:$($vmCheckpointWordColor)""><abbr title=""$($outVmChekpointCount)"">$($outVmChekpoint)</abbr></p></td>
                     <td rowspan=""$($rowSpanCount)"">$($outVmRepl)</td>
                     <td rowspan=""$($rowSpanCount)"">$($outVmNetAdapter)</td>"
-                    $chargerVmTable += $vmDiskOutput
+		            $chargerVmTable += $vmDiskOutput
 
                 # Output Data
                 if ($HighlightsOnly -eq $false)
@@ -2372,7 +2346,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                     $vmNoInTable = $vmNoInTable + 1
                 }
                 elseif (($HighlightsOnly -eq $true) -and ($highL -eq $true))
-                {
+                {      
                     $outVMTable += $chargerVmTable
                     $vmNoInTable = $vmNoInTable + 1
                 }
@@ -2426,7 +2400,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                     <td><p>-</p></td>
                     <td><p>-</p></td>
                     <td><p>-</p></td>
-                    <td><p style=""text-align:left""><span style=""background-color:$($stateBgColors[3]);color:$($stateWordColors[3])""> VM cluster configuration resource is $($offlineVmConfig.State) </span></p></td>
+                    <td><p style=""text-align:left""><span style=""background-color:$($stateBgColors[3]);color:$($stateWordColors[3])"">&nbsp;VM cluster configuration resource is $($offlineVmConfig.State)&nbsp;</span></p></td>
                 </tr>"
 
                 $vmNoInTable = $vmNoInTable + 1
@@ -2438,7 +2412,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
     {
         $outVmTable +="
                 <tr><!--Data Line-->
-                    <td colspan=""14""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">  All VMs are healthy  </span></p></td>
+                    <td colspan=""14""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">&nbsp;&nbsp;All VMs are healthy&nbsp;&nbsp;</span></p></td>
                 </tr>"
     }
 
@@ -2488,7 +2462,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
     $outVolumeTable = $null
     # Cluster
     if ($Cluster) {
-
+    
         $ovUsedStorage = 0
         $ovTotalStorage = 0
 
@@ -2550,7 +2524,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                         $clusterDiskSize = sConvert-Size -DiskVolumeSpace ($msftDiskData | where{(($_.Signature -eq $shortClusDiskID) -or ($_.Guid -eq $shortClusDiskID))}).Size -DiskVolumeSpaceUnit byte
                         $clusterDiskAllocatedSize = sConvert-Size -DiskVolumeSpace ($msftDiskData | where{(($_.Signature -eq $shortClusDiskID) -or ($_.Guid -eq $shortClusDiskID))}).AllocatedSize byte
                         $clusterDiskUnAllocatedSize = sConvert-Size -DiskVolumeSpace (($msftDiskData | where{(($_.Signature -eq $shortClusDiskID) -or ($_.Guid -eq $shortClusDiskID))}).Size - ($msftDiskData | where{(($_.Signature -eq $shortClusDiskID) -or ($_.Guid -eq $shortClusDiskID))}).AllocatedSize) -DiskVolumeSpaceUnit byte
-
+                    
                         # If maintenance mode enabled
                         if ($clusterDisk.StatusInformation -eq 1)
                         {
@@ -2571,12 +2545,12 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                 $outVolumeFreeSpace = sConvert-Size -DiskVolumeSpace (($clusDiskVolumeData.SharedVolumeInfo.Partition) | where{$_.Name -eq $clusDiskPartitionPath}).FreeSpace -DiskVolumeSpaceUnit byte
                                 $outVolumeUsedSpace = sConvert-Size -DiskVolumeSpace (($clusDiskVolumeData.SharedVolumeInfo.Partition) | where{$_.Name -eq $clusDiskPartitionPath}).UsedSpace -DiskVolumeSpaceUnit byte
                                 $volumeFreePercent = [math]::Round((($clusDiskVolumeData.SharedVolumeInfo.Partition) | where{$_.Name -eq $clusDiskPartitionPath}).PercentFree)
-                                $outVolumeFreePercent = " ~%" + $volumeFreePercent + " free "
+                                $outVolumeFreePercent = "&nbsp;~%" + $volumeFreePercent + " free&nbsp;"
                                 $outVolumeUsage = "CSV"
-
+                                
                                 # Volume Free Space Colors
                                 $volumeFreeSpaceColors = sConvert-VolumeSizeColors -FreePercent $volumeFreePercent
-
+                             
                                 $outVolumeTable +="
                 <tr><!--Data Line-->
                     <td><p style=""text-align:left""><abbr title=""$($outVolumePath)"">$($outVolumeName) <span style=""font-size:10px;color:orange"">*</span></abbr><br><span style=""font-size:10px;color:#BDBDBD;text-align:left""><abbr title=""PhysicalSize: $($clusterDiskSize) | Allocated: $($clusterDiskAllocatedSize) | Unallocated: ~$($clusterDiskUnAllocatedSize)"">$($outDiskName) <span style=""font-size:10px;color:orange"">*</span></abbr></span></p></td>
@@ -2596,7 +2570,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                         else
                         {
                             $clusDiskPartitionPaths = (($clusDiskToDiskPartitionData | where{$_.GroupComponent -eq $clusDiskID}).PartComponent).TrimStart("MSCluster_DiskPartition.Path=`"\\\\?\\Volume").TrimEnd("\\`"")
-
+  
                             foreach($clusDiskPartitionPath in $clusDiskPartitionPaths)
                             {
                                 $highL = $false
@@ -2617,16 +2591,16 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                 $outVolumeFreeSpace = (sConvert-Size -DiskVolumeSpace (($clusDiskPartitionData | where{$_.Path -match $clusDiskPartitionPath}).FreeSpace) -DiskVolumeSpaceUnit mb)
                                 $outVolumeUsedSpace = (sConvert-Size -DiskVolumeSpace (($clusDiskPartitionData | where{$_.Path -match $clusDiskPartitionPath}).TotalSize - ($clusDiskPartitionData | where{$_.Path -match $clusDiskPartitionPath}).FreeSpace) -DiskVolumeSpaceUnit mb)
                                 $volumeFreePercent = [math]::Round((((($clusDiskPartitionData | where{$_.Path -match $clusDiskPartitionPath}).FreeSpace) / (($clusDiskPartitionData | where{$_.Path -match $clusDiskPartitionPath}).TotalSize))) * 100)
-                                $outVolumeFreePercent = " ~%" + $volumeFreePercent + " free "
+                                $outVolumeFreePercent = "&nbsp;~%" + $volumeFreePercent + " free&nbsp;"
                                 $outVolumeUsage = "CSV"
-
+                                
                                 # Volume Free Space Colors
                                 $volumeFreeSpaceColors = sConvert-VolumeSizeColors -FreePercent $volumeFreePercent
 
                                 # For Cluster Overview
                                 $ovUsedStorage = $ovUsedStorage + (($clusDiskPartitionData | where{$_.Path -match $clusDiskPartitionPath}).TotalSize - ($clusDiskPartitionData | where{$_.Path -match $clusDiskPartitionPath}).FreeSpace)
                                 $ovTotalStorage = $ovTotalStorage + ($clusDiskPartitionData | where{$_.Path -match $clusDiskPartitionPath}).TotalSize
-
+                            
                                 if ($volumeFreePercent -le 10)
                                 {
                                     $highL = $true
@@ -2652,7 +2626,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                     }
                                     else
                                     {
-                                        $activeVhdTotalFileSizeColor = "#BDBDBD",""
+                                        $activeVhdTotalFileSizeColor = "#BDBDBD",""                               
                                     }
 
                                     $outActiveVHD = "<p style=""line-height:1.2""><abbr title=""Total number of active VHDs in this volume"">$($activeVhdCount)</abbr><br><span style=""font-size:10px;color:#BDBDBD""><abbr title=""Total of current file size of active VHDs"">$($activeVhdTotalFileSize[0])$($activeVhdTotalFileSize[1])<span style=""font-size:10px;color:orange"">*</span></abbr> / </span><abbr title=""Total of maximum disk size of active VHDs""><span style=""font-size:10px;background-color:$($activeVhdTotalFileSizeColor[1]);color:$($activeVhdTotalFileSizeColor[0])"">$($activeVhdTotalDiskSize[0])$($activeVhdTotalDiskSize[1])<span style=""font-size:10px;color:orange"">*</span></span></abbr></p>"
@@ -2691,7 +2665,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                     # Blank
                                 }
                             }
-                        }
+                        } 
                     }
                     else # IsClusterSharedVolume False
                     {
@@ -2747,13 +2721,13 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
 
                                 $outVolumeLabel = ($clusDiskPartitionData | where{$_.__RELPATH -eq $clusDiskPartitionPath}).VolumeLabel
                                 $outVolumeFS = ($clusDiskPartitionData | where{$_.__RELPATH -eq $clusDiskPartitionPath}).FileSystem
-
-
+                        
+                        
                                 # Volume Name
                                 if ($clusDiskPartitionPath -match "Volume")
                                 {
                                     # Missing Volume (drive) Letter
-                                    $outVolumeName = "<span style=""background-color:$($stateBgColors[4]);color:$($stateWordColors[4])""> No Letter </span>"
+                                    $outVolumeName = "<span style=""background-color:$($stateBgColors[4]);color:$($stateWordColors[4])"">&nbsp;No Letter&nbsp;</span>"
                                     $highL = $true
                                     $driveLetterExist = $false
                                 }
@@ -2783,7 +2757,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                 {
                                     $outVolumeUsage = "Volume"
                                 }
-
+                            
                                 # Volume Info
                                 if (!$assignedPT)
                                 {
@@ -2791,7 +2765,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                     $outVolumeFreeSpace = (sConvert-Size -DiskVolumeSpace (($clusDiskPartitionData | where{$_.__RELPATH -eq $clusDiskPartitionPath}).FreeSpace) -DiskVolumeSpaceUnit mb)
                                     $outVolumeUsedSpace = (sConvert-Size -DiskVolumeSpace (($clusDiskPartitionData | where{$_.__RELPATH -eq $clusDiskPartitionPath}).TotalSize - ($clusDiskPartitionData | where{$_.__RELPATH -eq $clusDiskPartitionPath}).FreeSpace) -DiskVolumeSpaceUnit mb)
                                     $volumeFreePercent = [math]::Round((((($clusDiskPartitionData | where{$_.__RELPATH -eq $clusDiskPartitionPath}).FreeSpace) / (($clusDiskPartitionData | where{$_.__RELPATH -eq $clusDiskPartitionPath}).TotalSize))) * 100)
-                                    $outVolumeFreePercent = " ~%" + $volumeFreePercent + " free "
+                                    $outVolumeFreePercent = "&nbsp;~%" + $volumeFreePercent + " free&nbsp;"
 
                                     # For Cluster Overview
                                     if(($outVolumeUsage -eq "Volume") -and ($clusterDisk.StatusInformation -ne 1) -and ($driveLetterExist -eq $true))
@@ -2820,7 +2794,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                         }
                                         else
                                         {
-                                            $activeVhdTotalFileSizeColor = "#BDBDBD",""
+                                            $activeVhdTotalFileSizeColor = "#BDBDBD",""                                    
                                         }
 
                                         $outActiveVHD = "<p style=""line-height:1.2""><abbr title=""Total number of active VHDs in this volume"">$($activeVhdCount)</abbr><br><span style=""font-size:10px;color:#BDBDBD""><abbr title=""Total of current file size of active VHDs"">$($activeVhdTotalFileSize[0])$($activeVhdTotalFileSize[1])<span style=""font-size:10px;color:orange"">*</span></abbr> / </span><abbr title=""Total of maximum disk size of active VHDs""><span style=""font-size:10px;background-color:$($activeVhdTotalFileSizeColor[1]);color:$($activeVhdTotalFileSizeColor[0])"">$($activeVhdTotalDiskSize[0])$($activeVhdTotalDiskSize[1])<span style=""font-size:10px;color:orange"">*</span></span></abbr></p>"
@@ -2839,7 +2813,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                     $outVolumeFreePercent = $null
                                     $outActiveVHD = "<p>-</p>"
                                 }
-
+                            
                                 # Volume Free Space Colors
                                 $volumeFreeSpaceColors = sConvert-VolumeSizeColors -FreePercent $volumeFreePercent
 
@@ -2957,7 +2931,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                             {
                                 # Blank
                             }
-                        }
+                        } 
                     }
                 }
                 elseif (($clusterDisk.State -eq 3) -or ($clusterDisk.State -eq 127)) # Offline
@@ -3050,7 +3024,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
     if ($VMHost)
     {
         $Computers = $VMHosts
-
+    
         foreach ($ComputerName in $Computers)
         {
             $LogicalDisks = sGet-Wmi -ComputerName $ComputerName -Namespace root\CIMv2 -Class Win32_LogicalDisk -AI -Filter "DriveType='3'"
@@ -3070,7 +3044,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                 foreach ($LogicalDisk in $LogicalDisks)
                 {
                     $highL = $false
-
+                
                     # Clear variables
                     $chargerVolumeTable = $null
                     $logicalToDiskPartition = $null
@@ -3096,7 +3070,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                     $outLogicalDiskFreeSpace = sConvert-Size -DiskVolumeSpace $LogicalDisk.FreeSpace -DiskVolumeSpaceUnit byte
                     $outLogicalDiskSize = sConvert-Size -DiskVolumeSpace $LogicalDisk.Size -DiskVolumeSpaceUnit byte
                     $LogicalDiskFreePercent = [math]::Round((($LogicalDisk.FreeSpace) / ($LogicalDisk.Size)) * 100)
-                    $outLogicalDiskFreePercent = " ~%" + $LogicalDiskFreePercent + " free "
+                    $outLogicalDiskFreePercent = "&nbsp;~%" + $LogicalDiskFreePercent + " free&nbsp;"
 
                     # Physical disk information
                     $outPhysicalDiskName = $physicalDiskName.Replace("PHYSICALDRIVE","Disk")
@@ -3154,7 +3128,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                         }
                         else
                         {
-                            $activeVhdTotalFileSizeColor = "#BDBDBD",""
+                            $activeVhdTotalFileSizeColor = "#BDBDBD",""                                    
                         }
 
                         $outActiveVHD = "<p style=""line-height:1.2""><abbr title=""Total number of active VHDs in this volume"">$($activeVhdCount)</abbr><br><span style=""font-size:10px;color:#BDBDBD""><abbr title=""Total of current file size of active VHDs"">$($activeVhdTotalFileSize[0])$($activeVhdTotalFileSize[1])<span style=""font-size:10px;color:orange"">*</span></abbr> / </span><abbr title=""Total of maximum disk size of active VHDs""><span style=""font-size:10px;background-color:$($activeVhdTotalFileSizeColor[1]);color:$($activeVhdTotalFileSizeColor[0])"">$($activeVhdTotalDiskSize[0])$($activeVhdTotalDiskSize[1])<span style=""font-size:10px;color:orange"">*</span></span></abbr></p>"
@@ -3179,7 +3153,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                     <td bgcolor=""$($LogicalDiskFreeSpaceColors[0])""><p style=""line-height:1.2"">$($outLogicalDiskFreeSpace[0])<br><span style=""font-size:10px""> $($outLogicalDiskFreeSpace[1])</span></p></td>
                     <td><p style=""line-height:1.2"">$($outLogicalDiskSize[0])<span style=""font-size:10px""> $($outLogicalDiskSize[1])</span><br><span style=""font-size:10px;background-color:$($LogicalDiskFreeSpaceColors[1]);color:$($LogicalDiskFreeSpaceColors[2])"">$outLogicalDiskFreePercent</span></p></td>
                 </tr>"
-
+                
                     # Add to HTML Table
                     if ($HighlightsOnly -eq $false)
                     {
@@ -3193,7 +3167,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                     {
                         # Blank
                     }
-                }
+                }   
             }
             elseif ($LogicalDisks[1] -eq 2)
             {
@@ -3223,14 +3197,14 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
         {
             $outVolumeTable +="
                 <tr><!--Data Line-->
-                    <td colspan=""11""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">  All Clustered Disks/Volumes are healthy  </span></p></td>
+                    <td colspan=""11""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">&nbsp;&nbsp;All Clustered Disks/Volumes are healthy&nbsp;&nbsp;</span></p></td>
                 </tr>"
         }
         else
         {
             $outVolumeTable +="
                 <tr><!--Data Line-->
-                    <td colspan=""11""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">  All Local Disks/Volumes are healthy  </span></p></td>
+                    <td colspan=""11""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">&nbsp;&nbsp;All Local Disks/Volumes are healthy&nbsp;&nbsp;</span></p></td>
                 </tr>"
         }
     }
@@ -3270,63 +3244,63 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
 
     $outClusterOverview = "
         <div class=""Overview""><!--Start Overview Class-->
-            <h2>Cluster Overview <span style=""font-size:16px;color:#BDBDBD"">($Cluster)</span></h2><br>
-            <div class=""OverviewFrame"">
-                <table id=""Overview-Table"">
-                <br>
-                <tbody>
-                    <tr><!--Data Line-->
-                        <td style=""vertical-align:bottom"" rowspan=""2"" width=""12%""><p style=""line-height:1;text-align:right;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Up"">$($ovUpNode)</abbr></p></td>
-                        <td style=""padding:3px 0 0 8px"" width=""12%""><p style=""color:#BDBDBD;font-size:12px;letter-spacing:0px;text-align:left"">Up</p></td>
-                        <td style=""vertical-align:bottom;border-left:1px solid #CCCCCC"" rowspan=""2"" width=""25%""><p style=""line-height:1;text-align:center;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Available"">$($ovTotalLP)</abbr></p></td>
-                        <td style=""vertical-align:bottom;border-left:1px solid #CCCCCC"" rowspan=""2"" width=""13%""><p style=""line-height:1;text-align:right;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Used Size"">$($ovUsedMemory[0])</abbr></p></td>
-                        <td style=""padding:3px 0 0 8px"" width=""12%""><p style=""color:#BDBDBD;font-size:12px;letter-spacing:0px;text-align:left"">$($ovUsedMemory[1])</p></td>
-                        <td style=""vertical-align:bottom;border-left:1px solid #CCCCCC"" rowspan=""2"" width=""13%""><p style=""line-height:1;text-align:right;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Used Size"">$($ovUsedStorage[0])</abbr></p></td>
-                        <td style=""padding:3px 0 0 8px"" width=""12%""><p style=""color:#BDBDBD;font-size:12px;letter-spacing:0px;text-align:left"">$($ovUsedStorage[1])</p></td>
-                    </tr>
-                    <tr><!--Data Line-->
-                        <td style=""padding:6px 0 0 5px;vertical-align:bottom""><p style=""font-size:20px;color:#BDBDBD;letter-spacing:0px;text-align:left"">/<abbr title=""Total"">$($ovTotalNode)</abbr></p></td>
-                        <td style=""padding:6px 0 0 5px;vertical-align:bottom""><p style=""font-size:20px;color:#BDBDBD;letter-spacing:0px;text-align:left"">/<abbr title=""Total Size"">$($ovTotalMemory[0])<span style=""font-size:6px""> </span><span style=""font-size:12px"">$($ovTotalMemory[1])</span></abbr></p></td>
-                        <td style=""padding:6px 0 0 5px;vertical-align:bottom""><p style=""font-size:20px;color:#BDBDBD;letter-spacing:0px;text-align:left"">/<abbr title=""Total Size"">$($ovTotalStorage[0])<span style=""font-size:6px""> </span><span style=""font-size:12px"">$($ovTotalStorage[1])</span></abbr></p></td>
-                    </tr>
-                    <tr><!--Data Line-->
-                        <td colspan=""2"" width=""25%""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Number of nodes in the cluster (Up/Total)"">Node <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
-                        <td colspan=""0"" width=""25%"" style=""border-left:1px solid #CCCCCC""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Number of logical processors on $($ovUpNode) up nodes"">Logical Processor <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
-                        <td colspan=""2"" width=""25%"" style=""border-left:1px solid #CCCCCC""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Memory size on $($ovUpNode) up nodes (Used/Total)"">Memory <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
-                        <td colspan=""2"" width=""25%"" style=""border-left:1px solid #CCCCCC""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Storage size on online clustered disks (Used/Total)"">Storage <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
-                    </tr>
-                </tbody>
-                </table>
-                <br>
-                <hr style=""width:93%;border-top:1px dotted #BDBDBD;border-left:#BDBDBD;border-right:0px;border-bottom:0px"" />
-                <br>
-                <table id=""Overview-Table"">
-                <tbody>
-                    <tr><!--Data Line-->
-                        <td style=""vertical-align:bottom"" rowspan=""2"" width=""12%""><p style=""line-height:1;text-align:right;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Running"">$($ovRunningVm)</abbr></p></td>
-                        <td style=""padding:3px 0 0 8px"" width=""12%""><p style=""color:#BDBDBD;font-size:12px;letter-spacing:0px;text-align:left"">Running</p></td>
-                        <td style=""vertical-align:bottom;border-left:1px solid #CCCCCC"" rowspan=""2"" width=""25%""><p style=""line-height:1;text-align:center;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Active"">$($ovTotalVProc)</abbr></p></td>
-                        <td style=""vertical-align:bottom;border-left:1px solid #CCCCCC"" rowspan=""2"" width=""13%""><p style=""line-height:1;text-align:right;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Assigned Size"">$($ovUsedVmMemory[0])</abbr></p></td>
-                        <td style=""padding:3px 0 0 8px"" width=""12%""><p style=""color:#BDBDBD;font-size:12px;letter-spacing:0px;text-align:left"">$($ovUsedVmMemory[1])</p></td>
-                        <td style=""vertical-align:bottom;border-left:1px solid #CCCCCC"" rowspan=""2"" width=""13%""><p style=""line-height:1;text-align:right;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Current File Size"">$($ovUsedVmVHD[0])</abbr></p></td>
-                        <td style=""padding:3px 0 0 8px"" width=""12%""><p style=""color:#BDBDBD;font-size:12px;letter-spacing:0px;text-align:left"">$($ovUsedVmVHD[1])</p></td>
-                    </tr>
-                    <tr><!--Data Line-->
-                        <td style=""padding:6px 0 0 5px;vertical-align:bottom""><p style=""font-size:20px;color:#BDBDBD;letter-spacing:0px;text-align:left"">/<abbr title=""Total"">$($ovTotalVm)</abbr></p></td>
-                        <td style=""padding:6px 0 0 5px;vertical-align:bottom""><p style=""font-size:20px;color:#BDBDBD;letter-spacing:0px;text-align:left"">/<abbr title=""Maximum Size"">$($ovTotalVmMemory[0])<span style=""font-size:6px""> </span><span style=""font-size:12px"">$($ovTotalVmMemory[1])</span></abbr></p></td>
-                        <td style=""padding:6px 0 0 5px;vertical-align:bottom""><p style=""font-size:20px;color:#BDBDBD;letter-spacing:0px;text-align:left"">/<abbr title=""Maximum Disk Size"">$($ovTotalVmVHD[0])<span style=""font-size:6px""> </span><span style=""font-size:12px"">$($ovTotalVmVHD[1])</span></abbr></p></td>
-                    </tr>
-                    <tr><!--Data Line-->
-                        <td colspan=""2"" width=""25%""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Number of clustered VMs (Running/Total)"">vMachine <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
-                        <td colspan=""0"" width=""25%"" style=""border-left:1px solid #CCCCCC""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Number of VPs on $($ovRunningVm) running and $($ovPausedVm) paused clustered VMs"">vProcessor <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
-                        <td colspan=""2"" width=""25%"" style=""border-left:1px solid #CCCCCC""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Memory size of running or paused clustered VMs (Assigned/Maximum)"">vMemory <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
-                        <td colspan=""2"" width=""25%"" style=""border-left:1px solid #CCCCCC""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Virtual hard disk size of running clustered VMs (Current/Maximum)"">vStorage <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
-                    </tr>
-                </tbody>
-                </table>
-                <br>
-            </div>
-        </div><!--End Overview Class-->"
+		    <h2>Cluster Overview <span style=""font-size:16px;color:#BDBDBD"">($Cluster)</span></h2><br>
+		    <div class=""OverviewFrame"">
+			    <table id=""Overview-Table"">
+			    <br>
+			    <tbody>
+				    <tr><!--Data Line-->
+					    <td style=""vertical-align:bottom"" rowspan=""2"" width=""12%""><p style=""line-height:1;text-align:right;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Up"">$($ovUpNode)</abbr></p></td>
+					    <td style=""padding:3px 0 0 8px"" width=""12%""><p style=""color:#BDBDBD;font-size:12px;letter-spacing:0px;text-align:left"">Up</p></td>
+					    <td style=""vertical-align:bottom;border-left:1px solid #CCCCCC"" rowspan=""2"" width=""25%""><p style=""line-height:1;text-align:center;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Available"">$($ovTotalLP)</abbr></p></td>
+					    <td style=""vertical-align:bottom;border-left:1px solid #CCCCCC"" rowspan=""2"" width=""13%""><p style=""line-height:1;text-align:right;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Used Size"">$($ovUsedMemory[0])</abbr></p></td>
+					    <td style=""padding:3px 0 0 8px"" width=""12%""><p style=""color:#BDBDBD;font-size:12px;letter-spacing:0px;text-align:left"">$($ovUsedMemory[1])</p></td>
+					    <td style=""vertical-align:bottom;border-left:1px solid #CCCCCC"" rowspan=""2"" width=""13%""><p style=""line-height:1;text-align:right;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Used Size"">$($ovUsedStorage[0])</abbr></p></td>
+					    <td style=""padding:3px 0 0 8px"" width=""12%""><p style=""color:#BDBDBD;font-size:12px;letter-spacing:0px;text-align:left"">$($ovUsedStorage[1])</p></td>
+				    </tr>
+				    <tr><!--Data Line-->
+					    <td style=""padding:6px 0 0 5px;vertical-align:bottom""><p style=""font-size:20px;color:#BDBDBD;letter-spacing:0px;text-align:left"">/<abbr title=""Total"">$($ovTotalNode)</abbr></p></td>
+					    <td style=""padding:6px 0 0 5px;vertical-align:bottom""><p style=""font-size:20px;color:#BDBDBD;letter-spacing:0px;text-align:left"">/<abbr title=""Total Size"">$($ovTotalMemory[0])<span style=""font-size:6px""> </span><span style=""font-size:12px"">$($ovTotalMemory[1])</span></abbr></p></td>
+					    <td style=""padding:6px 0 0 5px;vertical-align:bottom""><p style=""font-size:20px;color:#BDBDBD;letter-spacing:0px;text-align:left"">/<abbr title=""Total Size"">$($ovTotalStorage[0])<span style=""font-size:6px""> </span><span style=""font-size:12px"">$($ovTotalStorage[1])</span></abbr></p></td>
+				    </tr>
+				    <tr><!--Data Line-->
+					    <td colspan=""2"" width=""25%""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Number of nodes in the cluster (Up/Total)"">Node <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
+					    <td colspan=""0"" width=""25%"" style=""border-left:1px solid #CCCCCC""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Number of logical processors on $($ovUpNode) up nodes"">Logical Processor <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
+					    <td colspan=""2"" width=""25%"" style=""border-left:1px solid #CCCCCC""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Memory size on $($ovUpNode) up nodes (Used/Total)"">Memory <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
+					    <td colspan=""2"" width=""25%"" style=""border-left:1px solid #CCCCCC""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Storage size on online clustered disks (Used/Total)"">Storage <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
+				    </tr>
+			    </tbody>
+			    </table>
+			    <br>
+			    <hr style=""width:93%;border-top:1px dotted #BDBDBD;border-left:#BDBDBD;border-right:0px;border-bottom:0px"" />
+			    <br>
+			    <table id=""Overview-Table"">
+			    <tbody>
+				    <tr><!--Data Line-->
+					    <td style=""vertical-align:bottom"" rowspan=""2"" width=""12%""><p style=""line-height:1;text-align:right;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Running"">$($ovRunningVm)</abbr></p></td>
+					    <td style=""padding:3px 0 0 8px"" width=""12%""><p style=""color:#BDBDBD;font-size:12px;letter-spacing:0px;text-align:left"">Running</p></td>
+					    <td style=""vertical-align:bottom;border-left:1px solid #CCCCCC"" rowspan=""2"" width=""25%""><p style=""line-height:1;text-align:center;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Active"">$($ovTotalVProc)</abbr></p></td>
+					    <td style=""vertical-align:bottom;border-left:1px solid #CCCCCC"" rowspan=""2"" width=""13%""><p style=""line-height:1;text-align:right;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Assigned Size"">$($ovUsedVmMemory[0])</abbr></p></td>
+					    <td style=""padding:3px 0 0 8px"" width=""12%""><p style=""color:#BDBDBD;font-size:12px;letter-spacing:0px;text-align:left"">$($ovUsedVmMemory[1])</p></td>
+					    <td style=""vertical-align:bottom;border-left:1px solid #CCCCCC"" rowspan=""2"" width=""13%""><p style=""line-height:1;text-align:right;color:#848484;font-size:60px;letter-spacing:-6px""><abbr title=""Current File Size"">$($ovUsedVmVHD[0])</abbr></p></td>
+					    <td style=""padding:3px 0 0 8px"" width=""12%""><p style=""color:#BDBDBD;font-size:12px;letter-spacing:0px;text-align:left"">$($ovUsedVmVHD[1])</p></td>
+				    </tr>
+				    <tr><!--Data Line-->
+					    <td style=""padding:6px 0 0 5px;vertical-align:bottom""><p style=""font-size:20px;color:#BDBDBD;letter-spacing:0px;text-align:left"">/<abbr title=""Total"">$($ovTotalVm)</abbr></p></td>
+					    <td style=""padding:6px 0 0 5px;vertical-align:bottom""><p style=""font-size:20px;color:#BDBDBD;letter-spacing:0px;text-align:left"">/<abbr title=""Maximum Size"">$($ovTotalVmMemory[0])<span style=""font-size:6px""> </span><span style=""font-size:12px"">$($ovTotalVmMemory[1])</span></abbr></p></td>
+					    <td style=""padding:6px 0 0 5px;vertical-align:bottom""><p style=""font-size:20px;color:#BDBDBD;letter-spacing:0px;text-align:left"">/<abbr title=""Maximum Disk Size"">$($ovTotalVmVHD[0])<span style=""font-size:6px""> </span><span style=""font-size:12px"">$($ovTotalVmVHD[1])</span></abbr></p></td>
+				    </tr>
+				    <tr><!--Data Line-->
+					    <td colspan=""2"" width=""25%""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Number of clustered VMs (Running/Total)"">vMachine <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
+					    <td colspan=""0"" width=""25%"" style=""border-left:1px solid #CCCCCC""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Number of VPs on $($ovRunningVm) running and $($ovPausedVm) paused clustered VMs"">vProcessor <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
+					    <td colspan=""2"" width=""25%"" style=""border-left:1px solid #CCCCCC""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Memory size of running or paused clustered VMs (Assigned/Maximum)"">vMemory <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
+					    <td colspan=""2"" width=""25%"" style=""border-left:1px solid #CCCCCC""><p style=""font-size:14px;color:#BDBDBD;text-align:center""><abbr title=""Virtual hard disk size of running clustered VMs (Current/Maximum)"">vStorage <span style=""font-size:10px;color:orange"">*</span></abbr></p></td>
+				    </tr>
+			    </tbody>
+			    </table>
+			    <br>
+		    </div>
+	    </div><!--End Overview Class-->"
 
     #endregion
 
@@ -3390,12 +3364,12 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                 $smtp.UseDefaultCredentials = $false
                 $smtp.Credentials = New-Object System.Net.NetworkCredential($MailFrom, $MailFromPassword)
             }
-
+        
             if ($SMTPServerTLSorSSL)
             {
                 $smtp.EnableSSL = $true
             }
-
+        
             $smtpSendResult = 1
             Try
             {
@@ -3431,21 +3405,29 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
 
 Search
 
-`if (($OsVersion -like "6.2*") -or ($OsVersion -like "6.3*"))`
+```powershell
+if (($OsVersion -like "6.2*") -or ($OsVersion -like "6.3*"))
+```
 
 and replace with
 
-`if (($OsVersion -like "6.2*") -or ($OsVersion -like "6.3*") -or ($OsVersion -like "10.0*"))`
+```powershell
+if (($OsVersion -like "6.2*") -or ($OsVersion -like "6.3*") -or ($OsVersion -like "10.0*"))
+```
 
 ### Changes (VM Checkpoints)
 
 Search
 
-`Until (($parentPath -eq $null)`
+```powershell
+Until (($parentPath -eq $null)
+```
 
 and replace with
 
-`Until (($parentPath -eq $null) -or ($parentPath -eq ""))`
+```powershell
+Until (($parentPath -eq $null) -or ($parentPath -eq ""))
+```
 
 ### Fix incompatibility of Module Hyper-V (Import-Module Hyper-V 1.1)
 

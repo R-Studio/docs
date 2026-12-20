@@ -10,6 +10,8 @@ No response from the following PowerShell Commands:
 
 Restart the Service *smphost*:
 
-`Get-Service smphost | Restart-Service`
+```powershell
+Get-Service smphost | Restart-Service
+```
 
 

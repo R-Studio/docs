@@ -1,4 +1,3 @@
-
 # CPU Usage vs. CPU Pressure
 
 CPU usage says how busy the cores are. CPU pressure says whether anyone had to wait for a core.

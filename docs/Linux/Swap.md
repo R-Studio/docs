@@ -147,7 +147,7 @@ To wake up from hibernation, the kernel needs to know exactly where the memory i
 findmnt -no UUID -T /swap/swapfile
 
 # Get the physical resume offset
-sudo btrfs inspect-internal map-swapfile -r /swap/**swapfile**
+sudo btrfs inspect-internal map-swapfile -r /swap/swapfile
 ```
 
 **Configure the Bootloader (Limine)**

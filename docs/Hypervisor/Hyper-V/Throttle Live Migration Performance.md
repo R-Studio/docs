@@ -1,11 +1,11 @@
 # Throttle Live Migration Performance
-\== "Performance Option" = TCP ==
+## "Performance Option" = TCP
 
 ``` powershell
 New-NetQosPolicy "<YourPolicyName>" -CimSession <Hostname> -AppPathNameMatchCondition vmms.exe -IPProtocolMatchCondition TCP -ThrottleRateActionBitsPerSecond 1500Mb
 ```
 
-\== "Performance Option" = SMB (RDMA) ==
+## "Performance Option" = SMB (RDMA)
 
 ``` powershell
 Add-WindowsFeature -Name FS-SMBBW

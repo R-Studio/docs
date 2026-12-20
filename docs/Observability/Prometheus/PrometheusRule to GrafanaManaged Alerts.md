@@ -1,4 +1,3 @@
-
 # PrometheusRule to GrafanaManaged Alerts
 
 ## Prerequisites

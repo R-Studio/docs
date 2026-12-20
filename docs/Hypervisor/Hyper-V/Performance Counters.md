@@ -40,12 +40,12 @@
     - Hyper-V Hypervisor Root Virtual Processor\\CPU Wait Time per Dispatch
     - Hyper-V Hypervisor Virtual Processor\\CPU Wait Time per Dispatch
 - **Hyper-V Threshold**:
-    - **\<25'000 Nanoseconds (25μs) per VM (vCores summed) & per second** -> Generally No Problem!
+    - **<25'000 Nanoseconds (25μs) per VM (vCores summed) & per second** -> Generally No Problem!
     - **25'000 - 50'000 Nanoseconds (25-50μs) per VM (vCores summed) & per second** -> Minimal contention that should be monitored during peak times
     - **50'000 - 100'000 Nanoseconds (50-100μs) per VM (vCores summed) & per second** -> Significant Contention that should be investigated & addressed
     - **\>100'000 Nanoseconds (\>100μs) per VM (vCores summed) & per second** -> Serious Contention to be investigated & addressed ASAP!
 - **VMware Threshold (ESXTOP)**:
-    - **\<2.5% CPU Ready** -> Generally No Problem!
+    - **<2.5% CPU Ready** -> Generally No Problem!
     - **2.5% - 5% CPU Ready** -> Minimal contention that should be monitored during peak times
     - **5% - 10% CPU Ready** -> Significant Contention that should be investigated & addressed
     - **\>10% CPU Ready** -> Serious Contention to be investigated & addressed ASAP!
@@ -141,8 +141,7 @@
 
 **Counter**: Hyper-V Virtual Storage Device\\IO Quota Replenishment Rate
 
-\*With the green marked Perfmon counters you can calculate the percentage of StorageQoS based on **Maximum IOPS**.
-
+- With the green marked Perfmon counters you can calculate the percentage of StorageQoS based on **Maximum IOPS**.
 - With the pink marked Perfmon counters you can calculate the percentage of StorageQoS based on **Bandwidth Limit**.
 
 ![Performance counters perfmon storage qos](attachments/performance-counters-perfmon-storage-qos.png)
@@ -155,7 +154,7 @@
 * **Threshold**:
 	* 0 = Healthy
 	* 1-2 = Monitor or Caution 
-	* >2 = Critical, performance will be adversely affected.
+	* \>2 = Critical, performance will be adversely affected.
 
 **Note**: Ensure that the network adapters for all computers (physical and virtual) in the solution are configured to use the same value for maximum transmission unit (MTU). For more information about configuring the MTU value see “Appendix A: TCP/IP Configuration Parameters” at <http://go.microsoft.com/fwlink/?LinkId=113716>.
 

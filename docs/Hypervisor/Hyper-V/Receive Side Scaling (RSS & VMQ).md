@@ -8,7 +8,7 @@
 
 **A physical host can have Hyper-V enabled and still use RSS.** VMQ is only enabled on a NIC when there is a vSwitch attached to it. If you have two NICs in a server it is perfectly acceptable to have the NICs unteamed, one attached to a vSwitch and the other used for host networking traffic. When using this configuration, one NIC will use VMQ and the other will use RSS.
 
-VMQ leverages the same hardware queues on the NIC as RSS, the ones that interrupt different cores. However with VMQ the filters and logic associated with queue distribution of the packets is different. Rather than one physical device utilizing all the queues for its networking traffic, **these queues are balanced among the host and VMs on the system.**''
+VMQ leverages the same hardware queues on the NIC as RSS, the ones that interrupt different cores. However with VMQ the filters and logic associated with queue distribution of the packets is different. Rather than one physical device utilizing all the queues for its networking traffic, **these queues are balanced among the host and VMs on the system.**
 
 ## Important / to consider
 
@@ -50,7 +50,7 @@ Unlike RSS where incoming traffic is spread among processors, VMQ will create a 
 ## VMQ-Settings setzen
 
 ``` powershell
-# Hyper-V_Receive_Side_Scaling_(RSS-Settings_(VMQ))
+# VMQ aktivieren
 Set-NetAdapterVMQ -Name <NIC-Name> -Enabled
 # RSS aktivieren
 Set-NetAdapterRss -Name <NIC-Name> -Enabled

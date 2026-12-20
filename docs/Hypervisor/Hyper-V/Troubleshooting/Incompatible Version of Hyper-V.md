@@ -1,13 +1,16 @@
 # Incompatible Version of Hyper-V
+
+![Get-VMHost error](attachments/incompatible-version-of-hyper-v-get-vmhost-error.png)
+
 ## Error
 
-```
+```text
 get-vmhost : The Hyper-V module used in this Windows PowerShell session cannot be used for remote management of the 
-server `<Computername>`. Load a compatible version of the Hyper-V module, or use Powershell remoting to connect directly to
-the remote server. For more information, see <http://go.microsoft.com/fwlink/p/?LinkID=532650>.
+server '<Computername>'. Load a compatible version of the Hyper-V module, or use Powershell remoting to connect directly to
+the remote server. For more information, see http://go.microsoft.com/fwlink/p/?LinkID=532650.
 At line:1 char:1
 + get-vmhost -ComputerName <Computername>
-+ 14:30, 8. Nov. 2017 (CET)14:30, 8. Nov. 2017 (CET)14:30, 8. Nov. 2017 (CET)14:30, 8. Nov. 2017 (CET)14:30, 8. Nov. 2017 (CET)14:30, 8. Nov. 2017 (CET)
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
    + CategoryInfo          : InvalidOperation: (:) [Get-VMHost], VirtualizationException
    + FullyQualifiedErrorId : InvalidOperation,Microsoft.HyperV.PowerShell.Commands.GetVMHost
 ```

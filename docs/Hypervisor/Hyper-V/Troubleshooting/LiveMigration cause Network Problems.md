@@ -46,7 +46,9 @@ DWORD  Value data: 0
 
 - Disable "DHCP Media Sense"
 
-`netsh interface ipv4 set global dhcpmediasense=disabled`
+    ```powershell
+    netsh interface ipv4 set global dhcpmediasense=disabled
+    ```
 
 ## Workaround 3
 
