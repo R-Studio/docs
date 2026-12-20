@@ -1,2 +1,11 @@
+# Zensical build output and local Python env
+site/
+.venv/
+.cache/
+
+# Obsidian: per-device state (open files, recent files)
+docs/.obsidian/workspace*.json
+docs/.trash/
+
 # draw.io backup files
 .$*.bkp
