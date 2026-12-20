@@ -12,7 +12,7 @@ Dazu müssten folgende Schritte gemacht werden:
 
 Falls die VM nicht importiert werden kann, da folgende Fehlermeldung erscheint:
 
-![Hyper-v-not-enough-space.png](Troubleshooting/attachments/vm-import-failed-not-enough-space.png "Datei:Hyper-v-not-enough-space.png")
+![Vm import failed not enough space](Troubleshooting/attachments/vm-import-failed-not-enough-space.png)
 
 -> Weitere Informationen und Lösung: [Hyper-V: Error: Import failed. Import task failed to copy file](Troubleshooting/VM%20Import%20failed.md)
 

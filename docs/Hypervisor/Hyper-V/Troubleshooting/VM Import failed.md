@@ -1,5 +1,5 @@
 # VM Import failed
-![Hyper-v-not-enough-space.png](attachments/vm-import-failed-not-enough-space.png "Hyper-v-not-enough-space.png")
+![Vm import failed not enough space](attachments/vm-import-failed-not-enough-space.png)
 
 ## Fehlermeldung
 

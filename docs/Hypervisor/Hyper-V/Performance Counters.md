@@ -1,7 +1,7 @@
 # Performance Counters
-![00-hyper-v_architecture-docs.png](attachments/performance-counters-hyper-v-architecture.png "00-hyper-v_architecture-docs.png")
+![Performance counters hyper v architecture](attachments/performance-counters-hyper-v-architecture.png)
 
-![00-hyper-v_architecture_glossary.png](attachments/performance-counters-hyper-v-architecture-glossary.png "00-hyper-v_architecture_glossary.png")
+![Performance counters hyper v architecture glossary](attachments/performance-counters-hyper-v-architecture-glossary.png)
 
 ## Recommended Performance Counter
 
@@ -9,19 +9,19 @@
 
 *There is one instance of HVH Logical Processor counters available for each hardware logical processor that is present on the machine. The instances are identified as VP 0, VP 1, …, VP n-1, where n is the number of Logical Processors available at the hardware level. The counter set is similar to the Processor Information set available at the OS level (which also contains an instance for each Logical Processor). The main metrics of interest are % Total Run Time and % Guest Run Time. In addition, the % Hypervisor Run Time counter records the amount of CPU time, per Logical processor, consumed by the hypervisor.*
 
-![01-hyper-v_logical_cpu.png](attachments/performance-counters-logical-cpu.png "01-hyper-v_logical_cpu.png")
+![Performance counters logical cpu](attachments/performance-counters-logical-cpu.png)
 
 ### Hyper-V Hypervisor Virtual Processor
 
 *There is one instance of the HVH Virtual Processor counter set for each child partition Virtual Processor that is configured. The guest machine Virtual Processor is the abstraction used in Hyper-V dispatching. The Virtual Processor instances are identified using the format guestname: Hv VP 0, guestname: Hv VP 1, etc., up to the number of Virtual Processors defined for each partition. The % Total Run Time and the % Guest Run Time counters are the most important measurements available at the guest machine Virtual Processor level.*
 
-![02-hyper-v_virtual_cpu.png](attachments/performance-counters-virtual-cpu.png "02-hyper-v_virtual_cpu.png")
+![Performance counters virtual cpu](attachments/performance-counters-virtual-cpu.png)
 
 ### Hyper-V Hypervisor Root Virtual Processor
 
 *The HVH Root Virtual Processor counter set is identical to the metrics reported at the guest machine Virtual Processor level. Hyper-V automatically configures a Virtual Processor instance for each Logical Processor for use by the Root partition. The instances of these counters are identified as Root VP 0, Root VP 1, etc., up to VP n-1.*
 
-![03-hyper-v_root_cpu.png](attachments/performance-counters-root-cpu.png "03-hyper-v_root_cpu.png")
+![Performance counters root cpu](attachments/performance-counters-root-cpu.png)
 
 ### CPU Wait Time per Dispatch
 
@@ -33,7 +33,7 @@
 
 **Calculate "CPU Wait Time per Dispatch" in %:**
 
-![12-CPU-Ready.png](attachments/performance-counters-cpu-ready.png "Datei:12-CPU-Ready.png")
+![Performance counters cpu ready](attachments/performance-counters-cpu-ready.png)
 
 - **What**: The average time (in nanoseconds) spent waiting for a virtual processor to be dispatched onto a logical processor.
 - **Counter**:
@@ -56,7 +56,7 @@
 - **Additional informations**:
     - Veeam writes in the documentation about Veeam ONE 11 following that is very likely a typing error:
 
-![02-cpu_wait_time_per_dispatch-veeam.png](attachments/performance-counters-cpu-wait-time-per-dispatch-veeam.png "02-cpu_wait_time_per_dispatch-veeam.png")
+![Performance counters cpu wait time per dispatch veeam](attachments/performance-counters-cpu-wait-time-per-dispatch-veeam.png)
 
 ### Hyper-V Hypervisor Logical Processor - Physical CPU Context Switching
 
@@ -73,37 +73,37 @@
 
 ### Memory
 
-![04-hyper-v_memory.png](attachments/performance-counters-memory.png "04-hyper-v_memory.png")
+![Performance counters memory](attachments/performance-counters-memory.png)
 
 ### Memory (NUMA)
 
-![05-hyper-v_numa.png](attachments/performance-counters-numa.png "05-hyper-v_numa.png")
+![Performance counters numa](attachments/performance-counters-numa.png)
 
 ### Hyper-V Dynamic Memory
 
-![06-hyper-v_dynamic-memory.png](attachments/performance-counters-dynamic-memory.png "06-hyper-v_dynamic-memory.png")
+![Performance counters dynamic memory](attachments/performance-counters-dynamic-memory.png)
 
 ### LogicalDisk
 
-![07-hyper-v_logicaldisk.png](attachments/performance-counters-logical-disk.png "07-hyper-v_logicaldisk.png")
+![Performance counters logical disk](attachments/performance-counters-logical-disk.png)
 
 ### PhysicalDisk
 
-![08-hyper-v_physicaldisk.png](attachments/performance-counters-physical-disk.png "08-hyper-v_physicaldisk.png")
+![Performance counters physical disk](attachments/performance-counters-physical-disk.png)
 
 ### Cluster Shared Volumes
 
 **IO Write/Read Latency:** *Tells you how many seconds read/write operations take on average. If you see a value 0.003 that means IO takes 3 milliseconds. When all IO are sent using Direct IO then this value should be very close to PhysicalDisk\\Avg.Disk sec/Read and PhysicalDisk\\Avg.Disk sec/Write accordingly. If IO are sent using Block Level Redirected IO then counters value should be close to Smb Client Share\\Avg.sec/Write and Smb Client Share\\Avg.sec/Read.*
 
-![09-hyper-v_csv.png](attachments/performance-counters-csv.png "09-hyper-v_csv.png")
+![Performance counters csv](attachments/performance-counters-csv.png)
 
-![10-hyper-v_csv.png](attachments/performance-counters-csv-redirected-io.png "10-hyper-v_csv.png")
+![Performance counters csv redirected io](attachments/performance-counters-csv-redirected-io.png)
 
 (\> 1 MB/s) indicates Shared VHDX files or that CSV is in redirected mode.
 
 ### Network Interface
 
-![11-hyper-v_network-interface-summary.png](attachments/performance-counters-network-interface-summary.png "11-hyper-v_network-interface-summary.png") ![11-hyper-v_network-interface.png](attachments/performance-counters-network-interface.png "11-hyper-v_network-interface.png")
+![Performance counters network interface summary](attachments/performance-counters-network-interface-summary.png) ![Performance counters network interface](attachments/performance-counters-network-interface.png)
 
 ### Monitored Notifications
 
@@ -145,7 +145,7 @@
 
 - With the pink marked Perfmon counters you can calculate the percentage of StorageQoS based on **Bandwidth Limit**.
 
-![01-perfmon storageqos.png](attachments/performance-counters-perfmon-storage-qos.png "Datei:01-perfmon storageqos.png")
+![Performance counters perfmon storage qos](attachments/performance-counters-perfmon-storage-qos.png)
 
 ### Network Output Queue Length
 
@@ -169,7 +169,7 @@ If an output queue length of 2 or more is measured, consider adding one or more 
 
 ## Character Mapping
 
-![01-perfmon characters.png](attachments/performance-counters-perfmon-special-characters.png "Datei:01-perfmon characters.png")
+![Performance counters perfmon special characters](attachments/performance-counters-perfmon-special-characters.png)
 
 
 More information's / Source:

@@ -1,8 +1,9 @@
 {
   "useTab": false,
-  "showInlineTitle": true,
+  "showInlineTitle": false,
   "useMarkdownLinks": true,
   "alwaysUpdateLinks": true,
   "attachmentFolderPath": "./attachments",
-  "newLinkFormat": "relative"
+  "newLinkFormat": "relative",
+  "strictLineBreaks": true
 }

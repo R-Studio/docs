@@ -1,6 +1,6 @@
 # Receive Side Scaling (RSS & VMQ)
 
-![VMQ-Architecture.png](attachments/receive-side-scaling-vmq-architecture.png "VMQ-Architecture.png") 
+![Receive side scaling vmq architecture](attachments/receive-side-scaling-vmq-architecture.png) 
 
 *Receive side scaling (RSS) is a network driver technology that enables the efficient distribution of network receive processing across multiple CPUs in multiprocessor systems.*
 
@@ -23,7 +23,7 @@ Receive Side Scaling (RSS) is a very important aspect in networking on Windows. 
 
 To optimally configure RSS we want to start at processor 1 so we don’t interfere with processes landing default on processor 0. On the other hand, we also want to keep the NUMA node assignment that RSS traffic is not using a processor in NUMA node 0 while the NIC is bound to NUMA node 1.
 
-![RSS.png](attachments/receive-side-scaling-rss.png "RSS.png")
+![Receive side scaling rss](attachments/receive-side-scaling-rss.png)
 
 #### RSS Profiles
 
@@ -45,7 +45,7 @@ The real benefit of VMQ is realized when it comes time for the vSwitch to do the
 
 Unlike RSS where incoming traffic is spread among processors, VMQ will create a queue for each mac-address on the system and link that queue to a processor core. This means that a mac-address, which translates to a NIC of a VM or a host vNIC does not have more process power than 1 processor core. This limits the network traffic speed in the same way it does when we do not enable RSS to about 4GBps.
 
-![VMQ.png](attachments/receive-side-scaling-vmq.png "VMQ.png")
+![Receive side scaling vmq](attachments/receive-side-scaling-vmq.png)
 
 ## VMQ-Settings setzen
 
@@ -74,7 +74,7 @@ Die Optimale Verteilung der Queues wäre folgende:
 
 *Blau markiert die physischen Cores.*
 <span style="color:red">Es dürfen keine Hyperthreadete Cores verwendet werden!</span>
-![Rss-numa16.png](attachments/receive-side-scaling-rss-numa16.png "Rss-numa16.png")
+![Receive side scaling rss numa16](attachments/receive-side-scaling-rss-numa16.png)
 
 **Die erste NIC verteilen wir auf den ersten NUMA-Node (NUMA-Node 0), aber wir lassen Core 0 aus, sprich der erste Core im NUMA-Node 0)**
 
@@ -102,7 +102,7 @@ Die Optimale Verteilung der Queues wäre folgende:
 
 *Blau markiert die physischen Cores.*
 <span style="color:red">Es dürfen keine Hyperthreadete Cores verwendet werden!</span>
-![Rss-numa28.png](attachments/receive-side-scaling-rss-numa28.png "Rss-numa28.png")
+![Receive side scaling rss numa28](attachments/receive-side-scaling-rss-numa28.png)
 
 **Die erste NIC verteilen wir auf den ersten NUMA-Node (NUMA-Node 0), aber wir lassen Core 0 aus, sprich der erste Core im NUMA-Node 0)**
 

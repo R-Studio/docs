@@ -1,7 +1,7 @@
 # Checkpoint failed
-![01-Checkpoint_failed.png](attachments/checkpoint-failed-error.png "01-Checkpoint_failed.png")
+![Checkpoint failed error](attachments/checkpoint-failed-error.png)
 
-![02-Checkpoint_failed-VSS.png](attachments/checkpoint-failed-vss-event.png "02-Checkpoint_failed-VSS.png")
+![Checkpoint failed vss event](attachments/checkpoint-failed-vss-event.png)
 
 ## Errors
 
