@@ -1,0 +1,4 @@
+/* Use more of the screen width than the default 61rem (~1220px). */
+.md-grid {
+  max-width: 1800px;
+}
