@@ -5,6 +5,7 @@
 ## Talosctl
 
 **Get Kubelet `systemReserved`:** `talosctl -n <NODE/IP> get kubeletspec -o yaml`
+
 **Get cgroups resource usage:** `talosctl -n <NODE/IP> cgroups --preset=<cpu/cpuset/io/memory/process/swap>`
 
 ### kubeReserved & systemReserved

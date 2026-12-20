@@ -11,6 +11,7 @@ Kill pod: `kubectl delete pods -n <NAMESPACE> <POD_NAME> --force --grace-period=
 Describe pod: `kubectl describe pod -n <NAMESPACE> <POD_NAME>`  
 Get persistent volumes: `kubectl get pvc`  
 Get node labels: `kubectl get nodes --show-labels`
+
 Get pods filtered on label: `kubectl get pods --all-namespaces -l app=nginx`  
 Open container shell: `kubectl exec -n <NAMESPACE> --stdin --tty <POD_NAME> --container <CONTAINER_NAME> -- /bin/sh`  
 Apply from pipe: `<STRING> | kubectl apply -f -`
@@ -23,13 +24,21 @@ Sort by (for example persistent volumes): `kubectl get pods --all-namespaces --s
 Sort by (for example events): `kubectl get events --sort-by=.metadata.creationTimestamp`  
 Help for a CRD (example "matchers" in Kind=AlertmanagerConfig): `kubectl explain alertmanagerconfig.spec.route.matchers`  
 Get all CRD versions: `kubectl get crd --output=custom-columns="CRD:.metadata.name,version:.spec.versions[*].name"`
+
 Get all unhealthy Pods: `kubectl get pods --field-selector=status.phase!=Running,status.phase!=Succeeded --all-namespaces`
+
 Get privileged Pods: `kubectl get pod -A -o custom-columns=NAMEPSACE:.metadata.namespace,POD:.metadata.name,PRIVILEGED:.spec.containers[].securityContext.privileged | grep true`
+
 Check rollout status: `kubectl rollout status daemonsets,deployments,statefulsets --timeout=300s -n <NAMESPACE>`
+
 Get Pod YAML without internal fields ([kubectl-neat](https://github.com/itaysk/kubectl-neat) alternative): `kubectl get pod <POD_NAME> -o yaml | yq eval 'del(.metadata.resourceVersion,.metadata.uid,.metadata.selfLink,.metadata.creationTimestamp,.metadata.annotations,.metadata.generation,.metadata.ownerReferences,.metadata.managedFields,.metadata.generateName,.status)' -`
+
 Decode base64 secret with a data file: `kubectl get secret promtail -o 'go-template={{index .data "promtail.yaml"}}' | base64 -d`
+
 Delete multiple CRDs: `kubectl delete crd $(kubectl get crd -A | grep "logging.banzaicloud.io" | awk '{print $1}')`
+
 Get enabled Kubernetes feature gates: `kubectl get --raw /metrics | grep kubernetes_feature_enabled`
+
 Debug a node: `kubectl debug node/<NODE_NAME> -it --image=alpine --profile=sysadmin`
 
 Get all roles of a service account: 
@@ -40,7 +49,9 @@ kubectl get rolebindings,clusterrolebindings \
 ```
 
 Create file and apply (secret example)
+
 _Because `kubectl create` can only be run once, you can output the secret as YAML and pipe this to `kubectl apply`._
+
 `kubectl create secret generic <SECRET_NAME> -n <NAMESPACE> --from-literal=<USERNAME_VARIABLE>=<USERNAME> --from-literal=<PASSWORD_VARIABLE>=<PASSWORD> --dry-run=client -o yaml | kubectl apply -f -`
 
 Get all Kubernetes resources of a namespace: `kubectl get --show-kind --ignore-not-found $(kubectl api-resources --verbs=list --namespaced -o name | paste -s -d, -) $@ -n <YOUR_NAMESPACE>`
@@ -48,6 +59,7 @@ Get all Kubernetes resources of a namespace: `kubectl get --show-kind --ignore-n
 Get [priority](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/) of all pods: `kubectl get pods --all-namespaces -o custom-columns=NAME:.metadata.name,PRIORITY:.spec.priorityClassName,VALUE:.spec.priority`
 
 Get all failed pods: `kubectl get pods --field-selector=status.phase=Failed --output=custom-columns="NAMESPACE:metadata.namespace,POD:metadata.name,STATUS:status.phase,REASON:status.reason,Message:status.message" --all-namespaces`
+
 Remove all failed pods: `kubectl delete pods --field-selector=status.phase=Failed --all-namespaces`
 
 -> More in the [Cheatsheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
@@ -56,6 +68,7 @@ Remove all failed pods: `kubectl delete pods --field-selector=status.phase=Faile
 
 ## Namespaces
 Get all namespaces: `kubectl get namespace`
+
 Create namespace: `kubectl create namespace <NAMESPACE_NAME>`
 
 Create namespace (example YAML): 
@@ -71,9 +84,11 @@ metadata:
 
 ## Port-Forward
 You can connect to any app running in a Kubernetes Cluster with `port-forward` even when there is no service or ingress.
+
 `kubectl port-forward <WORKLOAD_TYPE>/<WORKLOAD_NAME> <LOCAL_PORT>:<CONTAINER_PORT> -n <NAMESPACE>`
 
 Example:
+
 `kubectl port-forward service/minio-console 9001:9001 -n minio`
 
 
@@ -170,7 +185,7 @@ $env:KUBECONFIG=""
 ```
 
 ## Dynamically set $KUBECONFIG
-```bash
+```fish
 # Dynamically set KUBECONFIG to include default config and all config-* files 
 set -l kubeconfigs
 test -f $HOME/.kube/config; and set -a kubeconfigs $HOME/.kube/config
@@ -194,6 +209,7 @@ kubectl exec pod-1 -n <NAMESPACE> --kubeconfig=<KUBECONFIG> --context=<CONTEXT> 
 
 ## Expand Persistent Volume of a StatefulSet
 *Unfortunately expanding a PV of a StatefulSet is not supported ([GitHub Issue](https://github.com/kubernetes/kubernetes/issues/68737#issuecomment-1168654436)). But there is a little trick, I pieced this procedure together based on other [comments](https://github.com/kubernetes/kubernetes/issues/68737).*
+
 1. `kubectl edit pvc <NAME>` for each PVC in the StatefulSet, to increase its capacity.
 2. `kubectl delete sts --cascade=orphan <NAME>` to delete the StatefulSet and leave its pods.
 3. `kubectl apply -f <NAME>` to recreate the StatefulSet.
@@ -205,14 +221,17 @@ kubectl exec pod-1 -n <NAMESPACE> --kubeconfig=<KUBECONFIG> --context=<CONTEXT> 
 ## Troubleshooting Kubernetes
 ### Kubectl: Get Containers Resource Configuration (find Containers without configured Resources)
 **JSONPATH**
+
 `kubectl get pods -n <NAMESPACE> -o jsonpath="{range .items[*]}{.metadata.name}{'\t'}{.spec.containers[*].resources}{'\n'}{end}"`
 
 **Custom Columns**
+
 `kubectl get pods -n grafana --output=custom-columns="POD:.metadata.name,CONTAINERS:.spec.containers[*].name,REQUESTS:.spec.containers[*].resources.requests,LIMITS:.spec.containers[*].resources.limits"`
 
 
 ### Kubectl: Remove Finalizers
 In this example we remove all finalizers from `VolumeSnapshotContents`:
+
 `kubectl get VolumeSnapshotContent -o json -n <NAMESPACE> | jq '.items[].metadata.finalizers = []' | kubectl replace -f -`
 
 

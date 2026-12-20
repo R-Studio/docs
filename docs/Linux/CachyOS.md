@@ -28,7 +28,7 @@ Follow these steps to disable USB auto-suspend specifically for your Logitech de
 
 - Identify Your Mouse's USB ID: `lsusb | grep -i logitech`
 - You should see an output line similar to this: `Bus 007 Device 012: ID 046d:c08b Logitech, Inc. G502 SE HERO Gaming Mouse`
-  Note down your Vendor ID (e.g., `046d`) and Product ID (e.g., `c08b`).
+    Note down your Vendor ID (e.g., `046d`) and Product ID (e.g., `c08b`).
 - Create a Custom Udev Rule: `sudo vi /etc/udev/rules.d/99-logitech-no-suspend.rules`
 - Add the Configuration Rule:
 ```bash

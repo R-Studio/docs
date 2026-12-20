@@ -178,81 +178,81 @@ curl -G -s  "http://localhost:3100/loki/api/v1/query" --data-urlencode 'query={n
 ```bash
 '
 gateway:
-  replicas: 2
-  autoscaling:
-    enabled: false
-  ingress:
-    enabled: true
-  resources:
-    limits:
-      memory: 30Mi
-    requests:
-      cpu: 5m
-      memory: 15Mi
+  replicas: 2
+  autoscaling:
+    enabled: false
+  ingress:
+    enabled: true
+  resources:
+    limits:
+      memory: 30Mi
+    requests:
+      cpu: 5m
+      memory: 15Mi
 
 loki:
   auth_enabled: false
-  commonConfig:
-    path_prefix: /var/loki
-    replication_factor: 3
-  compactor:
-    compaction_interval: 10m
-    retention_enabled: true
-    retention_delete_delay: 2h
-    retention_delete_worker_count: 150
-  storage:
-    filesystem: null
-    type: s3
-    bucketNames: 
-      admin: loki
-      chunks: loki
-      ruler: loki
-    s3:
-      endpoint: minio.minio.svc.cluster.local:9000
-      insecure: true
-      s3ForcePathStyle: true
-      accessKeyId: admin
-      secretAccessKey: password
-  limits_config:
-    retention_period: 30d
-    enforce_metric_name: false
-    max_cache_freshness_per_query: 10m
-    reject_old_samples: true
-    reject_old_samples_max_age: 168h
-  storage_config:
-    boltdb_shipper:
-      active_index_directory: /var/loki/index
-      cache_location: /var/loki/cache
-      cache_ttl: 24h        
-      shared_store: s3
-  query_scheduler:
-    max_outstanding_requests_per_tenant: 1000
+  commonConfig:
+    path_prefix: /var/loki
+    replication_factor: 3
+  compactor:
+    compaction_interval: 10m
+    retention_enabled: true
+    retention_delete_delay: 2h
+    retention_delete_worker_count: 150
+  storage:
+    filesystem: null
+    type: s3
+    bucketNames: 
+      admin: loki
+      chunks: loki
+      ruler: loki
+    s3:
+      endpoint: minio.minio.svc.cluster.local:9000
+      insecure: true
+      s3ForcePathStyle: true
+      accessKeyId: admin
+      secretAccessKey: password
+  limits_config:
+    retention_period: 30d
+    enforce_metric_name: false
+    max_cache_freshness_per_query: 10m
+    reject_old_samples: true
+    reject_old_samples_max_age: 168h
+  storage_config:
+    boltdb_shipper:
+      active_index_directory: /var/loki/index
+      cache_location: /var/loki/cache
+      cache_ttl: 24h        
+      shared_store: s3
+  query_scheduler:
+    max_outstanding_requests_per_tenant: 1000
 
 write:
-  replicas: 3
-  autoscaling:
-    enabled: false
-  persistence:
-    storageClass: null
-  resources:
-    limits:
-      memory: 1200Mi
-    requests:
-      cpu: 35m
-      memory: 300Mi
+  replicas: 3
+  autoscaling:
+    enabled: false
+  persistence:
+    storageClass: null
+  resources:
+    limits:
+      memory: 1200Mi
+    requests:
+      cpu: 35m
+      memory: 300Mi
 
 read:
-  replicas: 3
-  autoscaling:
-    enabled: false
-  persistence:
-    storageClass: null
-  resources:
-    limits:
-      memory: 600Mi
-    requests:
-      cpu: 50m
-      memory: 100Mi
+  replicas: 3
+  autoscaling:
+    enabled: false
+  persistence:
+    storageClass: null
+  resources:
+    limits:
+      memory: 600Mi
+    requests:
+      cpu: 50m
+      memory: 100Mi
 
 monitoring:
   serviceMonitor:
@@ -484,7 +484,7 @@ ingress:
 
 Example Grafana configuration (`grafana.ini`) for Authelia:
 
-```toml
+```ini
 [analytics]
 check_for_updates = false
 

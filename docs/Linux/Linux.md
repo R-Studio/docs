@@ -3,11 +3,17 @@
 ## VI / VIM
 
 Copy line: `yy + p`
+
 Copy 3 lines: `3 + yy + p`
+
 Undo: `u`
+
 Remove line: `dd`
+
 Remove character: `x`
+
 New line & insert mode: `o`
+
 Search and replace: `:%s/<SEARCH_STRING>/<REPLACE_STRING>/g`
 
 ### Commenting multiple Lines
@@ -28,26 +34,35 @@ Search and replace: `:%s/<SEARCH_STRING>/<REPLACE_STRING>/g`
 ## Storage
 
 List block devices: `lsblk`
+
 Show used space: `du -h -d1`
+
 Show used space (without files that are marked for deletion): `du -d1 -mx -h`
+
 Get inodes usage: `df -i`
+
 Find disk re-scan path: `find /sys -iname 'rescan'`  
 Trigger disk re-scan (example): `echo 1 > /sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/host0/target0:0:2/0:0:2:0/rescan` or `echo 1 > /sys/block/sdd/device/rescan`  
 
 ### Mismatch between disk usage reported by `df` and `du`
 
 *Perhaps the most common cause is files that are still open by an application, but have been unlinked (deleted).  This may be intentional, for example an application may use this technique to create hidden scratch files; or it may be accidental, a user may delete a large file without realising that it is currently open by an application ([Source](https://www.ibm.com/support/pages/causes-mismatch-between-disk-usage-reported-df-and-du)). In my case `du` reported wrong usage of `/var/lib/docker`.*
+
 -> As a "workaround" you can use `du -d1 -mx -h`, this should be close enough.
 
 
 ### LVM
 
 Physical Volume = **PV**
+
 Volume Group = **VG**
+
 Logical Volume = **LV**
 
 List physical volumes: `pvs`
+
 List volume group: `vgs`
+
 List logical volumes: `lvs`
 
 Show LVM to device Map: `sudo lvdisplay | awk '/LV Name/{n=$3} /Block device/{d=$3; sub(".*:","dm-",d); print d,n;}'`
@@ -95,7 +110,9 @@ Bash has been able to to access TCP and UDP:
 ```
 
 **Examples:** 
+
 Test Port TCP-22 on localhost: `cat < /dev/tcp/127.0.0.1/22`
+
 Test Port TCP-22 on localhost (timeout of 2 seconds, 0 = success, 1 = failed): `timeout 2 bash -c "</dev/tcp/127.0.0.1/22"; echo $?`
 
 
@@ -157,6 +174,7 @@ NR > 1 {{if(NR==2)print "Local - Remote";local=getIP($2);remote=getIP($3)}{print
 ### Accidentally deleted folder in /etc
 
 If you accidentally deleted a folder in /etc and you want to "rebuild" this folder, follow this steps (in my example syslog-ng):
+
 - Check which owns this folder: `dpkg -S /etc/syslog-ng` -> output `syslog-ng-core: /etc/sslog-ng`
 - Reinstall it: `apt-get -o DPkg::options::=--force-confmiss install --reinstall syslog-ng-core`
 
@@ -224,6 +242,7 @@ Type=Application
 **Cause:** Missing the initramfs for that kernel (maybe this occurs because of a crash).
 
 **Solution:** 
+
 - Choose another kernel from the GRUB menu under **Advanced options for Ubuntu**
 - Generating new initrd by running (replace kernel version e.g. `5.15.0-79-generic`): `sudo update-initramfs -u -k <VERSION>`
 - Update GRUB: `sudo update-grub`
@@ -232,6 +251,7 @@ Type=Application
 #### Error: failed to create fsnotify watcher: too many open files
 
 **Cause:** This is quite possibly caused by one of the limits set too low. It is common when using Promtail (with Loki for example) to tail log files.
+
 To get current configured limit run `cat /proc/sys/fs/inotify/max_user_instances` and `cat /proc/sys/fs/inotify/max_user_watches`
 
 **Solution (permanent):** Create a file `99-fsnotify.conf` in `/etc/sysctl.d/` with following content:

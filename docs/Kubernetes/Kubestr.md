@@ -3,6 +3,7 @@
 *[Kubestr](https://kubestr.io/) is a collection of tools to discover, validate and evaluate your Kubernetes storage options.*
 
 Kubestr can assist in the following ways:
+
 - Identify the various storage options present in a cluster.
 - Validate if the storage options are configured correctly.
 - Evaluate the storage using common bench-marking tools like FIO.

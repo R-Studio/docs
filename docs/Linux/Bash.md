@@ -1,31 +1,42 @@
 # Bash
 
 Run previous command with sudo: `sudo !!`
+
 Check sudo permissions: `sudo -llU <USERNAME>`
+
 Log timestamp in ISO-8601 format: `date -u +"%Y-%m-%dT%H:%M:%SZ"` result in `2023-02-22T09:52:58Z`
+
 Get yesterday's timestamp on 00:00: `date -d "yesterday 00:00" +%Y-%m-%dT%TZ`
+
 Run a bash script in verbose mode: `bash -x <BASH_SCRIPT_FILE>`
+
 Check if file is empty: `[ -s <FILENAME> ] || echo "file is empty"`
 
 
 ### Exit Options
 
 **Exit immediately if a command fails:** `set -o errexit`
+
 **Exit as soon as a command in a pipeline (bad command | good command) fails:** `set -o pipefail`
+
 **Fail if expected variables are not defined:** `set -o nounset`
 
 
 ### Control Operators
 
 `A ; B` Run A and then B, regardless of success of A
+
 `A && B` Run B if A succeeded
+
 `A || B` Run B if A failed
+
 `A &` Run A in background
 
 
 ### `[ ]` vs `[[ ]]`
 
 `[[` is bash's improvement to the `[` command. It has several enhancements that make it a better choice if you write scripts that target bash. My favorites are:
+
 1. It is a syntactical feature of the shell, so it has some special behavior that `[` doesn't have. You no longer have to quote variables like mad because `[[` handles empty strings and strings with whitespace more intuitively. For example, with `[` you have to write
 ```bash
 if [ -f "$file" ]
@@ -44,6 +55,7 @@ With `[[` you can write this as
 if [[ $answer =~ ^y(es)?$ ]]
 ``` 
 It even lets you access the captured groups which it stores in `BASH_REMATCH`. For instance, `${BASH_REMATCH[1]}` would be "es" if you typed a full "yes" above.
+
 4. You get pattern matching aka globbing for free. Maybe you're less strict about how to type yes. Maybe you're okay if the user types y-anything. Got you covered:
 ```bash
 if [[ $ANSWER = y* ]]
@@ -68,6 +80,7 @@ set -o nounset
 ## Parameter expansion: 
 
 If unset or null abort: `MY_VAR=${MY_VAR:?"Variable is unset or null and it is required!"}` 
+
 *[Source](https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html)*
 
 
@@ -136,11 +149,14 @@ function test_arguments {
 ```
 
 You can also use `getopts` to pass arguments like the example above, but there are some limitations:
+
 - Is neither able to parse GNU-style long arguments `--myargument` nor XF86-style long arguments `-myargument`
 - I had a lot of weird behaviors with functions
 
 More about getopts: https://wiki.bash-hackers.org/howto/getopts_tutorial
+
 More about positional parameters: https://wiki.bash-hackers.org/scripting/posparams#using_a_while_loop
+
 More about echo color codes: https://stackoverflow.com/questions/5947742/how-to-change-the-output-color-of-echo-in-linux
 
 

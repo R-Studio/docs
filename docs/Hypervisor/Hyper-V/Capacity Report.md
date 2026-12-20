@@ -717,7 +717,7 @@ Param (
     # HighlightsOnly Mode String
     $hlString = $null
     if ($HighlightsOnly) {
-        $hlString = "<center><span style=""padding-top:1px;padding-bottom:1px;font-size:12px;background-color:#FBD95B;color:#FFFFFF""> (HighlightsOnly Mode) </span></center>"
+        $hlString = "<center><span style=""padding-top:1px;padding-bottom:1px;font-size:12px;background-color:#FBD95B;color:#FFFFFF""> (HighlightsOnly Mode) </span></center>"
         sPrint -Type 1 -Message "HighlightsOnly mode is enabled." -WriteToLogFile $True
     }
 
@@ -1424,7 +1424,7 @@ Model: $($outVmHostComputerInfo.Model)"">$($outVMHostName) <span style=""font-si
 Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:10px;color:orange"">*</span></abbr></span></p></td>
                     <td><p style=""line-height:1.2"">$(($TotalUsedMemory)[0])<br><span style=""font-size:10px"">$(($TotalUsedMemory)[1])</span></p></td>
                     <td bgcolor=""$($outVmHostFreeMemoryState[0])""><p style=""line-height:1.2"">$(($TotalFreeMemory)[0])<br><span style=""font-size:10px"">$(($TotalFreeMemory)[1])</span></p></td>
-                    <td><p style=""line-height:1.2"">$(($TotalVisibleMemory)[0]) <span style=""font-size:10px"">$(($TotalVisibleMemory)[1])</span> <br><span style=""font-size:10px;background-color:$($outVmHostFreeMemoryState[1]);color:$($outVmHostFreeMemoryState[2])""> ~%$($TotalFreeMemoryPercentage) free </span></p></td>
+                    <td><p style=""line-height:1.2"">$(($TotalVisibleMemory)[0]) <span style=""font-size:10px"">$(($TotalVisibleMemory)[1])</span> <br><span style=""font-size:10px;background-color:$($outVmHostFreeMemoryState[1]);color:$($outVmHostFreeMemoryState[2])""> ~%$($TotalFreeMemoryPercentage) free </span></p></td>
                 </tr>"
 
         # Add to HTML Table
@@ -1484,14 +1484,14 @@ Model: $($outVmHostProcModel)"">$($socketCount) Socket <span style=""font-size:1
         {
             $outVMHostTable +="
                 <tr><!--Data Line-->
-                    <td colspan=""10""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">  All Hyper-V Cluster Nodes are healthy  </span></p></td>
+                    <td colspan=""10""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">  All Hyper-V Cluster Nodes are healthy  </span></p></td>
                 </tr>"
         }
         else
         {
             $outVMHostTable +="
                 <tr><!--Data Line-->
-                    <td colspan=""10""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08""> All Standalone Hyper-V Hosts are healthy  </span></p></td>
+                    <td colspan=""10""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08""> All Standalone Hyper-V Hosts are healthy  </span></p></td>
                 </tr>"
         }
     }
@@ -2049,7 +2049,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                     if ($rowSpanCount -eq 0)
                     {
                         $vmDiskOutput +="
-                    <td><p style=""text-align:left""><span style=""background-color:$($stateBgColors[3]);color:$($stateWordColors[3])""> $($getVhdErr.count) VHD file(s) missing </span> <br><span style=""font-size:10px;color:#BDBDBD"">➤ CurrentFileSize N/A (MaximumDiskSize N/A) <br><span style=""font-size:10px;color:#BDBDBD"">➤ VhdType N/A | ControllerType N/A | Fragmentation N/A</span></p></td>
+                    <td><p style=""text-align:left""><span style=""background-color:$($stateBgColors[3]);color:$($stateWordColors[3])""> $($getVhdErr.count) VHD file(s) missing </span> <br><span style=""font-size:10px;color:#BDBDBD"">➤ CurrentFileSize N/A (MaximumDiskSize N/A) <br><span style=""font-size:10px;color:#BDBDBD"">➤ VhdType N/A | ControllerType N/A | Fragmentation N/A</span></p></td>
                 </tr>"
                         $highL = $true
                         $rowSpanCount = $rowSpanCount + 1
@@ -2058,7 +2058,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                     {
                         $vmDiskOutput +="
                 <tr style=""background:$($vmTableTrBgColor)"">
-                    <td Style=""border-top:2px dotted #ccc""><p style=""text-align:left""><span style=""background-color:$($stateBgColors[3]);color:$($stateWordColors[3])""> $($getVhdErr.count) VHD file(s) missing </span> <br><span style=""font-size:10px;color:#BDBDBD"">➤ CurrentFileSize N/A (MaximumDiskSize N/A) <br><span style=""font-size:10px;color:#BDBDBD"">➤ VhdType N/A | ControllerType N/A | Fragmentation N/A</span></p></td>
+                    <td Style=""border-top:2px dotted #ccc""><p style=""text-align:left""><span style=""background-color:$($stateBgColors[3]);color:$($stateWordColors[3])""> $($getVhdErr.count) VHD file(s) missing </span> <br><span style=""font-size:10px;color:#BDBDBD"">➤ CurrentFileSize N/A (MaximumDiskSize N/A) <br><span style=""font-size:10px;color:#BDBDBD"">➤ VhdType N/A | ControllerType N/A | Fragmentation N/A</span></p></td>
                 </tr>"
                         $highL = $true
                         $rowSpanCount = $rowSpanCount + 1
@@ -2097,7 +2097,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                 if ($vmDisks -eq $null)
                 {
                      $vmDiskOutput = "
-                    <td rowspan=""0""><p style=""text-align:left""><span style=""background-color:$($stateBgColors[4]);color:$($stateWordColors[4])""> Does not have a virtual disk </span></p></td>"
+                    <td rowspan=""0""><p style=""text-align:left""><span style=""background-color:$($stateBgColors[4]);color:$($stateWordColors[4])""> Does not have a virtual disk </span></p></td>"
                     $highL = $true
                 }
                 else
@@ -2426,7 +2426,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                     <td><p>-</p></td>
                     <td><p>-</p></td>
                     <td><p>-</p></td>
-                    <td><p style=""text-align:left""><span style=""background-color:$($stateBgColors[3]);color:$($stateWordColors[3])""> VM cluster configuration resource is $($offlineVmConfig.State) </span></p></td>
+                    <td><p style=""text-align:left""><span style=""background-color:$($stateBgColors[3]);color:$($stateWordColors[3])""> VM cluster configuration resource is $($offlineVmConfig.State) </span></p></td>
                 </tr>"
 
                 $vmNoInTable = $vmNoInTable + 1
@@ -2438,7 +2438,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
     {
         $outVmTable +="
                 <tr><!--Data Line-->
-                    <td colspan=""14""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">  All VMs are healthy  </span></p></td>
+                    <td colspan=""14""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">  All VMs are healthy  </span></p></td>
                 </tr>"
     }
 
@@ -2571,7 +2571,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                 $outVolumeFreeSpace = sConvert-Size -DiskVolumeSpace (($clusDiskVolumeData.SharedVolumeInfo.Partition) | where{$_.Name -eq $clusDiskPartitionPath}).FreeSpace -DiskVolumeSpaceUnit byte
                                 $outVolumeUsedSpace = sConvert-Size -DiskVolumeSpace (($clusDiskVolumeData.SharedVolumeInfo.Partition) | where{$_.Name -eq $clusDiskPartitionPath}).UsedSpace -DiskVolumeSpaceUnit byte
                                 $volumeFreePercent = [math]::Round((($clusDiskVolumeData.SharedVolumeInfo.Partition) | where{$_.Name -eq $clusDiskPartitionPath}).PercentFree)
-                                $outVolumeFreePercent = " ~%" + $volumeFreePercent + " free "
+                                $outVolumeFreePercent = " ~%" + $volumeFreePercent + " free "
                                 $outVolumeUsage = "CSV"
 
                                 # Volume Free Space Colors
@@ -2617,7 +2617,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                 $outVolumeFreeSpace = (sConvert-Size -DiskVolumeSpace (($clusDiskPartitionData | where{$_.Path -match $clusDiskPartitionPath}).FreeSpace) -DiskVolumeSpaceUnit mb)
                                 $outVolumeUsedSpace = (sConvert-Size -DiskVolumeSpace (($clusDiskPartitionData | where{$_.Path -match $clusDiskPartitionPath}).TotalSize - ($clusDiskPartitionData | where{$_.Path -match $clusDiskPartitionPath}).FreeSpace) -DiskVolumeSpaceUnit mb)
                                 $volumeFreePercent = [math]::Round((((($clusDiskPartitionData | where{$_.Path -match $clusDiskPartitionPath}).FreeSpace) / (($clusDiskPartitionData | where{$_.Path -match $clusDiskPartitionPath}).TotalSize))) * 100)
-                                $outVolumeFreePercent = " ~%" + $volumeFreePercent + " free "
+                                $outVolumeFreePercent = " ~%" + $volumeFreePercent + " free "
                                 $outVolumeUsage = "CSV"
 
                                 # Volume Free Space Colors
@@ -2753,7 +2753,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                 if ($clusDiskPartitionPath -match "Volume")
                                 {
                                     # Missing Volume (drive) Letter
-                                    $outVolumeName = "<span style=""background-color:$($stateBgColors[4]);color:$($stateWordColors[4])""> No Letter </span>"
+                                    $outVolumeName = "<span style=""background-color:$($stateBgColors[4]);color:$($stateWordColors[4])""> No Letter </span>"
                                     $highL = $true
                                     $driveLetterExist = $false
                                 }
@@ -2791,7 +2791,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                                     $outVolumeFreeSpace = (sConvert-Size -DiskVolumeSpace (($clusDiskPartitionData | where{$_.__RELPATH -eq $clusDiskPartitionPath}).FreeSpace) -DiskVolumeSpaceUnit mb)
                                     $outVolumeUsedSpace = (sConvert-Size -DiskVolumeSpace (($clusDiskPartitionData | where{$_.__RELPATH -eq $clusDiskPartitionPath}).TotalSize - ($clusDiskPartitionData | where{$_.__RELPATH -eq $clusDiskPartitionPath}).FreeSpace) -DiskVolumeSpaceUnit mb)
                                     $volumeFreePercent = [math]::Round((((($clusDiskPartitionData | where{$_.__RELPATH -eq $clusDiskPartitionPath}).FreeSpace) / (($clusDiskPartitionData | where{$_.__RELPATH -eq $clusDiskPartitionPath}).TotalSize))) * 100)
-                                    $outVolumeFreePercent = " ~%" + $volumeFreePercent + " free "
+                                    $outVolumeFreePercent = " ~%" + $volumeFreePercent + " free "
 
                                     # For Cluster Overview
                                     if(($outVolumeUsage -eq "Volume") -and ($clusterDisk.StatusInformation -ne 1) -and ($driveLetterExist -eq $true))
@@ -3096,7 +3096,7 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
                     $outLogicalDiskFreeSpace = sConvert-Size -DiskVolumeSpace $LogicalDisk.FreeSpace -DiskVolumeSpaceUnit byte
                     $outLogicalDiskSize = sConvert-Size -DiskVolumeSpace $LogicalDisk.Size -DiskVolumeSpaceUnit byte
                     $LogicalDiskFreePercent = [math]::Round((($LogicalDisk.FreeSpace) / ($LogicalDisk.Size)) * 100)
-                    $outLogicalDiskFreePercent = " ~%" + $LogicalDiskFreePercent + " free "
+                    $outLogicalDiskFreePercent = " ~%" + $LogicalDiskFreePercent + " free "
 
                     # Physical disk information
                     $outPhysicalDiskName = $physicalDiskName.Replace("PHYSICALDRIVE","Disk")
@@ -3223,14 +3223,14 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
         {
             $outVolumeTable +="
                 <tr><!--Data Line-->
-                    <td colspan=""11""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">  All Clustered Disks/Volumes are healthy  </span></p></td>
+                    <td colspan=""11""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">  All Clustered Disks/Volumes are healthy  </span></p></td>
                 </tr>"
         }
         else
         {
             $outVolumeTable +="
                 <tr><!--Data Line-->
-                    <td colspan=""11""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">  All Local Disks/Volumes are healthy  </span></p></td>
+                    <td colspan=""11""><p style=""text-align:center""><span style=""padding-top:1px;padding-bottom:1px;background-color:#ACFA58;color:#298A08"">  All Local Disks/Volumes are healthy  </span></p></td>
                 </tr>"
         }
     }
@@ -3430,17 +3430,22 @@ $outVmNetAdapterClusterMonitored"">Advanced</abbr></span></p>"
 ### Changes (Server 2016 Compatibility)
 
 Search
-`if (($OsVersion -like "6.2*") -or ($OsVersion -like "6.3*"))`
+
+`if (($OsVersion -like "6.2*") -or ($OsVersion -like "6.3*"))`
 
 and replace with
-`if (($OsVersion -like "6.2*") -or ($OsVersion -like "6.3*") -or ($OsVersion -like "10.0*"))`
+
+`if (($OsVersion -like "6.2*") -or ($OsVersion -like "6.3*") -or ($OsVersion -like "10.0*"))`
 
 ### Changes (VM Checkpoints)
 
 Search
-`Until (($parentPath -eq $null)`
+
+`Until (($parentPath -eq $null)`
+
 and replace with
-`Until (($parentPath -eq $null) -or ($parentPath -eq ""))`
+
+`Until (($parentPath -eq $null) -or ($parentPath -eq ""))`
 
 ### Fix incompatibility of Module Hyper-V (Import-Module Hyper-V 1.1)
 

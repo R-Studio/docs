@@ -12,7 +12,7 @@ Cluster resource 'Virtual Machine Configuration <VMName> of type 'Virtual Machin
 
 ## Solution
 
-  - Remove all the VM-files on the destination node in the directory "Planned Virtual Machines" ("C:\\ProgramData\\Microsoft\\Windows\\Hyper-V\\Planned Virtual Machines\\")
+- Remove all the VM-files on the destination node in the directory "Planned Virtual Machines" ("C:\\ProgramData\\Microsoft\\Windows\\Hyper-V\\Planned Virtual Machines\\")
 
 
 ```powershell

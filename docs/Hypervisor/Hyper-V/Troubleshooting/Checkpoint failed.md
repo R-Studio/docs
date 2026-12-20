@@ -1,5 +1,6 @@
 # Checkpoint failed
 ![01-Checkpoint_failed.png](attachments/checkpoint-failed-error.png "01-Checkpoint_failed.png")
+
 ![02-Checkpoint_failed-VSS.png](attachments/checkpoint-failed-vss-event.png "02-Checkpoint_failed-VSS.png")
 
 ## Errors
@@ -11,12 +12,15 @@ An error occurred while attempting to checkpoint the selected virtual machine(s)
 ### In Hyper-V Eventlog
 
 EventID 18012, Microsoft-Windows-Hyper-V-VMMS/Admin:
+
 Checkpoint operation for 'FPPW0058' failed. (Virtual machine ID XXX)
 
 ### In VM Eventlog (InGuest)
 
 EventID 8229, Application:
+
 A VSS writer has rejected an event with error 0x800423f4, The writer experienced a non-transient error. If the backup process is retried, the error is likely to reoccur...
+
 Operation: PrepareForSnapshot Event
 
 ## Cause

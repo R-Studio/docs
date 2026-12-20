@@ -8,6 +8,7 @@
 
 ### Create a GitHub Repository
 Create a GitHub Repository and add following directories and files:
+
 - .github
 	- workflows
 		- ci.yml
@@ -18,6 +19,7 @@ Create a GitHub Repository and add following directories and files:
 
 #### Configure Permissions for GitHub Actions
 In your GitHub Repository go to **Settings -> Actions -> General** and configure following under **Workflow permissions**:
+
 ![](attachments/material-for-mkdocs-github-pages-settings.png)
 
 
@@ -55,7 +57,7 @@ The directory `docs` is to store all your Markdown files and `index.md` is your 
 All the Material for MkDocs configurations are in `mkdocs.yml`. Here is an example with some useful `features`, `plugins` and `markdown_extensions`:
 ```yaml
 # Project information
-site_name: My Docs
+site_name: My Docs
 site_author: Robin Hermann
 site_description: >-
   This is only for testing Material for MkDocs.
@@ -63,8 +65,8 @@ site_description: >-
 
 # Configuration
 theme:
-  name: material
-  features:
+  name: material
+  features:
     - navigation.indexes
     - navigation.top
     - navigation.tracking
@@ -95,6 +97,7 @@ markdown_extensions:
 
 ### Custom Domain
 Add CNAME file under `/docs` with your custom domain name. ([Doku](https://docs.github.com/de/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site))
+
 - [ ] #todo Dokumentation finalisieren
 
 
@@ -109,19 +112,19 @@ You can also override CSS styles with your own custom CSS. For this you have to 
 ```yaml
 # Custom CSS
 custom_css:  
-  - stylesheets/custom.css
+  - stylesheets/custom.css
 ```
 
 In my example I want a wider "content area" and remove the Git-Repo info box `custom.css`:
 ```css
 /* make content area wider */  
 .md-grid {  
-    max-width: 1800px;  
-  }  
+    max-width: 1800px;  
+  }  
   
 /* remove Git repo infobox in the top right corner */  
 .md-header__source {  
-  display: none;  
+  display: none;  
 }
 ```
 

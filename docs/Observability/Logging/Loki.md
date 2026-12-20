@@ -11,6 +11,7 @@
 
 ### Advanced Queries
 **Shorten IPv6 Addresses**
+
 *This is maybe not the best solution, but I didn't find a better way to do this.*
 ```
 ## Input (label "sourceIP")
@@ -31,13 +32,19 @@ fe80::2283:f8ff:fe8d:54db
 #### JSON
 ##### The Logs don't look pretty
 *If your logs starts and ends with a curly bracket `{}` and double quotes are escaped `"` then your log format are in a JSON format.*
+
 **Before parsing**
+
 Query: `{namespace="<NAMESPACE>"}`
+
 ![](attachments/loki-longhorn-json-logs-before.png)
 
 **After parsing**
+
 Query: `{namespace="<NAMESPACE>"} | json | line_format "{{.log}}"`
+
 Explanation: *The `| json` interprets the JSON and extract new labels & fields. Then the `| line_format "{{.log}}"` displays the values of the extracted label `log` instead of the old `log` field.*
+
 ![](attachments/loki-longhorn-json-logs-after.png)
 
 
@@ -102,6 +109,7 @@ The field "log" is again JSON formatted: `{namespace="<NAMESPACE>"} | json | lin
 ## Configurations (Deep Dive)
 ### replication_factor
 *Loki stores multiple copies of logs in the ingester component, based on a configurable replication factor. This can be configured in `common.replication_factor`.*
+
 - For a **HA** setup you have to configure a **minimum of 3 with 3 nodes**.
 - **Max Failure** can be calculated by `replication_factor / 2 + 1` -> this means with a replication_factor of 3 two nodes can being down while still accepting all read/write traffic (3/2+1 = 2.5)
 - This multiplies the incoming data to the ingesters which impacts how much data a single ingester can process.
@@ -179,10 +187,11 @@ namespace_high:
 
 ### Export Logs
 Grafana and the Loki data source has some line count limits that is not useful for exporting a lot of logs. To bypass this limitations you can export the logs directly with LogCLI.
+
 - Download LogCLI: https://github.com/grafana/loki/releases
 - Forward Loki Port (only required if Loki is not reachable outside the K8s cluster): `kubectl port-forward svc/loki-read -n loki 3100:3100`
 - Start a terminal (git bash) and run: 
-  `./logcli.exe query '{namespace="test"}' -o default --limit=1000000 --from="2023-06-08T08:00:00Z" --to="2023-06-08T12:00:00Z" -q -z Local > exported_logs.txt`
+    `./logcli.exe query '{namespace="test"}' -o default --limit=1000000 --from="2023-06-08T08:00:00Z" --to="2023-06-08T12:00:00Z" -q -z Local > exported_logs.txt`
 -> *If you want the raw logs you can change `-o default` to `-o raw`*
 
 > **Important:** `--from` & `--to` is the timestamp in UTC and not your local timezone. 
@@ -199,6 +208,7 @@ curl -v -H "Content-Type: application/json" -XPOST -s "https://<YOUR_LOKI>/loki/
 
 ### Test Loki by generating logs with a flog deployment
 [Flog](https://github.com/mingrammer/flog) is a fake log generator for common log formats such as apache-common, apache error and RFC3164 syslog.
+
 **Example:**
 ```yaml
 apiVersion: apps/v1
@@ -241,12 +251,15 @@ spec:
 
 ### Loki Gateway - Nginx: Host not found in resolver
 **Error / Issue**
+
 `nginx: [emerg] host not found in resolver "kube-dns.kube-system.svc.cluster.local" in /etc/nginx/nginx.conf:25`
 
 **Cause**
+
 *The Nginx containers cannot contact DNS-Server "kube-dns.kube-system.svc.cluster.local". In my case the issue was that RKE2 renames the service `kube-dns` to `rke2-coredns-rke2-coredns`.*
 
 **Solution**
+
 Because I use [Loki-Simple-Scalable Helm Chart](https://artifacthub.io/packages/helm/grafana/loki-simple-scalable), I have to add following Helm values:
 ```yaml
 global:
@@ -257,9 +270,11 @@ global:
 
 ### All my Logs are in JSON instead of Logfmt
 **Error / Issue**
+
 Cannot use parser `logfmt` directly after my steam selector, resp. all my Logs looking bad because they are JSON formatted.
 
 **Cause**
+
 *Because I use RKE1 and RKE1 uses Docker as container runtime, the [default Helm values of Promtail](https://github.com/grafana/helm-charts/blob/main/charts/promtail/values.yaml) has the wrong `pipeline_stages` of `- cri: {}`. This means if you run Kubernetes with containerd as the container runtime, for example RKE2, then this issue should not occurs.*  
 *Here the same Loki/Promtail configuration first on RKE1 and then on RKE2, with this example query `{job="grafana/grafana-operator"}`:* 
 
@@ -270,10 +285,13 @@ RKE2:
 ![](attachments/loki-rke2-logfmt.png)
 
 **Workaround**
+
 First parse the JSON, then format the log line and optionally parse the log again with logfmt: `{job="grafana/grafana-operator"} | json | line_format "{{.log}}" | logfmt` **-> This is only a workaround and recommended because of slow performance with multiple parsing!**
 
 **Solution**
+
 If you are using a Kubernetes distribution that uses Docker as container runtime, then change the `pipeline_stages` of Promtail to `- docker: {}`.
+
 In my case I use [Grafana Promtail Helm Chart](https://github.com/grafana/helm-charts/tree/main/charts/promtail) that means to fix this issue you have to add following Helm value:
 ```yaml
 config:

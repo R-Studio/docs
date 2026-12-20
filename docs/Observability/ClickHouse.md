@@ -185,9 +185,11 @@ Query memory limit exceeded: would use 1.05 GiB (attempt to allocate chunk of 91
 ```
 
 **Cause** 
+
 The error is a bit confusing because it doesn’t actually come from the ClickHouse server but from Cerberus.
 
 **Solution**
+
 Increase the environment variable `CERBERUS_CH_QUERY_MAX_MEMORY` of [Cerberus](Cerberus.md). If you deploy it via Helm chart you can set it by set the following Helm values:
 ```yaml
 query:

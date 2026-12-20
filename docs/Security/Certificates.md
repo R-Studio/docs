@@ -23,6 +23,7 @@
 
 Show all certificate's of an endpoint (see `Certificate chain`): `openssl s_client -showcerts -connect <URL>:<PORT>`  
 Get certification thumbprint: `openssl s_client -connect <URL>:<PORT> < /dev/null 2>/dev/null | openssl x509 -fingerprint -noout -in /dev/stdin`
+
 Get certification chain: `openssl s_client -showcerts -connect <URL>:<PORT> </dev/null 2>/dev/null | openssl x509 -outform PEM > cert_chain.pem`
 
 Check endpoint with CA-File: `openssl s_client -connect <HOSTNAME>:<PORT> -CAfile`

@@ -38,8 +38,9 @@
 ```
 
 **Output**
+
 The Playbook above appends block in file `/etc/multipath.conf` like this:
-```json
+```text
 ...
 # BEGIN ANSIBLE MANAGED BLOCK  
 blacklist {  

@@ -4,10 +4,14 @@
 
 **List pools:** `ceph df` or `rados df`  
 **List Ceph crashes:** `ceph crash ls`
+
 **Get Ceph crash info:** `ceph crash info <ID>`
+
 **Archive Ceph crashes:** `ceph crash archive <ID>` or `ceph crash archive-all`
+
 **List RBD images:** `rbd ls <POOL_NAME>`  
 **Get Ceph Image Name, Pool from PV:** `kubectl get pv <PV_NAME> -o custom-columns=PVC:.metadata.name,Ceph-ImageName:.spec.csi.volumeAttributes.imageName,Ceph-Pool:.spec.csi.volumeAttributes.pool,Ceph-ClusterId:.spec.csi.volumeAttributes.clusterID`
+
 **Delete Object Bucket:** `radosgw-admin bucket rm --bucket="<BUCKET_NAME>" --purge-objects`
 
 ---
@@ -23,18 +27,20 @@ rbd: map failed: (1) Operation not permitted
 ```
 
 **Workaround**
+
 - Start container shell of a `csi-rbdplugin-*` pod.
 - Start container shell of the `rook-ceph-tools` pod.
 - Copy the file content `/etc/ceph/keyring` from pod `rook-ceph-tools` to `/etc/ceph/keyring` in pod `csi-rbdplugin-*`.
 - Map RBD: `rbd map <CEPH_BLACKPOOL_NAME>/<CSI_IMAGE_NAME> -m rook-ceph-mon-a.rook-ceph.svc.cluster.local`.
 - Run your commands to repair a volume, for example: 
-  - Check and repair filesystem: `fsck -cvf /dev/rbd2`
-  - Unmap RBD: `rbd unmap /dev/rbd2`
+    - Check and repair filesystem: `fsck -cvf /dev/rbd2`
+    - Unmap RBD: `rbd unmap /dev/rbd2`
 
 
 ### Full OSDs cause that PV can not be deleted
 
 **Workaround to reduce storage utilization**
+
 - Check the OSD full_ratio (default should be 0.95): `ceph osd dump | grep full_ratio`
 - Temporarily increase it to 0.97: `ceph osd set-full-ratio 0.97`
 - Watch the cluster state: `ceph -w`

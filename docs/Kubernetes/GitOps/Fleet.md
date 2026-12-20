@@ -5,11 +5,13 @@
 ![](attachments/fleet-modified.png)
 
 **Issue:** This happens when Fleet catches the final object being different from what you originally requested.
+
 In the above screenshot we can see that two objects got modified at runtime - `MutatingWebhookConfiguration` and `ValidatingWebhookConfiguration`. If we download the YAML file of the affected bundle and navigate to the `summary:` section, we'll see that the `/webhooks` object has been patched during runtime. 
 > Note: A more proper way might be to fine-tune the excluded objects, i.e. `/webhooks/0/<object name>`.
 
 
 **Solution**
+
 * Implement *[diffs](https://fleet.rancher.io/bundle-diffs/)* to let Fleet know this changes can be ignored, like the following example:
 ```yaml
 defaultNamespace: cattle-monitoring-system

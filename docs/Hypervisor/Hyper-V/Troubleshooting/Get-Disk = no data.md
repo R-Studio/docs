@@ -3,12 +3,13 @@
 
 No response from the following PowerShell Commands:
 
-  - Get-Disk
-  - Get-Volume
+- Get-Disk
+- Get-Volume
 
 ## Solution
 
 Restart the Service *smphost*:
-`Get-Service smphost | Restart-Service`
+
+`Get-Service smphost | Restart-Service`
 
 

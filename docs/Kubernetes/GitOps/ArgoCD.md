@@ -17,6 +17,7 @@ docker run --rm httpd:alpine htpasswd -nbBC 10 "" <PASSWORD_YOU_WANT_TO_SET> | F
 ### Resources always OutOfSync
 #### Cause
 It is possible for an application to be `OutOfSync` even immediately after a successful Sync operation. Some reasons for this might be:
+
 - There is a bug in the manifest, where it contains extra/unknown fields from the actual K8s spec. These extra fields would get dropped when querying Kubernetes for the live state, resulting in an `OutOfSync` status indicating a missing field was detected.
 - The sync was performed (with pruning disabled), and there are resources which need to be deleted.
 - A controller, `MutatingWebhookConfiguration` or `ValidatingWebhookConfiguration` is altering the object after it was submitted to Kubernetes in a manner which contradicts Git.

@@ -4,16 +4,23 @@
 
 ### CLI
 Configure target/alias: `mc alias set minio/ http://<MINIO_INSTANCE>:<PORT> <USERNAME> <PASSWORD>`
+
 Get bucket usage: `mc du <ALIAS>/<BUCKET>`
+
 Get top disk: `mc support top disk <ALIAS>`
+
 Remove objects recursive: `mc rm -r --force <ALIAS>/<BUCKET>/<PATH>/`
+
 Remove objects & bucket: `mc rb --force <ALIAS>/<BUCKET>`
+
 Get objects older than 30d: `mc find <ALIAS>/<BUCKET> --older-than 30d`
+
 -> [Documentation](https://docs.min.io/docs/minio-client-complete-guide.html)
 
 
 ### CLI Pod
 You can also run the MinIO CLI inside a pod running on Kubernetes.
+
 - Deploy a pod like this:
 ```yaml
 apiVersion: v1
@@ -49,11 +56,14 @@ mc rb --force minio/<BUCKETNAME>
 *In my case this error occurs in the Velero (Backup) logs, but Velero is not responsible for this error.*
 
 **Error**
+
 **fail to validate backup store, rpc error: code = Unknown desc = InvalidAccessKeyId: The Access Key Id you provided does not exist in our records.**
 
 **Cause**
+
 _The error occurs very likely because Velero cannot login to the configured backup storage location. In my case this is MinIO. Velero tries this with a wrong or unconfigured MinIO User._
 
 **Solution**
+
 - Create the MinIO user that is configured in Velero or reconfigure Velero to use another user that is already configured in MinIO.
 

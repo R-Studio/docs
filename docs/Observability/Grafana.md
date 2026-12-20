@@ -26,6 +26,7 @@ If you want to add all of the current dashboard’s variables to the URL, then u
 *The [Grafana Operator](https://github.com/grafana-operator/grafana-operator) can provision and manage Grafana Instances, Dashboards, Datasources and notification channels. Based on the [Operator-SDK](https://sdk.operatorframework.io/).*
 
 The following Grafana resources are supported (CRDs):
+
 - Grafana
 - GrafanaDashboard
 - GrafanaDatasource
@@ -39,22 +40,23 @@ The following Grafana resources are supported (CRDs):
 ### GrafanaDashboard (import a Dashboard)
 
 **Checklist**
+
 - Export Dashboard (Export for sharing externally = enabled)
 - Make sure name and labels are not hard coded to environments
 - If you don't have a Grafana template variable for the data source, add data source overwrite in the `spec` section to your GrafanaDashboard resource:
-```yaml
-...  
-  datasources:
-    - inputName: "DS_PROMETHEUS"
-      datasourceName: "Prometheus"
-```
+    ```yaml
+    ...  
+      datasources:
+        - inputName: "DS_PROMETHEUS"
+          datasourceName: "Prometheus"
+    ```
 - If your dashboard has a template variable for the data source, overwrite your variable in the same way as a data source (*If you do not do this, then the Grafana Operator will unfortunately hard code the data source in all panels and your Grafana template variable is for nothing.*):
-  ```yaml
-...  
-  datasources:
-    - inputName: "DS_PROMETHEUS"
-      datasourceName: "${your_variable}"
-```
+    ```yaml
+    ...  
+      datasources:
+        - inputName: "DS_PROMETHEUS"
+          datasourceName: "${your_variable}"
+    ```
 
 
 
@@ -125,12 +127,13 @@ To install your own Helm Chart, you have to add the following values: `--set bin
 
 #### OAuth with KeyCloak
 **Configure KeyCloak**
+
 - Add a new `client` in your realm:
-  Client ID: grafana
-  Name: grafana
-  Root URL: https://<GRAFANA_URL>
-  Valid redirect URIs: https://<GRAFANA_URL>/login/generic_oauth
-  Client authentication: *checked*
+    Client ID: grafana
+    Name: grafana
+    Root URL: https://<GRAFANA_URL>
+    Valid redirect URIs: https://<GRAFANA_URL>/login/generic_oauth
+    Client authentication: *checked*
 - Copy the `client secret`
 
 **Own Helm Chart that deploys `Serets`:**
@@ -138,19 +141,19 @@ To install your own Helm Chart, you have to add the following values: `--set bin
 apiVersion: v1
 kind: Secret
 metadata:
-  name: grafana-secrets
+  name: grafana-secrets
 stringData:
-  #GF_AUTH_GENERIC_OAUTH_ALLOW_ASSIGN_GRAFANA_ADMIN: "true"
-  GF_AUTH_GENERIC_OAUTH_ALLOW_SIGN_UP: "true"
-  GF_AUTH_GENERIC_OAUTH_ENABLED: "true"
-  GF_AUTH_GENERIC_OAUTH_NAME: KeyCloak
-  GF_AUTH_GENERIC_OAUTH_SCOPES: openid profile email
-  GF_AUTH_GENERIC_OAUTH_TOKEN_URL: https://<KEYCLOAK_URL>/realms/<REALM>/protocol/openid-connect/token
-  GF_AUTH_GENERIC_OAUTH_AUTH_URL: https://<KEYCLOAK_URL>/realms/<REALM>/protocol/openid-connect/auth
-  GF_AUTH_GENERIC_OAUTH_API_URL: https://<KEYCLOAK_URL>/realms/<REALM>/protocol/openid-connect/userinfo
-  GF_AUTH_GENERIC_OAUTH_CLIENT_ID: grafana
-  GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET: {{ .Values.grafana.oauth.clientsecret }}
-  #GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH: contains(groups[*], '<KEYCLOAK_GROUP>') && 'GrafanaAdmin' || Viewer
+  #GF_AUTH_GENERIC_OAUTH_ALLOW_ASSIGN_GRAFANA_ADMIN: "true"
+  GF_AUTH_GENERIC_OAUTH_ALLOW_SIGN_UP: "true"
+  GF_AUTH_GENERIC_OAUTH_ENABLED: "true"
+  GF_AUTH_GENERIC_OAUTH_NAME: KeyCloak
+  GF_AUTH_GENERIC_OAUTH_SCOPES: openid profile email
+  GF_AUTH_GENERIC_OAUTH_TOKEN_URL: https://<KEYCLOAK_URL>/realms/<REALM>/protocol/openid-connect/token
+  GF_AUTH_GENERIC_OAUTH_AUTH_URL: https://<KEYCLOAK_URL>/realms/<REALM>/protocol/openid-connect/auth
+  GF_AUTH_GENERIC_OAUTH_API_URL: https://<KEYCLOAK_URL>/realms/<REALM>/protocol/openid-connect/userinfo
+  GF_AUTH_GENERIC_OAUTH_CLIENT_ID: grafana
+  GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET: {{ .Values.grafana.oauth.clientsecret }}
+  #GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH: contains(groups[*], '<KEYCLOAK_GROUP>') && 'GrafanaAdmin' || Viewer
 ```
 To install your own Helm Chart, you have to add the following values: `--set grafana.oauth.clientsecret=<KEYCLOAK_CLIENT_SECRET>`  
 *Because I don't want the client secret in my Git repo, I added these values with `--set` (coming from GitLab variables).*
@@ -160,7 +163,9 @@ To install your own Helm Chart, you have to add the following values: `--set gra
 ## Troubleshooting
 ### Cannot delete provisioned GrafanaDataSource
 **Cause:** Unknown
+
 **Workaround:**
+
 - To delete the datasource from the Grafana database, add the following content to the configmap "grafana-datasources":
 ```yaml
 data:

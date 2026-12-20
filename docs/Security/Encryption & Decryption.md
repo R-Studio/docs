@@ -9,7 +9,9 @@
 **Create Key-Pair (identity file):** `age-keygen -o keys.txt`
   -> you have to add the file in `C:\Users\<USER>\AppData\Roaming\sops\age`
 **Encrypt file**: `age -r <AGE_PUBLIC_KEY> -o encrypted_file.txt.age file.txt`
+
 **Decrypt file (shell output):** `age -d -i <AGE_PRIVATE_KEY_FILE> encrypted_file.txt.age`
+
 **Decrypt file**: `age -d -i <AGE_PRIVATE_KEY_FILE> -o file.txt encrypted_file.txt.age`
 
 > AGE_PRIVATE_KEY_FILE is the age identity file which contains one or more secret keys ("AGE-SECRET-KEY-1...").
@@ -23,6 +25,7 @@
 
 #### Commands
 **Encrypt  YAML file:** `sops --encrypt --age <AGE_PUBLIC_KEY> values.yaml > values_enc.yaml`
+
 **Decrypt YAML file:** `sops --decrypt values_enc.yaml`
   -> This only works if the age key-pair (identity file) is saved in `C:\Users\<USER>\AppData\Roaming\sops\age`
 
@@ -39,6 +42,7 @@ nested:
 ```
 
 and want to encrypt only values below `nested.encrypt`, run:
+
 `sops --encrypt --age <AGE_PUBLIC_KEY> --encrypted-suffix='encrypt' values.yaml > values_enc.yaml`
 
 You will get the following encrypted file:

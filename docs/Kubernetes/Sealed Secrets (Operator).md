@@ -2,6 +2,7 @@
 *[Sealed Secrets](https://github.com/bitnami-labs/sealed-secrets) provides declarative Kubernetes Secret Management in a secure way. Since the Sealed Secrets are encrypted, they can be safely stored in a code repository. There is a [Helm chart](https://artifacthub.io/packages/helm/bitnami-labs/sealed-secrets) for the Operator.*
 
 Sealed Secrets is composed of two parts:
+
 - A cluster-side controller / operator
 - A client-side utility: `kubeseal`
 

@@ -39,11 +39,13 @@ stringData:
 #### ConfigMap as a File (Volume Mount)
 You can use a ConfigMap as a file, respectively as a VolumeMount in your pod.  
 Example: 
+
 The binary of an container application is in /app and will be run when the containers starts (ENTRYPOINT -> Image).
 
 > **IMPORTANT:** Don't mount the volume in /app because you get an error and the application not works. Instead mount the volume to an unused directory name (in this example /app/config (red)).
 
 ![](attachments/kubernetes-deployment-configmap-as-volume.png)
+
 -> [Official Documentation](https://kubernetes.io/docs/concepts/configuration/configmap/#using-configmaps-as-files-from-a-pod)
 
 
@@ -55,6 +57,7 @@ The binary of an container application is in /app and will be run when the conta
 
 ### Probes
 [Probes](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#probe-v1-core) have a number of fields that you can use to more precisely control the behaviour the probes:
+
 - `initialDelaySeconds`: Number of seconds after the container has started before liveness or readiness probes are initiated. **Defaults to 0 seconds**. Minimum value is 0.
 - `periodSeconds`: How often (in seconds) to perform the probe. **Default to 10 seconds.** Minimum value is 1.
 - `timeoutSeconds`: Number of seconds after which the probe times out. **Defaults to 1 second.** Minimum value is 1.
@@ -136,11 +139,13 @@ startupProbe:
 
 ## Resource Management
 By default, containers run with unbounded [compute resources](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) on a Kubernetes cluster. With resource quotas, cluster administrators can restrict resource consumption and creation on a [namespace](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces) basis. Within a namespace, a Pod or Container can consume as much CPU and memory as defined by the namespace's resource quota or by its limits. 
+
 -> [Basic Resource Management](https://www.puzzle.ch/de/blog/articles/2021/11/04/basic-kubernetes-resource-management)
 
 
 ### Requests & Limits (Containers)
 *When you specify a [Pod](https://kubernetes.io/docs/concepts/workloads/pods/), you can optionally specify how much of each resource a [container](https://kubernetes.io/docs/concepts/containers/) needs. 
+
 - ***Requests:** When you specify the resource **request** for containers in a Pod, the [kube-scheduler](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-scheduler/) uses this information to decide **which node to place the Pod on and reserves** at least the **request** amount of that system resource specifically for that container to use.* 
 - ***Limits:** When you specify a resource **limit** for a container, the kubelet **enforces those limits so that the running container is not allowed to use more** of that resource than the limit you set.*
 
@@ -171,6 +176,7 @@ By default, containers run with unbounded [compute resources](https://kubernetes
 
 ### Limit Ranges
 *A LimitRange is a policy to constrain resource allocations (to Pods or Containers) in a namespace and can provides constraints that can:*
+
 - Enforce minimum and maximum compute resources usage per Pod or Container in a namespace.
 - Enforce minimum and maximum storage request per PersistentVolumeClaim in a namespace.
 - Enforce a ratio between request and limit for a resource in a namespace.
@@ -197,9 +203,11 @@ spec:
 
 ### Known-Errors
 **Error:** *Create Pod ... failed error: pods "..." is forbidden: failed quota: <YOUR_QUOTA>: must specify limits.cpu,limits.memory*
+
 **Solution:** Add limits to your container deployment.
 
 **Error:** *Create Pod ... failed error: pods "..." is forbidden: exceeded quota: <YOUR_QUOTA>, requested: limits.cpu=1600m, used: limits.cpu=1, limited: limits.cpu=2500m*
+
 **Solution:** In this example my quota is exceeded (`limited - (requested + used) = -100m`). -> Increase your quota by at least 100m.
 
 
@@ -212,18 +220,21 @@ spec:
 
 #### Performance
 Currently there is a big discussion about Longhorns performance, more details in the [GitHub Issue](https://github.com/longhorn/longhorn/issues/1541).
+
 *-> Maybe this will be better in the future*
 
 
 
 ## Kubernetes Health API's
 The Kubernetes API server provides 3 API endpoints (`livez` and `readyz`) to indicate the current status of the API server. For all endpoints, you can use the `verbose` parameter to print out the checks and their status. This can be useful for a human operator to debug the current status of the API server, it is not intended to be consumed by a machine (more [infos](https://kubernetes.io/docs/reference/using-api/health-checks/)). 
+
 You can check the health by running: `curl -k https://localhost:6443/livez?verbose` or from a remote host with authentication: `kubectl get --raw='/readyz?verbose'`
 
 
 
 ### Migrate Data of a Persistent Volume
 The following describes how to migrate data from one PV to another PV:
+
 - Downscale all deployments that are using the old PV
 - Create a new PVC
 - Deploy a Pod (that has `cp` installed) for copying the files (example below)
@@ -266,6 +277,7 @@ spec:
 
 ## Assign Pods to Nodes
 You can use any of the following methods to choose where Kubernetes schedules specific Pods:
+
 - [nodeSelector](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector) field matching against [node labels](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#built-in-node-labels)
 - [Affinity and anti-affinity](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity)
 - [nodeName](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename) field
@@ -273,9 +285,11 @@ You can use any of the following methods to choose where Kubernetes schedules sp
 
 ### Node Labels & nodeSelector
 Adding labels to nodes allows you to target Pods for scheduling on specific nodes or groups of nodes. You can use `nodeSelector` for this functionality to ensure that specific Pods only run on nodes with certain isolation, security, or regulatory properties.
+
 The *NodeRestriction* admission plugin prevents the kubelet from setting or modifying labels with a `node-restriction.kubernetes.io/` prefix. That means if you use node labels because of security reasons, then always use the prefix mentioned!
 
 **Example (adding a label *restriction=internal*)**
+
 1. Set a label on the nodes you want to isolate the pods to it: `kubectl label nodes <NODE_NAME> <YOUR_COMPANY_NAME>.node-restriction.kubernetes.io/restriction=internal
 2. Use `nodeSelector` to assign the pods to the new labelled nodes:
 ```yaml
@@ -301,17 +315,20 @@ To remove the label from the example above use: `kubectl label nodes <NODE_NAME>
 
 ### Affinity & Anti-Affinity
 Some of the benefits of affinity and anti-affinity include:
+
 - The affinity/anti-affinity language is more expressive. `nodeSelector` only selects nodes with all the specified labels. Affinity/anti-affinity gives you more control over the selection logic.
 - You can indicate that a rule is _soft_ or _preferred_, so that the scheduler still schedules the Pod even if it can't find a matching node.
 - You can constrain a Pod using labels on other Pods running on the node (or other topological domain), instead of just node labels, which allows you to define rules for which Pods can be co-located on a node.
 
 The affinity feature consists of two types of affinity:
+
 - **Node affinity** functions like the `nodeSelector` field but is more expressive and allows you to specify soft rules.
 - Inter-pod affinity/**anti-affinity** allows you to constrain Pods against labels on other Pods.
 
 
 #### Node Affinity
 There are two types of node affinity:
+
 - `requiredDuringSchedulingIgnoredDuringExecution`: The scheduler can't schedule the Pod unless the rule is met. This functions like `nodeSelector`, but with a more expressive syntax.
 - `preferredDuringSchedulingIgnoredDuringExecution`: The scheduler tries to find a node that meets the rule. If a matching node is not available, the scheduler still schedules the Pod.
 
@@ -347,6 +364,7 @@ spec:
 ```
 
 In this example, the following rules apply:
+
 - The node _must_ have a label with the key `kubernetes.io/os` and the value is `linux`.
 - The node _preferably_ has a label with the key `another-node-label-key` and the value `another-node-label-value`.
 
@@ -361,6 +379,7 @@ Inter-pod affinity and anti-affinity allow you to constrain which nodes your Pod
 To use inter-pod affinity, use the `affinity.podAffinity` field in the Pod spec. For inter-pod anti-affinity, use the `affinity.podAntiAffinity` field in the Pod spec.
 
 **Example with podAntiAffinity**
+
 *In the following example Deployment for the redis cache, the replicas get the label `app=store`. The `podAntiAffinity` rule tells the scheduler to avoid placing multiple replicas with the `app=store` label on a single node. This creates each cache in a separate node.*
 ```yaml
 apiVersion: apps/v1
@@ -396,7 +415,9 @@ spec:
 
 ### Taints & Tolerations
 *[Taints](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) and [tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) are a mechanism that allows you to ensure that pods are not placed on inappropriate nodes. **[Taints](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) are added to nodes, while [tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) are defined in the pod specification.** When you taint a node, it will repel all the pods except those that have a toleration for that taint. A node can have one or many taints associated with it.
+
 For example, most Kubernetes distributions will automatically taint the master nodes so that one of the pods that manages the control plane is scheduled onto them and not any other data plane pods deployed by users. This ensures that the master nodes are dedicated to run control plane pods.* 
+
 -> **[Useful Guide](https://www.densify.com/kubernetes-autoscaling/kubernetes-taints)**
 
 #### Taint Effects
@@ -408,6 +429,7 @@ For example, most Kubernetes distributions will automatically taint the master n
 
 #### Taint Operations
 The default value for `operator` is `Equal`. A toleration "matches" a taint if the keys are the same and the effects are the same, and:
+
 - the `operator` is `Exists` (in which case no `value` should be specified), or
 - the `operator` is `Equal` and the `values` are equal.
 > **NOTE:** There are two special cases:
@@ -481,16 +503,21 @@ metadata:
 
 ## Network & Security
 Kubernetes internal communication): 
+
 `<KUBERNETES_SERVICE_NAME>:<APPLICATION_PORT>`
 
 Kubernetes internal communication (pods in different namespaces): 
+
 `<KUBERNETES_SERVICE_NAME>.<KUBERNETES_NAMESPACE>:<APPLICATION_PORT>`
 
 Kubernetes internal communication (fully qualified): 
+
 `<KUBERNETES_SERVICE_NAME>.<KUBERNETES_NAMESPACE>.svc.cluster.local:<APPLICATION_PORT>`
 
 Check listening ports on the nodes: `sudo ss -tulpn`
+
 *I don't know why but with netstat I can't see all ports that Kubernetes processes listening on. That's why I use `ss`. 
+
 The ss command-line utility can display stats for the likes of PACKET, TCP, UDP, DCCP, RAW, and Unix domain sockets.*
 
 
@@ -529,20 +556,26 @@ The ss command-line utility can display stats for the likes of PACKET, TCP, UDP,
 If you want to control traffic flow at the IP address or port level (OSI layer 3 or 4), then you might consider using Kubernetes [NetworkPolicies](https://kubernetes.io/docs/concepts/services-networking/network-policies/) for particular applications in your cluster.
 
 The entities that a Pod can communicate with are identified through a combination of the following 3 identifiers:
+
 - Other pods that are allowed (exception: a pod cannot block access to itself)
 - Namespaces that are allowed
 - IP blocks (exception: traffic to and from the node where a Pod is running is always allowed, regardless of the IP address of the Pod or the node)
 
 There are two types of pod isolation:
+
 - Ingress = Incoming traffic
 - Egress = Outgoing traffic
 
 
 #### Conditions
 They are two conditions (OR, AND) for `ingress.from` and `egress.to`.
+
 If you want to use the OR condition write `-` before the selector like the following example:
+
 ![](attachments/kubernetes-network-policies-or-condition.png)
+
 If you want to use the AND condition then remove the "minus" like this example:
+
 ![](attachments/kubernetes-network-policies-and-condition.png)
 
 
@@ -680,7 +713,9 @@ Recommended: https://rancherdesktop.io/
 
 ### Kaniko
 [Kaniko](https://github.com/GoogleContainerTools/kaniko) is a tool to build container images from a Dockerfile, inside a container or Kubernetes cluster.
+
 Kaniko solves two problems with using the [Docker-in-Docker build](https://docs.gitlab.com/ee/ci/docker/using_docker_build.html#use-docker-in-docker) method:
+
 - Docker-in-Docker requires [privileged mode](https://docs.docker.com/engine/reference/run/#runtime-privilege-and-linux-capabilities) to function, which is a significant security concern.
 - Docker-in-Docker generally incurs a performance penalty and can be quite slow.
 
@@ -728,9 +763,11 @@ error: unable to retrieve the complete list of server APIs: custom.metrics.k8s.i
 ```
 
 **Cause**
+
 *Unfortunately I am not sure.*
 
 **Solution**
+
 - Look which API service is not available (AVAILABLE = False): `kubectl get apiservice`
 - If you don't need this API any more, delete it (example "custom.metrics.."): `kubectl delete apiservice v1beta1.custom.metrics.k8s.io ` 
 
@@ -743,12 +780,15 @@ MountVolume.MountDevice failed for volume "pvc-73042ba2-cf3d-4ca0-9ee1-1d719d6dc
 ```
 
 **Cause**
+
 *Root Cause is not clear but it has to do with multipath.*
 
 **Workaround**
+
 *This workaround solves the issue only temporary.*
+
 - List the multipath devices:
-```bash
+```text
 multipath -l
 mpatha (360000000000000000e00000000010001) dm-4 IET,VIRTUAL-DISK
 size=5.0G features='0' hwhandler='0' wp=rw
@@ -761,11 +801,13 @@ multipath -f mpatha
 ```
 
 **Solution**
+
 The following solution prevents multipath daemon from adding additional block devices created by Longhorn.
+
 - First check devices created by Longhorn using `lsblk` 
 - Create the default configuration file `/etc/multipath.conf` if not existed
 - Add the following line to blacklist section `devnode "^sd[a-z0-9]+"`
-```json
+```text
 blacklist {
     devnode "^sd[a-z0-9]+"
 }
@@ -778,31 +820,41 @@ blacklist {
 
 ### DiskPressure - imagefs.available
 **Error / Issue**
+
 My Kubernetes nodes are repeatedly having DiskPressure and evict some pods.
 
 **Cause**
+
 *In my case this was because `imagefs.available` > 15% (default Kubernetes eviction thresholds). Because I use RKE and RKE uses Docker as  container engine, the imagefs is the docker mountpoint `/var/lib/docker`. This mountpoint had less than 15% available space left and that's why the node falling in DiskPressure.*
+
 -> *The reason of evictions can be found in the Prometheus metric `kubelet_evictions` for example `rate(kubelet_evictions[5m])` or `kube_node_status_condition{condition="DiskPressure",status!="false"}`*
 
 **Workaround**
+
 As a workaround you can change these default threshold of "`imagefs.available` > 15%" in the Kubelet configuration.
 
 **Solution**
+
 - Expand the mountpoint of imagefs (in my case `/var/lib/docker`).
 
 
 ### Error: Fatal glibc error: CPU does not support x86-64-v2
 **Error / Issue**
+
 Pod is CrashLoopBackOff with error message: `Fatal glibc error: CPU does not support x86-64-v2`
 
 **Cause**
+
 The problem is caused by the underlying CPU architecture. 
+
 In my case the Kubernetes nodes are VM's on Proxmox (hypervisor) with CPU type `kvm64` which causes the problem.
 
 **Workaround**
+
 Use a different container image for your pod.
 
 **Solution - Change CPU type**
+
 - If all of your Proxmox nodes has the same physical CPU's: change the CPU type for each Kubernetes VM to `host`.
 - If your Proxmox nodes has different physical CPU's: try to change the CPU type for each Kubernetes VM to `x86-64-v2-AES`.
 

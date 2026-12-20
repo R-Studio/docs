@@ -134,6 +134,7 @@ monitoring:
 ## Fluent-bit LivenessProbe
 
 [GitHub Bug](https://github.com/fluent/fluent-bit/issues/9927): From time to time, the fluent-bit application hangs and stops collecting logs. No activity is performed, there are no logs from fluent-bit itself, and metrics stop being generated. The Kubernetes pod does not crash or restart when this issue occurs, and it remains in the `Ready` state.
+
 The following LivenessProbe can be used to address this issue, ensuring that the pods are restarted when a hang occurs (this needs the `*-debug` image):
 
 ```yaml

@@ -3,18 +3,23 @@ _Helm helps you manage [Kubernetes](../index.md) applications — Helm Charts he
 
 
 Get Helm Default Values (example for project "prometheus-community/kube-prometheus-stack"):
+
 `helm show values prometheus-community/kube-prometheus-stack`
 
 Testing Helm Chart (only local)
+
 `helm template <RELEASE_NAME> .\<HELM-CHART_ROOT_LOCATION> -f <VALUES_FILE>.yaml`
 
 Upgrade & Installing Helm Chart
-`helm upgrade --install <RELEASE_NAME> -n <NAMESPACE> . \<HELM-CHART_ROOT_LOCATION>`
+
+`helm upgrade --install <RELEASE_NAME> -n <NAMESPACE> .\<HELM-CHART_ROOT_LOCATION>`
 
 List Helm release 
+
 `helm list --namespace test-ns1 `
 
 Uninstall Helm release
+
 `helm uninstall <RELEASE_NAME> -n <NAMESPACE>`
 
 
@@ -27,8 +32,8 @@ The function to accessing a JSON-File inside a template (yaml) is **.Files.Get**
 **Example:**
 ```yaml
  ...
-  json: |-
-{{ .Files.Get "<YOUR_JSON_FILE>.json" | indent 4 }}
+  json: |-
+{{ .Files.Get "<YOUR_JSON_FILE>.json" | indent 4 }}
 ```
 
 
@@ -107,6 +112,7 @@ prePullImages:
 
 #### Example: Range with Filenames and Content
 I have a folder *dashboards* that contains multiple Grafana Dashboards (JSON-Files). Because I use the Grafana-Operator I have a new CRD for kind *GrafanaDashboard*.
+
 **What I want:** A Helm template that generates foreach dashboard (JSON-File) a Kubernetes resource from kind *GrafanaDashboard*. So that I no longer have to change the Helm template when I create a new dashboard.
 ```yaml
 {{ range $path, $bytes := .Files.Glob "dashboards/*" }}
@@ -130,6 +136,7 @@ spec:
 
 #### Use a Helm Value outside the "range" (root value)
 To use a Helm value outside the range for example from the root values you have to use "$" before the values path like this:
+
 `{{ $.Values.<YOUR_VALUENAME_AT_ROOT_PATH> }}`
 
 
@@ -145,6 +152,7 @@ isDefault: true
 
 #### Example: If namespaces exists (lookup())
 **What I want:** If the namespace "minio" exists, deploy my MinIO Dashboard (deploys a resource with kind GrafanaDashboard). To make this working I need the Helm function lookup()
+
 *The `lookup` function can be used to look up resources in a running cluster. The synopsis of the lookup function is `lookup apiVersion, kind, namespace, name -> resource or resource list`.*:
 ```yaml
 ## All Dashboards in helm/dashboards/specificDeployment, they will be only imported if Helm lookup is true. (because you want only import Dashboards of apps you have installed.)
@@ -258,8 +266,11 @@ To use the same values with the `--set` argument you can use it like following e
 More information's about how to encrypt a values file with SOPS: [Encryption & Decryption](../../Security/Encryption%20&%20Decryption.md)
 
 After you encrypted a values file with SOPS you can use the plugin like this
+
 `helm secrets template test . -f values_enc.yaml`
+
 or like this
+
 `helm template test . -f secrets://values_enc.yaml`
 
 ---
@@ -272,34 +283,42 @@ UPGRADE FAILED: rendered manifests contain a resource that already exists. Unabl
 ```
 
 **Cause**
+
 *This error occurs because you already have manually deployed a resource with the same name (in this example a "ConfigMap") and you are trying to redeploy this with Helm again. Helm cannot override the ConfigMap because it was not deployed with Helm.*
 
 **Solution**
+
 Remove the resource, in this example the ConfigMap, and redeploy with Helm.
 
 
 
 ### Error: Helm Release stuck in "Pending-Upgrade"
 **Cause**
+
 *Unfortunately unknown.*
 
 **Workaround**
+
 To work around without deleting the Helm release, perform a `helm rollback`:
+
 - Get history of your Helm release: `helm history <HELM_RELEASE> -n <NAMESPACE>`
 - Rollback: `helm rollback <HELM_RELEASE> <REVESION_NUMBER> -n <NAMESPACE>`
 
 
 ### Helm Upgrade fails with "http: request body too large"
 **Error**
-```bash
+```text
 Error: create: failed to create: an error on the server ("error trying to reach service: http: request body too large") has prevented the request from succeeding (post secrets)
 ```
 
 **Cause**
+
 *In my example I tried to install the `rancher-monitoring-crd` Helm chart.*
+
 *This error occurs because the `rancher-monitoring-crd` Helm chart contains very large Custom Resource Definitions (CRDs), and Kubernetes API server has a default request body size limit that's being exceeded when Helm tries to store the release as a Secret.*
 
 **Workaround**
+
 Set the Helm storage driver to ConfigMap because a ConfigMap have a higher size limit than Secrets:
 
 ```bash

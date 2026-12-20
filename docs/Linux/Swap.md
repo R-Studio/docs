@@ -34,23 +34,29 @@ Prozesse --------Speicher-------- ---Swap-- ----E/A---- -System-- -------CPU----
 ```
 
 **procs** – Process Statistics
+
 - **r** – **Active** **process** count.
 - **b** – **Sleeping** **process** count.
 **memory** – Memory statistics
+
 - **swpd** – Total **virtual memory**. The swap space is initially unoccupied. However, the kernel starts using swap space as the system’s physical memory reaches its limit.
 - **free** – Total **free** **memory**.
 - **buff** – Total **memory** temporarily used as a **data buffer**.
 - **cache** – Total **cache memory**.
 **swap** – Swap space Statistics
+
 - **si** – The **rate** of **swapping-in** memory from disk.
 - **so** – The **rate** of **swapping-out** memory to disk.
 **io** – Input/Output Statistics
+
 - **bi** – Blocks **received** from [a block device](https://phoenixnap.com/glossary/block-device) per second.
 - **bo** – Blocks **sent** to a block device per second.
 **system** – Scheduling statistics
+
 - **in** – The number of **system interrupts**.
 - **cs** – The number of **context switches** per second.
 **cpu** – CPU Statistics
+
 - **us** – The percentage of **CPU** time spent on **non-kernel processes**.
 - **sy** – The percentage of **CPU** time spent on **kernel processes**.
 - **id** – The percentage of **idle CPU.**
@@ -61,6 +67,7 @@ Prozesse --------Speicher-------- ---Swap-- ----E/A---- -System-- -------CPU----
 ## zswap
 
 [Zswap](https://www.kernel.org/doc/html//latest/admin-guide/mm/zswap.html) is a lightweight compressed cache for swap pages. It takes pages that are in the process of being swapped out and attempts to compress them into a dynamically allocated RAM-based memory pool. zswap basically trades CPU cycles for potentially reduced swap I/O. This trade-off can also result in a significant performance improvement if reads from the compressed cache are faster than reads from a swap device.
+
 Zswap evicts pages from compressed cache on an Least Recently Used (LRU) basis to the backing swap device when the compressed pool reaches its size limit. 
 
 ### Why zswap is Better then zram
@@ -78,6 +85,7 @@ sudo grep -r . /sys/kernel/debug/zswap
 ```
 
 **Key metrics:**
+
 - **`pool_total_size`**: The current size of the compressed memory pool in your RAM (in bytes).
 - **`stored_pages`**: The number of memory pages currently compressed in the pool. (On most systems, 1 page = 4096 bytes).
 - **`written_back_pages`**: The total number of pages that zswap was forced to evict and write to your physical SSD. If this number is climbing rapidly, it means your zswap pool is full and is actively pushing data to the drive.
@@ -106,12 +114,14 @@ sudo snapper ls
 ```
 
 **Disable zram**
+
 CachyOS ships a udev rule that explicitly disables ZSWAP to prevent conflicts with ZRAM. We need to override it with an empty file.
 ```bash
 sudo touch /etc/udev/rules.d/30-zram.rules
 ```
 
 **Create a BTRFS Swapfile**
+
 Since I want hibernation support, the swapfile needs to be larger than my 32GiB of RAM. A 34GiB file covers the worst-case hibernation image while leaving headroom for zswap overflow. You can’t just use `dd` or `fallocate` on BTRFS because of Copy-On-Write (COW). You have to use the built-in BTRFS tools to ensure the file has the `nocow` flag.
 
 ```bash
@@ -129,6 +139,7 @@ echo "/swap/swapfile none swap defaults 0 0" | sudo tee -a /etc/fstab
 ```
 
 **Get Resume Values for Hibernation**
+
 To wake up from hibernation, the kernel needs to know exactly where the memory image is on the disk. On BTRFS, you need the physical offset. Do not use `filefrag` for this. It reports logical offsets, and your system will silently fail to resume.
 
 ```bash
@@ -140,16 +151,20 @@ sudo btrfs inspect-internal map-swapfile -r /swap/**swapfile**
 ```
 
 **Configure the Bootloader (Limine)**
+
 On CachyOS, you configure kernel parameters in `/etc/default/limine`. Don’t touch `/boot/limine.conf` as it gets overwritten on updates.
+
 Open `/etc/default/limine` and find the `KERNEL_CMDLINE[default]+=` line. Append the following parameters, replacing the UUID and offset with your own (from the step before this):
 ```bash
 systemd.zram=0 zswap.enabled=1 zswap.shrinker_enabled=1 zswap.compressor=zstd zswap.max_pool_percent=15 resume=UUID=<YOUR-UUID-HERE> resume_offset=<YOUR-OFFSET-HERE>
 ```
 
 **Update Initramfs**
+
 The kernel needs the `zstd` compression module and the `resume` hook loaded early in the boot process.
 
 Edit `/etc/mkinitcpio.conf`:
+
 1. Find the `MODULES=()` array and add `zstd`.
 2. Find the `HOOKS=()` array and add `resume` **after** `filesystems` 
 
@@ -159,6 +174,7 @@ sudo limine-mkinitcpio
 ```
 
 **GNOME Hibernation Config**
+
 GNOME intentionally hides the hibernate button from the power menu. Since different distros handle swap files differently, they don’t enable it by default. First, tell systemd that hibernation is allowed:
 ```bash
 sudo mkdir -p /etc/systemd/sleep.conf.d/
@@ -166,13 +182,14 @@ sudo vi /etc/systemd/sleep.conf.d/hibernate.conf
 ```
 
 And add the following:
-```toml
+```ini
 [Sleep]
 AllowHibernation=yes
 HibernateMode=platform shutdown
 ```
 
 **Configure Suspend then Hibernate**
+
 This feature will instantly suspend your laptop to RAM when you close the lid (allowing for that 1-2 second wake-up time), start a countdown timer, and then automatically wake up in the background and move the RAM contents to your SSD if you leave the lid closed beyond the time limit. 
 
 ```bash
@@ -193,6 +210,7 @@ Done, reboot
 
 
 **Why this configuration fits:**
+
 - **`max_pool_percent=15`:** On a 32 GiB system, 15% gives `zswap` about **4.8 GiB** of raw RAM to play with. Because memory compresses at roughly a 1:3 ratio, this pool can hold nearly **15 GiB of uncompressed background data** (like idle browser tabs) before it ever needs to touch your NVMe drive. Setting it to 15% instead of the default 20% leaves more uncompressed RAM immediately available for heavy foreground tasks like gaming or VMs.
 - **`accept_threshold_percent=90`:** Leave this at the kernel default. It prevents your CPU from wasting cycles trying to compress pages the exact microsecond the pool hits its limit.
 - **`compressor=zstd`:** The Lenovo Yoga 7 Pro has a powerful modern CPU. `zstd` provides vastly superior compression ratios compared to older algorithms like `lzo` or `lz4`, meaning you fit more data into RAM. Your CPU is more than fast enough to handle `zstd` compression without any noticeable latency.
@@ -201,6 +219,7 @@ Done, reboot
 ---
 
 **Sources**
+
 - https://chrisdown.name/2026/03/24/zswap-vs-zram-when-to-use-what.html
 - https://bernardtapiru.com/posts/cachyos-zswap
 - https://wiki.cachyos.org/configuration/general_system_tweaks/#switching-from-zram-to-zswap

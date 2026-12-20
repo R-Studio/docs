@@ -2,9 +2,10 @@
 ## Export Mediawiki Files to XML
 
 In order to convert from MediaWiki format to GFM and use in GitLab (or GitHub), you will first need to export all the pages you wish to convert from Mediawiki into an XML file. Here are a few simple steps to help you accomplish this quickly:
+
 1.  MediaWiki -> Special Pages -> 'All Pages
 2.  With help from the filter tool at the top of 'All Pages', copy the page names to convert into a text file (one file name per line). If 'All Pages' does not show all page names, go to 'All Pages (with Prefix)'.
-   *To replace the tabs with new line, copy the page names to VS Code and use search & replace: ![](attachments/mediawiki-to-markdown-vscode-search-replace-new-line.png)
+    *To replace the tabs with new line, copy the page names to VS Code and use search & replace: ![](attachments/mediawiki-to-markdown-vscode-search-replace-new-line.png)
 3.  MediaWiki -> Special Pages -> 'Export'
 4.  Paste the list of pages into the Export field.
 5.  Check: 'Include only the current revision, not the full history'  

@@ -33,6 +33,7 @@ Example configuration to scrape Linux systemd journal logs with a log level filt
 ```
 
 **Useful links**
+
 - [Promtail journal scarping](https://grafana.com/docs/loki/latest/send-data/promtail/scraping/#journal-scraping-linux-only)
 - [Systemd journal priorities](https://wiki.archlinux.org/title/Systemd/Journal)
 - [Systemd journal fields](https://www.freedesktop.org/software/systemd/man/latest/systemd.journal-fields.html)
@@ -56,6 +57,7 @@ To use Promtail as a syslog receiver, add following to your Promtail config:
 If you are using the Promtail Helm Chart you can add this config to `config.snippets.extraScrapeConfigs` with a `|` and a new line before the content shown above.
 
 You can test your Promtail syslog job by running:
+
 `echo '<165>4 2022-06-17T14:14:15.003Z rhe.ch e - 1 [ex@32473 iut="3"] An application event log entry...' | nc -v -w 1 <YOUR_PROMTAIL_INSTANCE> <CONFIGURED_SYSLOG_PORT>`
 
 

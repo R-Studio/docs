@@ -3,6 +3,7 @@
 ## Import Wireguard VPN Conf File
 
 GNOME’s Network Manager already supports Wireguard connections. 
+
 You can add it by running: `nmcli connection import type wireguard file <PATH_TO_FILE>`
 
 > **Important:** The name of the config file must be less then 15 characters, otherwise it will fail!

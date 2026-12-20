@@ -13,6 +13,7 @@ kubectl patch settings.management.cattle.io auth-token-max-ttl-minutes --type='j
 ## Networking
 ### Use Rancher to Access a Service that have no Ingress
 `https://<YOUR_DOMAIN>/k8s/clusters/<YOUR_CLUSTER_ID>/api/v1/namespaces/<NAMESPACE_OF_THE_SERVICE>/services/http:<SERVICE_NAME>:<SERVICE_PORT>/proxy`
+
 -> *Maybe this doesn't work if your service uses a login.*
 
 
@@ -85,6 +86,7 @@ Failed to start Rancher Kubernetes Engine v2 (server).
 **Cause:** Because rke2-server crashed mid-startup, it left behind orphaned containerd shims. You need to wipe the slate clean before trying to start it again.
 
 **Solution**
+
 - Clean up orphaned RKE2 processes by running: `sudo /usr/local/bin/rke2-killall.sh`
 
 
@@ -95,31 +97,32 @@ Failed to start Rancher Kubernetes Engine v2 (server).
 **Cause:** The reason for this are expired certificates. Unfortunately there is a [bug in Rancher](https://github.com/rancher/rancher/issues/41125) that cannot overwrite existing certificates.  
 
 **Workaround:** There is no official solution right now, but here is the manual fix that worked for me, you may launch these commands on every nodes that is stuck in `Waiting for probes: kube-controller-manager, kube-scheduler` state (aka: controlplane nodes):  
+
 - Force certificate rotation by running:
-  ```bash
-  echo "Rotating kube-controller-manager certificate"
-  rm -f /var/lib/rancher/rke2/server/tls/kube-controller-manager/kube-controller-manager.{crt,key}
-  crictl rm -f $(crictl ps -q --name kube-controller-manager)
+    ```bash
+    echo "Rotating kube-controller-manager certificate"
+    rm -f /var/lib/rancher/rke2/server/tls/kube-controller-manager/kube-controller-manager.{crt,key}
+    crictl rm -f $(crictl ps -q --name kube-controller-manager)
   
-  echo "Rotating kube-scheduler certificate"
-  rm -f /var/lib/rancher/rke2/server/tls/kube-scheduler/kube-scheduler.{crt,key}
-  crictl rm -f $(crictl ps -q --name kube-scheduler)
-  ```
+    echo "Rotating kube-scheduler certificate"
+    rm -f /var/lib/rancher/rke2/server/tls/kube-scheduler/kube-scheduler.{crt,key}
+    crictl rm -f $(crictl ps -q --name kube-scheduler)
+    ```
 - Check whether new containers have been created: `crictl ps`
 - Check probes:
-  ```bash
-  (
-  curl --cacert /var/lib/rancher/rke2/server/tls/kube-controller-manager/kube-controller-manager.crt \
-    https://127.0.0.1:10257/healthz >/dev/null 2>&1 \
-    && echo "[OK] Kube-Controller probe" \
-    || echo "[FAIL] Kube-Controller probe";
+    ```bash
+    (
+    curl --cacert /var/lib/rancher/rke2/server/tls/kube-controller-manager/kube-controller-manager.crt \
+      https://127.0.0.1:10257/healthz >/dev/null 2>&1 \
+      && echo "[OK] Kube-Controller probe" \
+      || echo "[FAIL] Kube-Controller probe";
   
-  curl --cacert /var/lib/rancher/rke2/server/tls/kube-scheduler/kube-scheduler.crt \
-    https://127.0.0.1:10259/healthz >/dev/null 2>&1  \
-    && echo "[OK] Scheduler probe" \
-    || echo "[FAIL] Scheduler probe";
-  )
-  ```
+    curl --cacert /var/lib/rancher/rke2/server/tls/kube-scheduler/kube-scheduler.crt \
+      https://127.0.0.1:10259/healthz >/dev/null 2>&1  \
+      && echo "[OK] Scheduler probe" \
+      || echo "[FAIL] Scheduler probe";
+    )
+    ```
 
 
 ### Error (Active Directory): Unable to fetch principal info
@@ -129,14 +132,17 @@ Failed to start Rancher Kubernetes Engine v2 (server).
 **Cause:** If you want to add an Active Directory user in the Rancher UI that have German Umlauts in their names, you get the mentioned error and the user cannot log in or does not get correct permissions.
 
 This is a known bug:
+
 - https://github.com/rancher/rancher/issues/39080
 - https://github.com/rancher/rancher/issues/49772
 - https://github.com/rancher/rancher/issues/52528
 
 **Workaround 1 - change the User in Active Directory:** 
+
 - The easiest and best way is to replace the German Umlauts in the name of the user in Active Directory and add it again.
 
 **Workaround 2 - edit the User in Rancher:**
+
 - Start the kubectl-shell in the local Rancher cluster from the Rancher UI.
 - Search the affected user using the display name and copy the ID of the user: `kubectl get users -o jsonpath='{range .items[?(@.displayName=="<NAME_OF_THE_USER>")]}{.metadata.name}{"\n"}{end}'`
 - Edit the user and replace all German Umlauts with the "normal" character (for example, ä=a, ö=o, ü=u,...): `kubectl edit users <COPIED_USER_ID_>`

@@ -16,6 +16,7 @@ _An open-source monitoring system with a dimensional data model, flexible query 
 This calculates the rate of increase _per second_, averaged over the entire provided time window. Example: `rate(http_requests_total[5m])` yields the per-second rate of HTTP requests as averaged over a time window of 5 minutes. Breaks in monotonicity (such as **counter resets due to target restarts) are automatically adjusted** for. **This function is the most common**, as it yields a nicely smoothed rate with a predictable per-second output unit. 
 
 The following diagram shows an example of using `rate()` with a 1-minute window and samples that are 15 seconds apart, with one actual counter increase by `1` happening under the time window (*Source and a great blog post ->  [How Exactly Does PromQL Calculate Rates?](https://promlabs.com/blog/2021/01/29/how-exactly-does-promql-calculate-rates)*):
+
 ![](attachments/prometheus-rate-window.png)
 
 #### irate()
@@ -26,9 +27,11 @@ This function is _exactly equivalent_ to `rate()` except that it does not co
 
 #### label_replace()
 Definition: 
+
 `label_replace(<VECTOR_EXPRESSION>, <DESIRED_LABEL>, <REPLACEMENT_OR_CAPTURED_GROUP>, <SOURCE_LABEL>, <REGEX>)`
 
 Example (rename label "nodename" to "node" for group_left): 
+
 `label_replace(node_uname_info, "node", "$1", "nodename", "(.*)") * on(node) group_left(role) kube_node_role{role="worker"}`
 
 #### group_left() / group_right()
@@ -75,6 +78,7 @@ avg(count_over_time(<MERTIC_NAME>[1m]))
 #### Awesome Queries
 ##### Get Reboots
 *For the following query to work, the node exporter must be installed.
+
 For example this can be used in a Grafana dashboard as an annotation to show reboots in the graph panels.*
 ```promql
 changes(node_boot_time_seconds{instance="<YOUR_SERVER>"}[$__rate_interval]) == 1
@@ -182,6 +186,7 @@ Perhaps standardized alerts for performance problems will also be needed in the 
 > The label values of `ApplicationName` and `ApplicationComponent` should be in a human readable format. So that this does not have to be renamed in a Grafana dashboard.
 
 **Query**
+
 Since the metric `ALERTS` has no information about alerts in the alert state `normal` and we want to have a state for each namespace and not only for namespaces with firing/pending alarms, we have to get this information from the metric `kube_namespace_labels`. Here an example:
 ```promql
 sum by(namespace) (ALERTS{ApplicationState="down",alertstate=~"(firing|pending)",namespace=~"<YOUR_NAMESPACES>"}) *
@@ -247,6 +252,7 @@ There are some useful alerts on: https://awesome-prometheus-alerts.grep.to/rules
 
 ### Troubleshooting
 Here’s a look at some remote_write metrics:
+
 - `prometheus_wal_watcher_current_segment` shows the current WAL segment file that each remote write instance is currently reading from. This metric can be compared to the following one as the first step to determining if remote write is falling behind.
 - `prometheus_tsdb_wal_segment_current` is the WAL segment file that Prometheus is currently writing new data to.
 - `prometheus_remote_storage_highest_timestamp_in_seconds` essentially shows the highest timestamp (i.e. newest in terms of chronology) that has been stored in the WAL for any sample.
@@ -272,6 +278,7 @@ We should also be looking at `prometheus_remote_storage_shards_desired` to see
 
 #### Configuration options
 If we want to increase or reduce throughput, we can tweak the following [queue config parameters](https://prometheus.io/docs/prometheus/2.26/configuration/configuration/#remote_write):
+
 - `min_shards` and `max_shards` **Usually you would not change** `min_shards` unless you have a minimum number of shards you know your remote write is always going to use, in which case increasing this value could improve recovery time when Prometheus restarts. It’s more likely you’d want to change `max_shards`, either to increase or reduce the maximum throughput by setting a limit for this value. For example, in the case of remote write falling behind and never catching up, **if you look at the desired shards metric and see it’s been greater than the max shards metric, you may consider increasing** `max_shards`.
 - `max_samples_per_send` This is essentially the **batch size of each remote write send.** Increasing this value can increase throughput for the same number of shards and same number of packets. **If you suspect your network is congested by many remote write sends of small sizes, bump this value up.**
 - `capacity` This is the buffer size for each individual shard. Generally this should be able to handle buffering a few requests, based on the `max_samples_per_send`. You can increase this value to increase the throughput of each shard or increase this value while reducing max shards to attempt to get the same throughput for less network overhead.
@@ -283,7 +290,9 @@ If we want to increase or reduce throughput, we can tweak the following [queue 
 
 ## Prometheus scrape annotation discovery
 The following Prometheus scrape config, will scrape all pods with certain annotations. This is useful if you don't have the Prometheus operator installed, but want an easy way to scrape pod metrics without changing the Prometheus configuration each time. 
+
 To scrape certain pods, specify the port, path, and scheme through annotations for the pod and the following job scrapes only the address specified by the annotation:
+
 - `prometheus.io/scrape`: Enable scraping for this pod.
 - `prometheus.io/scheme`: If the metrics endpoint is secured, you need to set scheme to https and most likely set the TLS config.
 - `prometheus.io/path`: If the metrics path isn't /metrics, define it with this annotation.
@@ -363,6 +372,7 @@ prometheus-node-exporter:
 **Cause:** Unfortunately the cause of this issue is unknown. Sometimes you have to manually delete this webhooks.
 
 **Workaround**
+
 Remove the two webhooks `validatingwebhookconfiguration` and `mutatingwebhookconfiguration`:
 ```
 kubectl get validatingwebhookconfiguration -A
@@ -383,9 +393,11 @@ mutatingwebhookconfiguration.admissionregistration.k8s.io "racnher-monitoring-ad
 
 ### Expand Persistent Volume does not work with Helm
 In my case I had this issue with Rancher-Monitoring (Prometheus & Prometheus-Operator). I increased the Helm value 
+
 `prometheus.prometheusSpec.storageSpec.volumeClaimTemplate.spec.resources.requests.storage` but the PV was not expanded.
 
 I had to do the following to expand the PV:
+
 - **Downscale** the Deployment of `rancher-monitoring-operator` to **0**
 - **Downscale** the StatefulSet of `prometheus-rancher-monitoring-prometheus` to **0** (*now the PV is detached and the Prometheus-Operator does not starts Prometheus automatically*)
 - **Edit the PVC** of Prometheus `prometheus-rancher-monitoring-prometheus-db-prometheus-rancher-monitoring-prometheus-0` and change the "storage" to your desired size. *If you are using Longhorn, you can expand your Volume through the Web-GUI.*
@@ -411,14 +423,17 @@ kube-state-metrics:
 ### Rules
 #### Alert - PrometheusRuleFailures: found duplicate series for the match group
 **Error:** found duplicate series for the match group {instance=""} on the right hand-side of the operation...many-to-many matching not allowed: matching labels must be unique on one side.
+
 ![](attachments/prometheus-rule-evaluation-error.png)
 
 **Affects:** Some rules in kubelet.rules & kubernetes-system-kubelet.
 
 **Cause:** The metric `kubelet_node_name` has the same information of a node multiple times. This is maybe because you had another Prometheus instance running in the past and not all resources was cleanly removed. In my case there was a orphaned service `prometheus-operator-kube-p-kubelet`:
+
 ![](attachments/prometheus-rule-evaluation-error-kubelet-node-name.png)
 
 **Solution:** 
+
 * Search the orphaned serivce in metric `kubelet_node_name`. (*Like in the picture above.*)
 * Remove service `prometheus-operator-kube-p-kubelet` *or maybe in your case the service name is `kube-prometheus-stack-kubelet`* in the namespace `kube-system`.
 
@@ -428,6 +443,7 @@ kube-state-metrics:
 
 ## Prometheus Operator
 Following CRDs are available right now:
+
 - **`Prometheus`**, which defines a desired Prometheus deployment.
 - **`Alertmanager`**, which defines a desired Alertmanager deployment.
 - **`ThanosRuler`**, which defines a desired Thanos Ruler deployment.

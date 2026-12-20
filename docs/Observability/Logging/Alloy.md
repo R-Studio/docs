@@ -135,42 +135,42 @@ loki.write "default" {
 ```yaml
 //// Node logs (systemd/journalctl)
 discovery.relabel "journal" {
-  targets = []
-  rule {
-    source_labels = ["__journal_priority_keyword"]
-    target_label  = "level"
-  }
-  rule {
-    source_labels = ["__journal__hostname"]
-    target_label  = "node_name"
-  }
-  rule {
-    source_labels = ["__journal__systemd_unit"]
-    target_label  = "unit"
-  }
-  rule {
-    source_labels = ["__journal__pid"]
-    target_label  = "pid"
-  }
-  rule {
-    source_labels = ["__journal_syslog_identifier"]
-    target_label  = "identifier"
-  }
-  rule {
-    source_labels = ["__journal_syslog_facility"]
-    target_label  = "facility"
-  }
+  targets = []
+  rule {
+    source_labels = ["__journal_priority_keyword"]
+    target_label  = "level"
+  }
+  rule {
+    source_labels = ["__journal__hostname"]
+    target_label  = "node_name"
+  }
+  rule {
+    source_labels = ["__journal__systemd_unit"]
+    target_label  = "unit"
+  }
+  rule {
+    source_labels = ["__journal__pid"]
+    target_label  = "pid"
+  }
+  rule {
+    source_labels = ["__journal_syslog_identifier"]
+    target_label  = "identifier"
+  }
+  rule {
+    source_labels = ["__journal_syslog_facility"]
+    target_label  = "facility"
+  }
 }
 
 //// Get Jounral Logs
 loki.source.journal "journal" {
-  max_age       = "12h0m0s"
-  path          = "/var/log/journal"
-  relabel_rules = discovery.relabel.journal.rules
-  forward_to    = [loki.write.default.receiver]
-  labels        = {
-    job = "systemd-journal",
-  }
+  max_age       = "12h0m0s"
+  path          = "/var/log/journal"
+  relabel_rules = discovery.relabel.journal.rules
+  forward_to    = [loki.write.default.receiver]
+  labels        = {
+    job = "systemd-journal",
+  }
 }
 
 //// Log output (Loki)

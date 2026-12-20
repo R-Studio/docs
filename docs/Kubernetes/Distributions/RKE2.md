@@ -33,5 +33,7 @@ foreach ($etcdPod in $etcdPods) {
 ## Troubleshooting
 ### NodeFilesystemSpaceFillingUp - /var/lib/rancher
 **Problem:** The file system `var/lib/rancher` is filling up.
+
 **Cause:*** Images and temporary files are located in `/var/lib/rancher` and can fill up the space.
+
 **Solution:** Remove these files by running following command on the worker node (as root): `/var/lib/rancher/rke2/bin/crictl --runtime-endpoint unix:///run/k3s/containerd/containerd.sock rmi --prune`

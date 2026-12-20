@@ -18,7 +18,7 @@ Get-ItemPropertyValue -Path "HKLM:\SOFTWARE\Microsoft\Virtual Machine\Guest\Para
 ### Get Hostname of the Host
 ```powershell
 # Run the following command inside the VM (InGuest)
-(get-item "HKLM:\SOFTWARE\Microsoft\Virtual Machine\Guest\Parameters").GetValue("HostName")`
+(get-item "HKLM:\SOFTWARE\Microsoft\Virtual Machine\Guest\Parameters").GetValue("HostName")`
 ```
 
 

@@ -25,7 +25,9 @@
 
 ## Delete Snapshots
 **Delete snapshots older than 10d** using `awk` by doing a regex `^[1-9][0-9]+d` directly on the `AGE` ($8, 8th column) column and then printing the corresponding `NAME` ($2, first column):
+
 `kubectl delete snapshots -n longhorn-system (kubectl get snapshots -A | awk 'match($8,/^[1-9][0-9]+d/) {print $2}')`
+
 To test what's matching (`$0` means all columns): `kubectl get snapshots -A | awk 'match($8,/^[1-9][0-9]+d/) {print $0}'`
 
 
@@ -36,6 +38,7 @@ To test what's matching (`$0` means all columns): `kubectl get snapshots -A | a
 **Reason:** DiskFilesystemChanged
 
 **Solution:** 
+
 - Disable the scheduling for the disk
 - Delete the disk 
 - Create a new disk with the same path
@@ -47,9 +50,10 @@ To test what's matching (`$0` means all columns): `kubectl get snapshots -A | a
 **Reason:** This is caused by multipath creating a multipath device for any eligible device path including every Longhorn volume device not explicitly blacklisted.
 
 **Solution:**
+
 - Create the default configuration file `/etc/multipath.conf` if it does not exist.
 - Add following to the blacklist section in `/etc/multipath.conf` to prevent the multipath service from adding additional block devices created by longhorn:
-```toml
+```text
 blacklist {
     devnode "^sd[a-z0-9]+"
     devnode "^nvme[a-z0-9]+"
@@ -78,6 +82,7 @@ mount: <TEMPORARY_MOUNT>: wrong fs type, bad option, bad superblock on /dev/long
 
 #### Workaround:
 Open the shell of the instance-manager that manages the affected persistent volume and run following commands:
+
 - First remove Longhorn instance-managers that are running with an old container image (*if exists, for example you have Longhorn 1.5.1 installed but there are some instance-manager pods with container image tag 1.5.0*).  
 - Check the filesystem (*this changes nothing*): `xfs_repair -n /dev/longhorn/pvc-3a6d66f1-816c-4dda-9558-862862ad7c06`  
 - Try to manually mount the filesystem: `mount -t xfs /dev/longhorn/pvc-3a6d66f1-816c-4dda-9558-862862ad7c06 <TEMPORARY_MOUNT>`  

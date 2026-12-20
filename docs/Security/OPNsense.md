@@ -2,6 +2,7 @@
 
 ## Monitoring with Loki
 Prerequisites to monitor OPNsense Firewall- & IDS/IPS Logs with Loki:
+
 - **Loadbalancer** to create virtual IP and to publish syslog ports (for example [MetalLB](https://metallb.universe.tf/))
 - **Promtail or Grafana Agent** to listen on these ports and ship the logs to Loki
 - **Loki** to index the logs
@@ -144,10 +145,11 @@ resources:
 
 #### OPNsense Syslog
 Add two syslog targets (`System -> Settings -> Logging / Targets`):
+
 - **IDS/IPS Logs:** To get the `EXTERNAL-IP` run: `kubectl get svc promtail-syslog-ids -n loki`  
-  ![](attachments/opnsense-syslog-ids.png)
+    ![](attachments/opnsense-syslog-ids.png)
 - **Firewall Logs:** To get the `EXTERNAL-IP` run: `kubectl get svc promtail-syslog -n loki`  
-  ![](attachments/opnsense-syslog.png)
+    ![](attachments/opnsense-syslog.png)
 
 #### Grafana
 Import Grafana dashboard: https://grafana.com/grafana/dashboards/17547-opnsense-ids-ips/

@@ -1,6 +1,7 @@
 # Autoscaling
 
 There are two autoscaling mechanism for Kubernetes (both can Up- and downscale):
+
 - **Horizontal Pod Autoscaler:** Horizontal scaling means that the response to increased load is to **deploy more [Pods](https://kubernetes.io/docs/concepts/workloads/pods/)**.
 - **Vertical Pod Autoscaler:** Vertical scaling means **assigning more resources** (for example: memory or CPU) to the Pods that are already running for the workload.
 
@@ -323,4 +324,5 @@ kube-state-metrics:
 
 ---
 **Sources**
+
 - https://povilasv.me/vertical-pod-autoscaling-the-definitive-guide/
