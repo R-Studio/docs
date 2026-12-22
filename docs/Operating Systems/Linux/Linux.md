@@ -34,13 +34,9 @@ Search and replace: `:%s/<SEARCH_STRING>/<REPLACE_STRING>/g`
 ## Storage
 
 List block devices: `lsblk`
-
 Show used space: `du -h -d1`
-
 Show used space (without files that are marked for deletion): `du -d1 -mx -h`
-
 Get inodes usage: `df -i`
-
 Find disk re-scan path: `find /sys -iname 'rescan'`  
 Trigger disk re-scan (example): `echo 1 > /sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/host0/target0:0:2/0:0:2:0/rescan` or `echo 1 > /sys/block/sdd/device/rescan`  
 
@@ -50,19 +46,86 @@ Trigger disk re-scan (example): `echo 1 > /sys/devices/pci0000:00/0000:00:15.0/0
 
 -> As a "workaround" you can use `du -d1 -mx -h`, this should be close enough.
 
+### Mounts
+
+#### Faster SMB mount of a Synology NAS Share
+
+This mounts a Synology SMB share at `/mnt/nas` with the Linux kernel's SMB client, for use over a VPN tunnel.
+
+##### Why
+
+Copies to the NAS over the VPN ran at only about 4 MB/s, for two reasons:
+
+- **The NAS only allowed SMB 2.0.** SMB 2.0 moves data in 64 KiB pieces and mostly waits for each one before sending the next.
+- **GNOME's file manager uses its own SMB client (gvfs).** It also waits after every chunk.
+
+Over a tunnel with a 10–16 ms round trip, that limits a copy to about 64 KiB per round trip, which is about 4 MB/s.
+
+**Fix:** allow SMB3 on the NAS and mount the share with the kernel's SMB client.
+
+##### SMB3 automount with systemd
+
+1. **NAS (DSM)**: Control Panel → File Services → SMB → Advanced Settings → **Maximum SMB protocol: SMB3**
+2. Credentials
+
+```bash
+sudo mkdir -p /mnt/nas
+sudo nano /etc/nas-credentials
+```
+
+```bash
+username=<SHARE_USER>
+password=<SHARE_PASSWORD>
+```
+
+```bash
+sudo chmod 600 /etc/nas-credentials
+```
+
+3. **/etc/fstab**
+
+Add this as one line:
+
+```bash
+//<NAS_IP>/<SHARE>  /mnt/nas  cifs  credentials=/etc/nas-credentials,uid=1000,gid=1000,vers=3.1.1,soft,nofail,_netdev,noauto,x-systemd.automount,x-systemd.idle-timeout=300,x-systemd.mount-timeout=10,x-gvfs-show,x-gvfs-name=NAS  0  0
+```
+
+Set `uid`/`gid` to your own user and group IDs (`id -u`, `id -g`).
+
+| Option | Purpose |
+|---|---|
+| `noauto,x-systemd.automount` | Mount on first access, not at boot |
+| `nofail,_netdev` | A failed mount never blocks booting |
+| `x-systemd.mount-timeout=10` | Give up after 10 s if the VPN is down |
+| `soft` | If the tunnel drops, return an I/O error instead of hanging |
+| `x-systemd.idle-timeout=300` | Unmount after 5 minutes without use |
+| `x-gvfs-show,x-gvfs-name=NAS` | Show "NAS" in the GNOME file manager's sidebar |
+
+4. Turn it on
+
+```
+sudo systemctl daemon-reload
+sudo systemctl start mnt-nas.automount
+ls /mnt/nas
+```
+
+##### Troubleshooting
+
+| Symptom                               | Check                                                         |
+| ------------------------------------- | ------------------------------------------------------------- |
+| Any mount error                       | `sudo dmesg \| grep -i cifs \| tail`                          |
+| `error(95)` / "Dialect not supported" | The NAS doesn't allow SMB3. Recheck step 1, or try `vers=3.0` |
+| `error(13)`                           | Wrong login in `/etc/nas-credentials`                         |
+
 
 ### LVM
 
 Physical Volume = **PV**
-
 Volume Group = **VG**
-
 Logical Volume = **LV**
 
 List physical volumes: `pvs`
-
 List volume group: `vgs`
-
 List logical volumes: `lvs`
 
 Show LVM to device Map: `sudo lvdisplay | awk '/LV Name/{n=$3} /Block device/{d=$3; sub(".*:","dm-",d); print d,n;}'`
